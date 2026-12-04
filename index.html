@@ -187,6 +187,22 @@
       color: var(--lime);
     }
 
+    .btn-whatsapp {
+      margin-top: 14px;
+      width: 100%;
+      background-color: #25d366;
+      color: #071b15;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #20bd5a;
+    }
+
+    .btn-whatsapp .arrow-circle {
+      background-color: #071b15;
+      color: #25d366;
+    }
+
     .link-arrow-inline {
       display: inline-flex;
       align-items: center;
@@ -2622,14 +2638,14 @@
                   <span class="contact-icon-circle">@</span>
                   <div>
                     <div style="font-size:12px;color:var(--muted);" data-i18n="lblEmail">Sähköposti</div>
-                    <a href="mailto:info@puhdaskoti-seinajoki.fi" style="font-weight:700;font-size:14px;color:var(--forest);">info@puhdaskoti-seinajoki.fi</a>
+                    <a href="mailto:info@puhdaskoti.fi" style="font-weight:700;font-size:14px;color:var(--forest);">info@puhdaskoti.fi</a>
                   </div>
                 </div>
                 <div class="contact-info-row">
                   <span class="contact-icon-circle">#</span>
                   <div>
                     <div style="font-size:12px;color:var(--muted);" data-i18n="lblPhone">Puhelin</div>
-                    <a href="tel:+358400000000" style="font-weight:700;font-size:14px;color:var(--forest);">+358 40 000 0000</a>
+                    <a href="tel:+358407597407" style="font-weight:700;font-size:14px;color:var(--forest);">+358 40 7597407</a>
                   </div>
                 </div>
                 <div class="contact-info-row">
@@ -2639,6 +2655,16 @@
                     <div style="font-weight:700;font-size:14px;color:var(--forest);" data-i18n="valLocation">Seinäjoki / Etelä-Pohjanmaa (Luonnososoite)</div>
                 </div>
               </div>
+
+              <a
+                id="whatsappContactBtn"
+                href="https://wa.me/358407597407?text=Hei%2C%20haluaisin%20tilata%20siivouspalveluitanne."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-pill btn-whatsapp">
+                <span data-i18n="whatsappBtnText">Kirjoita WhatsAppissa</span>
+                <span class="arrow-circle" aria-hidden="true">→</span>
+              </a>
             </div>
           </div>
         </div>
@@ -2707,8 +2733,8 @@
       <div>
         <div class="footer-col-title" data-i18n="contactEyebrow">Yhteystiedot</div>
         <ul class="footer-links">
-          <li><a href="mailto:info@puhdaskoti-seinajoki.fi">info@puhdaskoti-seinajoki.fi</a></li>
-          <li><a href="tel:+358400000000">+358 40 000 0000</a></li>
+          <li><a href="mailto:info@puhdaskoti.fi">info@puhdaskoti.fi</a></li>
+          <li><a href="tel:+358407597407">+358 40 7597407</a></li>
           <li data-i18n="valLocation">Seinäjoki / Etelä-Pohjanmaa</li>
         </ul>
       </div>
@@ -2834,6 +2860,8 @@
         lblPhone: 'Puhelin',
         lblLocation: 'Toimialue & osoite',
         valLocation: 'Seinäjoki / Etelä-Pohjanmaa (Luonnososoite)',
+        whatsappBtnText: 'Kirjoita WhatsAppissa',
+        whatsappPresetMsg: 'Hei, haluaisin tilata siivouspalveluitanne.',
         m1Title: 'Kotitalousvähennys',
         m1Text: 'Vuosina 2026–2027 kotitalousvähennyksen määrä yritykseltä ostetusta siivoustyöstä on 40 % (luonnos).',
         m2Title: 'Minimitilaus, ALV & aineet',
@@ -2970,6 +2998,8 @@
         lblPhone: 'Telefon',
         lblLocation: 'Område & adress',
         valLocation: 'Seinäjoki / Södra Österbotten (Utkastadress)',
+        whatsappBtnText: 'Skriv på WhatsApp',
+        whatsappPresetMsg: 'Hej, jag skulle vilja beställa era städtjänster.',
         m1Title: 'Hushållsavdrag',
         m1Text: 'Under 2026–2027 är hushållsavdraget 40 % för städarbete köpt från företag (utkast).',
         m2Title: 'Minibeställning, moms & medel',
@@ -3106,6 +3136,8 @@
         lblPhone: 'Phone Number',
         lblLocation: 'Service Area & Address',
         valLocation: 'Seinäjoki / South Ostrobothnia (Draft Address)',
+        whatsappBtnText: 'Message on WhatsApp',
+        whatsappPresetMsg: 'Hello, I would like to order your cleaning services.',
         m1Title: 'Kotitalousvähennys',
         m1Text: 'For 2026–2027, Kotitalousvähennys is 40% for household work purchased from a company (draft).',
         m2Title: 'Min. Order, VAT & Supplies',
@@ -3438,6 +3470,11 @@
           el.setAttribute('placeholder', DICT[lang][key]);
         }
       });
+
+      const waBtn = document.getElementById('whatsappContactBtn');
+      if (waBtn && DICT[lang].whatsappPresetMsg) {
+        waBtn.href = `https://wa.me/358407597407?text=${encodeURIComponent(DICT[lang].whatsappPresetMsg)}`;
+      }
 
       renderHeroMarquee();
       renderServicesAccordion();

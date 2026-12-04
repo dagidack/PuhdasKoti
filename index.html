@@ -2378,7 +2378,9 @@
 
           <div class="review-mode-tabs" role="tablist" aria-label="Review view mode">
             <button type="button" class="review-mode-btn active" data-rmode="carousel" onclick="setReviewMode('carousel')" data-i18n="rmodeQuotes">Nostot</button>
+            <!-- Trustpilot & Google tab temporarily hidden
             <button type="button" class="review-mode-btn" data-rmode="sources" onclick="setReviewMode('sources')" data-i18n="rmodeSources">Trustpilot &amp; Google</button>
+            -->
             <button type="button" class="review-mode-btn" data-rmode="chats" onclick="setReviewMode('chats')" data-i18n="rmodeChats">Kuvakaappaukset</button>
           </div>
         </div>
@@ -2721,9 +2723,10 @@
       s4: 'https://images.unsplash.com/photo-1661107259637-4e1c55462428?q=80&w=1286&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
       window: 'https://images.unsplash.com/photo-1721620958961-cccc239cbb49?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
       office: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-      about: 'https://images.unsplash.com/photo-1528740561666-dc2479dc08ab?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      about: 'https://images.unsplash.com/photo-1713110824336-f78c320dcf8e?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
       reviews: 'https://images.unsplash.com/photo-1661107259637-4e1c55462428?q=80&w=1286&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-      faq: 'https://images.unsplash.com/photo-1713110824336-f78c320dcf8e?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+      faq: 'https://images.unsplash.com/photo-1713110824336-f78c320dcf8e?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      chatPlaceholder: 'https://images.unsplash.com/photo-1528740561666-dc2479dc08ab?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
     };
 
     const DICT = {
@@ -3237,18 +3240,34 @@
         num: '(07)',
         title: { fi: 'Toimistosiivous — 40 €/h', sv: 'Kontorsstädning — 40 €/h', en: 'Toimistosiivous (Office cleaning) — 40 €/h' },
         summary: {
-          fi: 'Toimistojen siisteys ja työtilojen ylläpito (min. 1,5 h, sis. ALV).',
-          sv: 'Kontorsstädning och underhåll av arbetsytor (min. 1,5 h, inkl. moms).',
-          en: 'Office cleaning and workspace upkeep (min. 1.5 h, incl. VAT).'
+          fi: 'Siivous toimisto- ja työtiloihin Seinäjoella ja lähialueilla (min. 1,5 h, sis. ALV).',
+          sv: 'Städning för kontor och arbetsytor i Seinäjoki med omnejd (min. 1,5 h, inkl. moms).',
+          en: 'Cleaning for offices and workspaces around Seinäjoki (min. 1.5 h, incl. VAT).'
         },
         tags: {
-          fi: ['Toimistosiivous 40 €/h', 'Työpöydät & tilat', 'Taukotila', 'Min. 1,5 h · Sis. ALV'],
-          sv: ['Kontorsstädning 40 €/h', 'Skrivbord & ytor', 'Pentry', 'Min. 1,5 h · Inkl. moms'],
-          en: ['Office 40 €/h', 'Desks & rooms', 'Break area', 'Min. 1.5 h · Incl. VAT']
+          fi: ['Toimistosiivous 40 €/h', 'Työpisteet', 'Kokoustilat', 'Min. 1,5 h · Sis. ALV'],
+          sv: ['Kontorsstäd 40 €/h', 'Arbetsplatser', 'Mötesrum', 'Min. 1,5 h · Inkl. moms'],
+          en: ['Office 40 €/h', 'Workstations', 'Meeting rooms', 'Min. 1.5 h · Incl. VAT']
         },
         img: SCENE_IMGS.office,
-        caption: { fi: 'Portfolio-paikka 07 — Toimistosiivous', sv: 'Portfoloplats 07 — Kontorsstädning', en: 'Portfolio Slot 07 — Office' }
+        caption: { fi: 'Portfolio-paikka 07 — Toimistosiivous', sv: 'Portfoloplats 07 — Kontorsstädning', en: 'Portfolio Slot 07 — Office Cleaning' }
       }
+    ];
+
+    /* Trustpilot & Google source reviews temporarily commented out
+    const SOURCE_REVIEWS = [
+      { badge: 'Trustpilot · Placeholder', score: '5.0 / 5', author: 'Esimerkki 01', text: { fi: 'Paikkamerkki Trustpilot-arvostelulle (suomi / ruotsi / englanti).', sv: 'Platshållare för Trustpilot-omdöme.', en: 'Placeholder for Trustpilot review.' } },
+      { badge: 'Google Maps · Placeholder', score: '5.0 / 5', author: 'Esimerkki 02', text: { fi: 'Paikkamerkki Google-arvostelulle asiakkaan kokemuksesta.', sv: 'Platshållare för Google-omdöme från kund.', en: 'Placeholder for Google Maps review.' } },
+      { badge: 'Trustpilot / Google · Placeholder', score: '4.9 / 5', author: 'Esimerkki 03', text: { fi: 'Paikkamerkki kolmannelle arvostelukortille.', sv: 'Platshållare för tredje omdömeskort.', en: 'Placeholder for third review card.' } }
+    ];
+    */
+
+    // Replace each URL below with your own screenshot URLs when ready
+    const CHAT_SHOTS = [
+      { id: 'c1', code: 'CHAT_IMG_01', src: SCENE_IMGS.chatPlaceholder },
+      { id: 'c2', code: 'CHAT_IMG_02', src: SCENE_IMGS.chatPlaceholder },
+      { id: 'c3', code: 'CHAT_IMG_04', src: SCENE_IMGS.chatPlaceholder },
+      { id: 'c4', code: 'CHAT_IMG_04', src: SCENE_IMGS.chatPlaceholder }
     ];
 
     const PRICING_BY_FREQ = {
@@ -3293,19 +3312,6 @@
         author: 'Mikko S. (Placeholder)',
         role: { fi: 'Toimisto & yritys — Luonnos', sv: 'Kontor & företag — Utkast', en: 'Office & Business — Draft' }
       }
-    ];
-
-    const SOURCE_REVIEWS = [
-      { badge: 'Trustpilot · Placeholder', score: '5.0 / 5', author: 'Esimerkki 01', text: { fi: 'Paikkamerkki Trustpilot-arvostelulle (suomi / ruotsi / englanti).', sv: 'Platshållare för Trustpilot-omdöme.', en: 'Placeholder for Trustpilot review.' } },
-      { badge: 'Google Maps · Placeholder', score: '5.0 / 5', author: 'Esimerkki 02', text: { fi: 'Paikkamerkki Google-arvostelulle asiakkaan kokemuksesta.', sv: 'Platshållare för Google-omdöme från kund.', en: 'Placeholder for Google Maps review.' } },
-      { badge: 'Trustpilot / Google · Placeholder', score: '4.9 / 5', author: 'Esimerkki 03', text: { fi: 'Paikkamerkki kolmannelle arvostelukortille.', sv: 'Platshållare för tredje omdömeskort.', en: 'Placeholder for third review card.' } }
-    ];
-
-    const CHAT_SHOTS = [
-      { id: 'c1', code: 'CHAT_IMG_01', src: null },
-      { id: 'c2', code: 'CHAT_IMG_02', src: null },
-      { id: 'c3', code: 'CHAT_IMG_03', src: null },
-      { id: 'c4', code: 'CHAT_IMG_04', src: null }
     ];
 
     const FAQ_ITEMS = [
@@ -3562,6 +3568,7 @@
       if (!area) return;
       const t = DICT[currentLang];
 
+      /* Trustpilot & Google source rendering temporarily commented out
       if (currentReviewMode === 'sources') {
         area.innerHTML = `
           <div class="source-cards-grid">
@@ -3579,24 +3586,16 @@
         `;
         return;
       }
+      */
 
       if (currentReviewMode === 'chats') {
         area.innerHTML = `
           <div class="chat-frames-grid">
             ${CHAT_SHOTS.map((slot) => `
               <div class="chat-frame-card">
-                <div class="chat-frame-box">
-                  ${
-                    slot.src
-                      ? `<img src="${escAttr(slot.src)}" alt="${escAttr(slot.code)}" />`
-                      : `<div style="font-size:12px;font-weight:700;color:var(--forest);">${escHtml(slot.code)}</div>
-                         <div style="font-size:11px;color:var(--muted);margin-top:4px;">Chat / WhatsApp / SMS</div>`
-                  }
+                <div class="chat-frame-box" style="border:none;padding:0;height:230px;">
+                  <img src="${escAttr(slot.src)}" alt="${escAttr(slot.code)}" />
                 </div>
-                <label style="display:inline-flex;align-items:center;justify-content:center;width:100%;background:var(--white);border:none;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:600;color:var(--forest);cursor:pointer;">
-                  <span>${currentLang === 'fi' ? 'Lataa kuvakaappaus' : currentLang === 'sv' ? 'Ladda skärmdump' : 'Upload screenshot'}</span>
-                  <input type="file" accept="image/*" style="display:none;" onchange="handleChatUpload(event, '${slot.id}')" />
-                </label>
               </div>
             `).join('')}
           </div>
@@ -3653,12 +3652,7 @@
     function renderWordsMarquee() {
       const track = document.getElementById('wordsMarqueeTrack');
       if (!track) return;
-      const wordsByLang = {
-        fi: ['Kotisiivous 40 €/h', 'Perussiivous 50 €/h', 'Muuttosiivous 50 €/h', 'Yrityssiivous 40 €/h', 'Loppusiivous 55 €/h', 'Min. 1,5 h'],
-        sv: ['Hemstäd 40 €/h', 'Grundstäd 50 €/h', 'Flyttstäd 50 €/h', 'Företagsstäd 40 €/h', 'Slutstäd 55 €/h', 'Min. 1,5 h'],
-        en: ['Home 40 €/h', 'Perussiivous 50 €/h', 'Move-out 50 €/h', 'Business 40 €/h', 'Final clean 55 €/h', 'Min. 1.5 h']
-      };
-      const base = wordsByLang[currentLang] || wordsByLang.fi;
+      const base = ['Kotisiivous', 'Perussiivous', 'Muuttosiivous', 'Yrityssiivous', 'Loppusiivous'];
       const repeated = [...base, ...base, ...base];
       track.innerHTML = repeated.map((w) => `<span>${escHtml(w)}</span><span class="words-dot">✦</span>`).join('');
     }

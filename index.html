@@ -459,6 +459,34 @@
       color: #b7cdc3;
     }
 
+    /* Hero Promotions Strip */
+    .hero-promos {
+      margin-top: 28px;
+      padding: 20px 24px;
+      border-radius: var(--radius-card);
+      background-color: var(--forest-mid);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .promo-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--lime-text);
+      margin-bottom: 6px;
+    }
+
+    .promo-item-text {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--white);
+      font-weight: 500;
+    }
+
     /* Brands / Trust Bar */
     .brands-section {
       padding: 36px 0;
@@ -2028,6 +2056,7 @@
 
     @media (max-width: 640px) {
       .hero-stats,
+      .hero-promos,
       .brands-grid,
       .pricing-grid,
       .process-grid,
@@ -2146,6 +2175,16 @@
           <div>
             <div class="stat-num">250<span class="text-lime">+</span></div>
             <p class="stat-label" data-i18n="stat3">Tyytyväiset asiakkaat, jotka luottavat meihin kotinsa tai työpaikkansa suhteen.</p>
+          </div>
+        </div>
+
+        <div class="hero-promos" aria-label="Promotions">
+          <div>
+            <div class="promo-kicker" data-i18n="promoEyebrow">Kampanjat / Tarjoukset</div>
+            <p class="promo-item-text" data-i18n="promo1">−20 % uusille asiakkaille kolmen ensimmäisen kuukauden ajan.</p>
+          </div>
+          <div>
+            <p class="promo-item-text" data-i18n="promo2">Suosittele uusi vakiasiakas — saat 1 tunnin siivousta veloituksetta.</p>
           </div>
         </div>
       </div>
@@ -2755,6 +2794,9 @@
         stat1: 'Asiakastyytyväisyys kaikissa huoltamissamme kodeissa ja toimistoissa.',
         stat2: 'Kotitalousvähennys 2026–2027 yritykseltä ostetusta työstä.',
         stat3: 'Tyytyväiset asiakkaat, jotka luottavat meihin kotinsa tai työpaikkansa suhteen.',
+        promoEyebrow: 'Tarjoukset',
+        promo1: '−20 % uusille asiakkaille kolmen ensimmäisen kuukauden ajan.',
+        promo2: 'Suosittele uusi vakiasiakas — saat 1 tunnin siivousta veloituksetta.',
         aboutFloatingText: 'Tyytyväisiä asiakkaita, jotka luottavat meihin kotinsa tai työtilansa kanssa',
         aboutEyebrow: 'Tietoa meistä',
         aboutTitle: 'Missä laatu kohtaa <span style="color:#2d6a4f;">aidon huolenpidon</span>',
@@ -2891,6 +2933,9 @@
         stat1: 'Kundnöjdhet i alla hem och kontor vi tar hand om.',
         stat2: 'Hushållsavdrag 2026–2027 för arbete köpt av företag.',
         stat3: 'Nöjda kunder som litar på oss med sitt hem eller sin arbetsplats.',
+        promoEyebrow: 'Kampanjer',
+        promo1: '−20 % för nya kunder under de första tre månaderna.',
+        promo2: 'Värva en ny stamkund — få 1 timmes städning kostnadsfritt.',
         aboutFloatingText: 'Nöjda kunder som litar på oss med sitt hem eller sin arbetsplats',
         aboutEyebrow: 'Om oss',
         aboutTitle: 'Där kvalitet möter <span style="color:#2d6a4f;">äkta omtanke</span>',
@@ -3027,57 +3072,60 @@
         stat1: 'Customer satisfaction across all homes and offices we maintain.',
         stat2: 'Kotitalousvähennys 2026–2027 for work purchased from a company.',
         stat3: 'Satisfied clients who trust us with their home or workspace.',
+        promoEyebrow: 'Special Offers',
+        promo1: '−20% for new clients for the first three months.',
+        promo2: 'Refer a new regular client — get 1 hour of cleaning for free.',
         aboutFloatingText: 'Satisfied clients who trust us with their home or workspace',
-        aboutEyebrow: 'About us',
-        aboutTitle: 'Where quality cleaning meets <span style="color:#2d6a4f;">true care</span>',
-        aboutDesc: 'Built for a Seinäjoki cleaning startup covering homes, move-outs, windows, balcony glass, offices, and businesses with a 1.5-hour minimum order.',
-        chk1: 'Minimum order 1.5 h',
+        aboutEyebrow: 'About Us',
+        aboutTitle: 'Where quality meets <span style="color:#2d6a4f;">genuine care</span>',
+        aboutDesc: 'Puhdas Koti provides home cleaning, move-out cleaning, window washing, balcony glazing, office cleaning, and business cleaning in Seinäjoki and nearby regions.',
+        chk1: 'Min. order 1.5 h',
         chk2: 'All prices incl. VAT',
         chk3: 'Kotitalousvähennys 40% (2026–2027)',
         chk4: 'Cleaning supplies included',
         chk5: 'Always the same familiar cleaner',
-        chk6: 'No lock-in period',
-        chk7: 'Invoicing after completion',
+        chk6: 'No commitment period',
+        chk7: 'Post-service invoicing',
         chk8: 'Customer satisfaction',
-        aboutQuoteBtn: 'Get a Quote',
-        aboutServicesLink: 'Our services',
-        whyEyebrow: 'Why Choose us',
+        aboutQuoteBtn: 'Request a Quote',
+        aboutServicesLink: 'Our Services',
+        whyEyebrow: 'Why Choose Us',
         whyTitle: 'Cleaning that goes <span style="color:#2d6a4f;">beyond</span> expectations',
-        whyDesc: 'We pair care, reliability, and clear VAT-included pricing on every visit.',
-        why1Title: '1.5-hour minimum',
-        why1Desc: 'Clear 1.5-hour minimum order across home, office, and business cleaning.',
-        why2Title: 'Prices include VAT',
-        why2Desc: 'Displayed hourly rates include VAT and cleaning supplies are included.',
+        whyDesc: 'We combine thorough work, punctuality, and clear pricing on every visit.',
+        why1Title: 'Min. order 1.5 h',
+        why1Desc: 'Clear 1.5-hour minimum order for home, office, and business cleaning.',
+        why2Title: 'All prices incl. VAT',
+        why2Desc: 'Listed hourly rates include VAT and cleaning supplies are included.',
         why3Title: '40% tax deduction',
-        why3Desc: 'For 2026–2027, Kotitalousvähennys is 40% for household work bought from a company.',
+        why3Desc: 'In 2026–2027, Kotitalousvähennys is 40% for household work purchased from a company.',
         why4Title: 'Clear service rates',
-        why4Desc: 'Home, business & office 40 €/h, deep/move/windows 50 €/h, post-renovation 55 €/h.',
-        servicesEyebrow: 'Services & portfolio',
+        why4Desc: 'Home, business & office cleaning €40/h, deep, move-out & windows €50/h, final clean €55/h.',
+        servicesEyebrow: 'Services & Portfolio',
         servicesTitle: 'Services that make your space <span class="text-lime">shine</span>',
-        servicesDesc: 'Expand any row to view pricing, scope tags, and a portfolio photo slot.',
+        servicesDesc: 'Expand an item to view the rate, key checklist items, and portfolio photo slot.',
         bookServiceBtn: 'Book Service',
-        processEyebrow: 'Our Process',
-        processTitle: 'Get a cleaner space in just <span style="color:#2d6a4f;">three steps</span>',
+        processEyebrow: 'How It Works',
+        processTitle: 'A cleaner space in just <span style="color:#2d6a4f;">three steps</span>',
         getInTouchBtn: 'Get in Touch',
-        step1Title: 'Book your service',
-        step1Desc: 'Choose a service (min. 1.5 h) and time via Google Calendar or the inquiry form.',
-        step2Title: 'We do the cleaning',
-        step2Desc: 'We arrive on time with cleaning supplies included and complete the agreed tasks.',
-        step3Title: 'Enjoy a fresh space',
-        step3Desc: 'Step into a clean, refreshed home, office, or handed-over space.',
-        pricingEyebrow: 'Our Pricing',
-        pricingTitle: '<span style="color:#2d6a4f;">Simple</span> pricing for every cleaning need',
-        pricingSub: 'Min. 1.5 h · All prices incl. VAT · Supplies included · 2026–2027 deduction: 40% · Over 10 km from Seinäjoki: €0.55/km.',
+        step1Title: 'Book a Service',
+        step1Desc: 'Choose a service (min. 1.5 h) and time in Google Calendar or send the form.',
+        step2Title: 'We Handle the Cleaning',
+        step2Desc: 'We arrive on schedule with cleaning supplies and clean thoroughly.',
+        step3Title: 'Enjoy a Fresh Space',
+        step3Desc: 'Step into a fresh, tidy home, workspace, or handover property.',
+        pricingEyebrow: 'Pricing',
+        pricingTitle: '<span style="color:#2d6a4f;">Simple</span> pricing for every need',
+        pricingSub: 'Min. 1.5 h · All prices incl. VAT · Supplies included · Deduction 2026–2027: 40% · Over 10 km from Seinäjoki: €0.55/km.',
         freqOneDay: 'Home & Move',
         freqWeekly: 'Windows & Glass',
         freqBiWeekly: 'Business & Office',
         freqMonthly: 'Final Clean',
-        planBasic: 'Kotisiivous (maintenance / one-off)',
-        planStandard: 'Perussiivous (deep home)',
-        planPremium: 'Muuttosiivous (move clean)',
-        planBasicDesc: 'Maintenance or one-off home cleaning (min. 1.5 h, incl. VAT).',
-        planStandardDesc: 'Thorough home cleaning pass (min. 1.5 h, incl. VAT).',
-        planPremiumDesc: 'Detailed move-out cleaning for homes (min. 1.5 h, incl. VAT).',
+        planBasic: 'Home Cleaning (regular / one-off)',
+        planStandard: 'Deep Cleaning (Perussiivous)',
+        planPremium: 'Move-Out Cleaning (Muuttosiivous)',
+        planBasicDesc: 'Regular maintenance or one-off home cleaning (min. 1.5 h, incl. VAT).',
+        planStandardDesc: 'Thorough home refresh and detailed cleaning (min. 1.5 h, incl. VAT).',
+        planPremiumDesc: 'Detailed move-out cleaning for homes and apartments (min. 1.5 h, incl. VAT).',
         perHour: '/ h (incl. VAT)',
         perVisit: '/ h (incl. VAT)',
         perMonth: '/ h (incl. VAT)',
@@ -3089,707 +3137,310 @@
         rmodeChats: 'Screenshots',
         guaranteedText: 'Min. 1.5 h · Incl. VAT · 40% Deduction',
         faqEyebrow: 'FAQ',
-        faqTitle: 'Got any questions? We’ve <span style="color:#2d6a4f;">got answers</span>',
+        faqTitle: 'Questions? We have <span style="color:#2d6a4f;">answers</span>',
         phFirstName: 'First Name',
         phLastName: 'Last Name',
         phEmail: 'Email Address',
         phPhone: 'Phone Number',
-        phMessage: 'Your Message or notes (min. 1.5 h, area m², city)...',
-        optRooms1: 'Min. 1.5 h — 1–2 Rooms',
-        optRooms2: '2–3 h — 3–4 Rooms',
-        optRooms3: '3+ h — 5+ Rooms / Space',
-        optBath1: '1 Bathroom / Sauna',
-        optBath2: '2+ Bathrooms / Office',
+        phMessage: 'Message or details (e.g. min. 1.5 h, square meters, town)...',
+        optRooms1: 'Min. 1.5 h — 1–2 rooms',
+        optRooms2: '2–3 h — 3–4 rooms',
+        optRooms3: '3+ h — 5+ rooms / property',
+        optBath1: '1 bathroom / sauna',
+        optBath2: '2+ bathrooms / workspace',
         submitBtn: 'Request a Service',
-        formSentMsg: 'Draft request recorded locally (no external submission).',
+        formSentMsg: 'Draft booking request recorded locally (no external submission).',
         gcalTitle: 'Google Calendar — Appointment Scheduling',
         gcalToggleBtn: 'Hide / show calendar',
-        gcalDesc: 'Book an available slot directly via Google Calendar.',
+        gcalDesc: 'Book an available slot directly in Google Calendar.',
         gcalApplyBtn: 'Set link',
         contactEyebrow: 'Contact',
-        contactTitle: 'Book your cleaning service <span style="color:#2d6a4f;">today</span>',
-        contactDesc: 'Min. order 1.5 h, prices incl. VAT, and supplies included. Over 10 km from Seinäjoki: €0.55/km.',
-        lblEmail: 'Email Address',
-        lblPhone: 'Phone Number',
+        contactTitle: 'Book your cleaning <span style="color:#2d6a4f;">today</span>',
+        contactDesc: 'Minimum order 1.5 h, prices incl. VAT and supplies included. Over 10 km from Seinäjoki: €0.55/km.',
+        lblEmail: 'Email',
+        lblPhone: 'Phone',
         lblLocation: 'Service Area & Address',
         valLocation: 'Seinäjoki / South Ostrobothnia (Draft Address)',
         whatsappBtnText: 'Message on WhatsApp',
-        whatsappPresetMsg: 'Hello, I would like to order your cleaning services.',
-        m1Title: 'Kotitalousvähennys',
-        m1Text: 'For 2026–2027, Kotitalousvähennys is 40% for household work purchased from a company (draft).',
-        m2Title: 'Min. Order, VAT & Supplies',
+        whatsappPresetMsg: 'Hello, I would like to book your cleaning services.',
+        m1Title: 'Household Deduction',
+        m1Text: 'In 2026–2027, Kotitalousvähennys for cleaning work bought from a company is 40% (draft).',
+        m2Title: 'Minimum Order, VAT & Supplies',
         m2Text: 'Minimum order is 1.5 hours, all prices include VAT, and cleaning supplies are included.',
-        m3Title: 'Travel Rate (Seinäjoki)',
-        m3Text: 'Distance beyond 10 km from Seinäjoki center is charged at €0.55/km (draft).',
+        m3Title: 'Travel Fee (Seinäjoki)',
+        m3Text: 'Distances over 10 km from central Seinäjoki are charged at €0.55/km (draft).',
         m4Title: 'Service Areas',
-        m4Text: 'Main hub Seinäjoki and South Ostrobothnia, neighboring and other regions by agreement.',
-        covEyebrow: 'Service Coverage — Finland',
-        covTitle: 'Centered in <span style="color:#2d6a4f;">Seinäjoki</span> &amp; surrounding regions',
-        covDesc: 'Click or select any region on the map. South Ostrobothnia (Seinäjoki) is our home base, neighboring regions are surrounding areas, and other regions are by agreement.',
+        m4Text: 'Main hub Seinäjoki and South Ostrobothnia, neighboring regions, and other areas by agreement.',
+        covEyebrow: 'Service Areas — Finland',
+        covTitle: 'Centered in <span style="color:#2d6a4f;">Seinäjoki</span> &amp; nearby regions',
+        covDesc: 'Select a region on the map or quick bar. South Ostrobothnia (Seinäjoki) is our main hub, neighboring regions are local areas, and other regions are served by agreement.',
         legHub: 'Main Hub: Seinäjoki / South Ostrobothnia',
-        legCore: 'Surrounding regions',
-        legAgreement: 'By agreement',
+        legCore: 'Neighboring Regions',
+        legAgreement: 'By Agreement',
         covBookRegionBtn: 'Book for this region',
         covQuickLabel: 'Select region',
         tierHubLabel: 'Main Hub & Home Base — Seinäjoki',
-        tierCoreLabel: 'Surrounding Region Around Seinäjoki',
+        tierCoreLabel: 'Neighboring Region near Seinäjoki',
         tierAgreementLabel: 'Other Regions — By Agreement',
-        newsTitle: 'Subscribe to our cleaning <span class="text-lime">newsletter</span>',
-        phNewsEmail: 'Your Email Address',
+        newsTitle: 'Subscribe for cleaning tips and <span class="text-lime">updates</span>',
+        phNewsEmail: 'Your email address',
         newsBtn: 'Subscribe',
         newsSentMsg: 'Newsletter placeholder confirmed.',
-        footerAbout: 'Puhdas Koti — Nordic minimalist starter template for a Seinäjoki cleaning startup.',
-        hoursTitle: 'Working Time (draft)',
+        footerAbout: 'Puhdas Koti — Nordic minimalist draft for a starting cleaning business in Seinäjoki.',
+        hoursTitle: 'Opening Hours (draft)',
         hoursVal1: 'Mon–Fri: 08:00–18:00',
-        hoursVal2: 'Sat–Sun: By arrangement',
-        colSite: 'Website',
-        colMarket: 'Finland & Info',
+        hoursVal2: 'Sat–Sun: By agreement',
+        colSite: 'Site',
+        colMarket: 'Finland & Terms',
         copyright: '© 2026 Puhdas Koti. All rights reserved (Placeholder).'
       }
     };
 
     const SERVICES_LIST = [
       {
-        num: '(01)',
-        title: { fi: 'Kotisiivous — 40 €/h', sv: 'Hemstädning — 40 €/h', en: 'Kotisiivous (Home cleaning) — 40 €/h' },
-        summary: {
-          fi: 'Ylläpitosiivous, perusiivous (50 €/h) ja kertasiivous (min. 1,5 h, sis. ALV, aineet mukana).',
-          sv: 'Underhållsstädning, grundstädning (50 €/h) och engångsstädning (min. 1,5 h, inkl. moms).',
-          en: 'Ylläpitosiivous, perusiivous (50 €/h), and kertasiivous (min. 1.5 h, incl. VAT, supplies included).'
-        },
-        tags: {
-          fi: ['Ylläpitosiivous 40 €/h', 'Perusiivous 50 €/h', 'Kertasiivous', 'Min. 1,5 h · Sis. ALV'],
-          sv: ['Underhåll 40 €/h', 'Grundstädning 50 €/h', 'Engångsstädning', 'Min. 1,5 h · Inkl. moms'],
-          en: ['Maintenance 40 €/h', 'Perusiivous 50 €/h', 'One-off clean', 'Min. 1.5 h · Incl. VAT']
-        },
-        img: SCENE_IMGS.s1,
-        caption: { fi: 'Portfolio-paikka 01 — Kotisiivous', sv: 'Portfoloplats 01 — Hemstädning', en: 'Portfolio Slot 01 — Home Cleaning' }
+        num: '01',
+        fi: { title: 'Kotisiivous — 40 €/h (min. 1,5 h, sis. ALV)', summary: 'Säännöllinen tai kertaluonteinen kodin ylläpitosiivous. Siivousaineet sisältyvät.', tags: ['Min. 1,5 h', 'Sis. ALV', 'Aineet mukana', 'Kotitalousvähennys 40 %'] },
+        sv: { title: 'Hemstädning — 40 €/h (min. 1,5 h, inkl. moms)', summary: 'Regelbunden eller engångsstädning i hemmet. Rengöringsmedel ingår.', tags: ['Min. 1,5 h', 'Inkl. moms', 'Medel ingår', 'Avdrag 40 %'] },
+        en: { title: 'Home Cleaning — €40/h (min. 1.5 h, incl. VAT)', summary: 'Regular or one-off home maintenance cleaning. Cleaning supplies included.', tags: ['Min. 1.5 h', 'Incl. VAT', 'Supplies incl.', '40% Deduction'] },
+        img: SCENE_IMGS.s1
       },
       {
-        num: '(02)',
-        title: { fi: 'Muuttosiivous — 50 €/h', sv: 'Flyttstädning — 50 €/h', en: 'Muuttosiivous (Move-out cleaning) — 50 €/h' },
-        summary: {
-          fi: 'Huolellinen muuttosiivous asuntoihin ja kohteisiin (min. 1,5 h, sis. ALV).',
-          sv: 'Noggrann flyttstädning av bostäder och objekt (min. 1,5 h, inkl. moms).',
-          en: 'Thorough move-out cleaning for homes and properties (min. 1.5 h, incl. VAT).'
-        },
-        tags: {
-          fi: ['Muuttosiivous 50 €/h', 'Kaapit & tasot', 'Lattiat', 'Min. 1,5 h · Sis. ALV'],
-          sv: ['Flyttstädning 50 €/h', 'Skåp & ytor', 'Golv', 'Min. 1,5 h · Inkl. moms'],
-          en: ['Move-out 50 €/h', 'Cabinets & surfaces', 'Floors', 'Min. 1.5 h · Incl. VAT']
-        },
-        img: SCENE_IMGS.s2,
-        caption: { fi: 'Portfolio-paikka 02 — Muuttosiivous', sv: 'Portfoloplats 02 — Flyttstädning', en: 'Portfolio Slot 02 — Move-Out' }
+        num: '02',
+        fi: { title: 'Perussiivous — 50 €/h (min. 1,5 h, sis. ALV)', summary: 'Perusteellisempi kodin tai tilan puhdistus ja pintojen läpikäynti.', tags: ['Min. 1,5 h', 'Sis. ALV', 'Pintojen pesu', 'Keittiö & kylpyhuone'] },
+        sv: { title: 'Grundstädning — 50 €/h (min. 1,5 h, inkl. moms)', summary: 'Noggrannare genomgång och rengöring av bostad eller utrymme.', tags: ['Min. 1,5 h', 'Inkl. moms', 'Ytor & lister', 'Kök & badrum'] },
+        en: { title: 'Deep Cleaning — €50/h (min. 1.5 h, incl. VAT)', summary: 'Thorough home or room cleaning covering detailed surfaces.', tags: ['Min. 1.5 h', 'Incl. VAT', 'Detailed surfaces', 'Kitchen & bath'] },
+        img: SCENE_IMGS.s2
       },
       {
-        num: '(03)',
-        title: { fi: 'Ikkunoiden pesu / Ikkunanpesu — 50 €/h', sv: 'Fönsterputs — 50 €/h', en: 'Ikkunoiden pesu / Ikkunanpesu — 50 €/h' },
-        summary: {
-          fi: 'Ikkunoiden ja ikkunanpesu selkeällä tuntihinnalla (min. 1,5 h, sis. ALV).',
-          sv: 'Fönsterputsning till tydligt timpris (min. 1,5 h, inkl. moms).',
-          en: 'Window cleaning at a clear hourly rate (min. 1.5 h, incl. VAT).'
-        },
-        tags: {
-          fi: ['Ikkunoiden pesu 50 €/h', 'Ikkunanpesu', 'Puitteet & lasit', 'Min. 1,5 h · Sis. ALV'],
-          sv: ['Fönsterputs 50 €/h', 'Karmar & glas', 'Klar sikt', 'Min. 1,5 h · Inkl. moms'],
-          en: ['Window cleaning 50 €/h', 'Frames & glass', 'Streak-free finish', 'Min. 1.5 h · Incl. VAT']
-        },
-        img: SCENE_IMGS.window,
-        caption: { fi: 'Portfolio-paikka 03 — Ikkunanpesu', sv: 'Portfoloplats 03 — Fönsterputs', en: 'Portfolio Slot 03 — Window Cleaning' }
+        num: '03',
+        fi: { title: 'Muuttosiivous — 50 €/h (min. 1,5 h, sis. ALV)', summary: 'Huolellinen muuttosiivous tyhjenevään tai uuteen kotiin.', tags: ['Min. 1,5 h', 'Sis. ALV', 'Kaapistot & pinnat', 'Muuttovalmis'] },
+        sv: { title: 'Flyttstädning — 50 €/h (min. 1,5 h, inkl. moms)', summary: 'Noggrann flyttstädning inför utflyttning eller inflyttning.', tags: ['Min. 1,5 h', 'Inkl. moms', 'Skåp & ytor', 'Infärdigt'] },
+        en: { title: 'Move-Out Cleaning — €50/h (min. 1.5 h, incl. VAT)', summary: 'Detailed move-out cleaning for vacating or incoming homes.', tags: ['Min. 1.5 h', 'Incl. VAT', 'Cabinets & surfaces', 'Handover ready'] },
+        img: SCENE_IMGS.s3
       },
       {
-        num: '(04)',
-        title: { fi: 'Yrityssiivous — 40 €/h', sv: 'Företagsstädning — 40 €/h', en: 'Yrityssiivous (Business cleaning) — 40 €/h' },
-        summary: {
-          fi: 'Siivous yritysten tiloihin Seinäjoella ja lähialueilla (min. 1,5 h, sis. ALV).',
-          sv: 'Städning för företagslokaler i Seinäjoki med omnejd (min. 1,5 h, inkl. moms).',
-          en: 'Cleaning for business spaces around Seinäjoki (min. 1.5 h, incl. VAT).'
-        },
-        tags: {
-          fi: ['Yrityssiivous 40 €/h', 'Yleiset tilat', 'Säännöllinen tai kerta', 'Min. 1,5 h · Sis. ALV'],
-          sv: ['Företagsstäd 40 €/h', 'Gemensamma ytor', 'Fast eller enstaka', 'Min. 1,5 h · Inkl. moms'],
-          en: ['Business 40 €/h', 'Shared areas', 'Regular or one-off', 'Min. 1.5 h · Incl. VAT']
-        },
-        img: SCENE_IMGS.office,
-        caption: { fi: 'Portfolio-paikka 04 — Yrityssiivous', sv: 'Portfoloplats 04 — Företagsstädning', en: 'Portfolio Slot 04 — Business' }
+        num: '04',
+        fi: { title: 'Ikkunoiden pesu / Ikkunanpesu — 50 €/h (min. 1,5 h, sis. ALV)', summary: 'Kirkkaat ikkunat ja lasipinnat huolellisesti puhdistettuina.', tags: ['Min. 1,5 h', 'Sis. ALV', 'Sisä- & ulkopinnat', 'Karmin pyyhintä'] },
+        sv: { title: 'Fönsterputs — 50 €/h (min. 1,5 h, inkl. moms)', summary: 'Klara fönster och glasytor noggrant rengjorda.', tags: ['Min. 1,5 h', 'Inkl. moms', 'In- & utsida', 'Karmar'] },
+        en: { title: 'Window Cleaning — €50/h (min. 1.5 h, incl. VAT)', summary: 'Clear windows and glass surfaces cleaned with care.', tags: ['Min. 1.5 h', 'Incl. VAT', 'Inside & outside', 'Frames wiped'] },
+        img: SCENE_IMGS.window
       },
       {
-        num: '(05)',
-        title: { fi: 'Parvekelasien pesu — Sopimuksen mukaan', sv: 'Inglasad balkong — Enligt överenskommelse', en: 'Parvekelasien pesu — By agreement' },
-        summary: {
-          fi: 'Parvekelasien pesu hinnoitellaan ja sovitaan tapauskohtaisesti (luonnos).',
-          sv: 'Rengöring av balkonginglasning avtalas från fall till fall (utkast).',
-          en: 'Balcony glass cleaning arranged and priced by agreement (draft).'
-        },
-        tags: {
-          fi: ['Parvekelasien pesu', 'Sopimuksen mukaan', 'Lasipinnat', 'Kohdekohtainen'],
-          sv: ['Balkongglas', 'Enligt överenskommelse', 'Glasytor', 'Efter objekt'],
-          en: ['Balcony glass', 'By agreement', 'Glass panels', 'Custom quote']
-        },
-        img: SCENE_IMGS.window,
-        caption: { fi: 'Portfolio-paikka 05 — Parvekelasien pesu', sv: 'Portfoloplats 05 — Balkongglas', en: 'Portfolio Slot 05 — Balcony Glass' }
+        num: '05',
+        fi: { title: 'Yrityssiivous — 40 €/h (min. 1,5 h, sis. ALV)', summary: 'Luotettava siivous yrityksille ja liiketiloille Seinäjoella ja lähialueilla.', tags: ['Min. 1,5 h', 'Sis. ALV', 'Yritykset & liiketilat', 'Joustava aikataulu'] },
+        sv: { title: 'Företagsstädning — 40 €/h (min. 1,5 h, inkl. moms)', summary: 'Pålitlig städning för företag och affärslokaler kring Seinäjoki.', tags: ['Min. 1,5 h', 'Inkl. moms', 'Företag & butiker', 'Flexibla tider'] },
+        en: { title: 'Business Cleaning — €40/h (min. 1.5 h, incl. VAT)', summary: 'Reliable cleaning for businesses and commercial spaces around Seinäjoki.', tags: ['Min. 1,5 h', 'Incl. VAT', 'Businesses & retail', 'Flexible schedule'] },
+        img: SCENE_IMGS.office
       },
       {
-        num: '(06)',
-        title: { fi: 'Loppusiivous (remontti / rakennus) — 55 €/h', sv: 'Slutstädning (renovering / bygge) — 55 €/h', en: 'Loppusiivous (post-renovation / build) — 55 €/h' },
-        summary: {
-          fi: 'Loppusiivous remontin tai rakentamisen jälkeen (min. 1,5 h, sis. ALV).',
-          sv: 'Slutstädning efter renovering eller byggnation (min. 1,5 h, inkl. moms).',
-          en: 'Final cleaning after renovation or construction (min. 1.5 h, incl. VAT).'
-        },
-        tags: {
-          fi: ['Loppusiivous 55 €/h', 'Remontin jälkeen', 'Rakentamisen jälkeen', 'Min. 1,5 h · Sis. ALV'],
-          sv: ['Slutstädning 55 €/h', 'Efter renovering', 'Efter bygge', 'Min. 1,5 h · Inkl. moms'],
-          en: ['Final clean 55 €/h', 'After renovation', 'After construction', 'Min. 1.5 h · Incl. VAT']
-        },
-        img: SCENE_IMGS.s4,
-        caption: { fi: 'Portfolio-paikka 06 — Loppusiivous', sv: 'Portfoloplats 06 — Slutstädning', en: 'Portfolio Slot 06 — Final Clean' }
+        num: '06',
+        fi: { title: 'Parvekelasien pesu — Sopimuksen mukaan (min. 1,5 h, sis. ALV)', summary: 'Parvekelasituksen puhdistus kohteen ja lasien määrän mukaan.', tags: ['Min. 1,5 h', 'Sis. ALV', 'Sopimuksen mukaan', 'Parvekelasit'] },
+        sv: { title: 'Balkongglasputs — Enligt överenskommelse (min. 1,5 h, inkl. moms)', summary: 'Rengöring av balkongglas anpassat efter objekt och antal glas.', tags: ['Min. 1,5 h', 'Inkl. moms', 'Enligt överenskommelse', 'Balkongglas'] },
+        en: { title: 'Balcony Glass Cleaning — By agreement (min. 1.5 h, incl. VAT)', summary: 'Balcony glass cleaning tailored to the property and glass panels.', tags: ['Min. 1.5 h', 'Incl. VAT', 'By agreement', 'Balcony glazing'] },
+        img: SCENE_IMGS.window
       },
       {
-        num: '(07)',
-        title: { fi: 'Toimistosiivous — 40 €/h', sv: 'Kontorsstädning — 40 €/h', en: 'Toimistosiivous (Office cleaning) — 40 €/h' },
-        summary: {
-          fi: 'Siivous toimisto- ja työtiloihin Seinäjoella ja lähialueilla (min. 1,5 h, sis. ALV).',
-          sv: 'Städning för kontor och arbetsytor i Seinäjoki med omnejd (min. 1,5 h, inkl. moms).',
-          en: 'Cleaning for offices and workspaces around Seinäjoki (min. 1.5 h, incl. VAT).'
-        },
-        tags: {
-          fi: ['Toimistosiivous 40 €/h', 'Työpisteet', 'Kokoustilat', 'Min. 1,5 h · Sis. ALV'],
-          sv: ['Kontorsstäd 40 €/h', 'Arbetsplatser', 'Mötesrum', 'Min. 1,5 h · Inkl. moms'],
-          en: ['Office 40 €/h', 'Workstations', 'Meeting rooms', 'Min. 1.5 h · Incl. VAT']
-        },
-        img: SCENE_IMGS.office,
-        caption: { fi: 'Portfolio-paikka 07 — Toimistosiivous', sv: 'Portfoloplats 07 — Kontorsstädning', en: 'Portfolio Slot 07 — Office Cleaning' }
+        num: '07',
+        fi: { title: 'Loppusiivous (remontti / rakennus) — 55 €/h (min. 1,5 h, sis. ALV)', summary: 'Rakennus- ja remonttipölyn poisto sekä viimeistelysiivous.', tags: ['Min. 1,5 h', 'Sis. ALV', 'Remontti & rakennus', 'Pölynpoisto'] },
+        sv: { title: 'Slutstädning (renovering / bygge) — 55 €/h (min. 1,5 h, inkl. moms)', summary: 'Borttagning av bygg- och renoveringsdamm samt slutfinish.', tags: ['Min. 1,5 h', 'Inkl. moms', 'Renovering & bygge', 'Dammborttagning'] },
+        en: { title: 'Final Clean (renovation / construction) — €55/h (min. 1.5 h, incl. VAT)', summary: 'Post-renovation and construction dust removal and finishing clean.', tags: ['Min. 1,5 h', 'Incl. VAT', 'Renovation & build', 'Dust removal'] },
+        img: SCENE_IMGS.s4
+      },
+      {
+        num: '08',
+        fi: { title: 'Toimistosiivous — 40 €/h (min. 1,5 h, sis. ALV)', summary: 'Siistit työpisteet, neuvottelutilat, keittiö ja saniteettitilat.', tags: ['Min. 1,5 h', 'Sis. ALV', 'Työpisteet & taukotilat', 'Siisti työympäristö'] },
+        sv: { title: 'Kontorsstädning — 40 €/h (min. 1,5 h, inkl. moms)', summary: 'Rena arbetsplatser, mötesrum, pentry och sanitetsutrymmen.', tags: ['Min. 1,5 h', 'Inkl. moms', 'Kontor & pentry', 'Fräsch arbetsmiljö'] },
+        en: { title: 'Office Cleaning — €40/h (min. 1.5 h, incl. VAT)', summary: 'Clean workstations, meeting rooms, kitchenettes, and restrooms.', tags: ['Min. 1,5 h', 'Incl. VAT', 'Desks & breakrooms', 'Tidy workspace'] },
+        img: SCENE_IMGS.office
       }
     ];
 
-    /* Trustpilot & Google source reviews temporarily commented out
-    const SOURCE_REVIEWS = [
-      { badge: 'Trustpilot · Placeholder', score: '5.0 / 5', author: 'Esimerkki 01', text: { fi: 'Paikkamerkki Trustpilot-arvostelulle (suomi / ruotsi / englanti).', sv: 'Platshållare för Trustpilot-omdöme.', en: 'Placeholder for Trustpilot review.' } },
-      { badge: 'Google Maps · Placeholder', score: '5.0 / 5', author: 'Esimerkki 02', text: { fi: 'Paikkamerkki Google-arvostelulle asiakkaan kokemuksesta.', sv: 'Platshållare för Google-omdöme från kund.', en: 'Placeholder for Google Maps review.' } },
-      { badge: 'Trustpilot / Google · Placeholder', score: '4.9 / 5', author: 'Esimerkki 03', text: { fi: 'Paikkamerkki kolmannelle arvostelukortille.', sv: 'Platshållare för tredje omdömeskort.', en: 'Placeholder for third review card.' } }
-    ];
-    */
-
-    // Replace each URL below with your own screenshot URLs when ready
-    const CHAT_SHOTS = [
-      { id: 'c1', code: 'CHAT_IMG_01', src: SCENE_IMGS.chatPlaceholder },
-      { id: 'c2', code: 'CHAT_IMG_02', src: SCENE_IMGS.chatPlaceholder },
-      { id: 'c3', code: 'CHAT_IMG_04', src: SCENE_IMGS.chatPlaceholder },
-      { id: 'c4', code: 'CHAT_IMG_04', src: SCENE_IMGS.chatPlaceholder }
-    ];
-
-    const PRICING_BY_FREQ = {
+    const PRICING_PLANS = {
       oneday: [
-        { key: 'planBasic', descKey: 'planBasicDesc', price: '40 €', unitKey: 'perHour', featured: false, bullets: { fi: ['Kotisiivous (ylläpito / kerta)', 'Minimitilaus 1,5 h', 'Hinta sisältää ALV:n', 'Kotitalousvähennys 40 % (2026–2027)'], sv: ['Hemstädning (underhåll / engångs)', 'Minibeställning 1,5 h', 'Pris inkl. moms', 'Hushållsavdrag 40 % (2026–2027)'], en: ['Kotisiivous (maintenance / one-off)', 'Min. order 1.5 h', 'Price incl. VAT', 'Kotitalousvähennys 40% (2026–2027)'] } },
-        { key: 'planStandard', descKey: 'planStandardDesc', price: '50 €', unitKey: 'perVisit', featured: true, bullets: { fi: ['Perussiivous koteihin', 'Minimitilaus 1,5 h', 'Hinta sisältää ALV:n', 'Kotitalousvähennys 40 % (2026–2027)'], sv: ['Grundstädning för hem', 'Minibeställning 1,5 h', 'Pris inkl. moms', 'Hushållsavdrag 40 % (2026–2027)'], en: ['Perussiivous home clean', 'Min. order 1.5 h', 'Price incl. VAT', 'Kotitalousvähennys 40% (2026–2027)'] } },
-        { key: 'planPremium', descKey: 'planPremiumDesc', price: '50 €', unitKey: 'perHour', featured: false, bullets: { fi: ['Muuttosiivous 50 €/h', 'Minimitilaus 1,5 h', 'Hinta sisältää ALV:n', 'Siivousaineet sisältyvät'], sv: ['Flyttstädning 50 €/h', 'Minibeställning 1,5 h', 'Pris inkl. moms', 'Rengöringsmedel ingår'], en: ['Muuttosiivous 50 €/h', 'Min. order 1.5 h', 'Price incl. VAT', 'Supplies included'] } }
+        { nameKey: 'planBasic', descKey: 'planBasicDesc', price: '40 €', unitKey: 'perHour', featured: false, serviceVal: 'Kotisiivous (40 €/h)', items: ['Min. 1,5 h', 'Sis. ALV & siivousaineet', 'Kotitalousvähennys 40 % (2026–2027)'] },
+        { nameKey: 'planStandard', descKey: 'planStandardDesc', price: '50 €', unitKey: 'perVisit', featured: true, serviceVal: 'Perussiivous (50 €/h)', items: ['Min. 1,5 h', 'Sis. ALV & siivousaineet', 'Kotitalousvähennys 40 % (2026–2027)'] },
+        { nameKey: 'planPremium', descKey: 'planPremiumDesc', price: '50 €', unitKey: 'perMonth', featured: false, serviceVal: 'Muuttosiivous (50 €/h)', items: ['Min. 1,5 h', 'Sis. ALV & siivousaineet', 'Kotitalousvähennys 40 % (2026–2027)'] }
       ],
       weekly: [
-        { key: 'planBasic', descKey: 'planBasicDesc', price: '50 €', unitKey: 'perHour', featured: false, bullets: { fi: ['Ikkunoiden pesu / ikkunanpesu', '50 €/h (sis. ALV)', 'Minimitilaus 1,5 h', 'Kotitalousvähennys 40 % (2026–2027)'], sv: ['Fönsterputsning / ikkunanpesu', '50 €/h (inkl. moms)', 'Minibeställning 1,5 h', 'Hushållsavdrag 40 % (2026–2027)'], en: ['Ikkunoiden pesu / ikkunanpesu', '50 €/h (incl. VAT)', 'Min. order 1.5 h', 'Kotitalousvähennys 40% (2026–2027)'] } },
-        { key: 'planStandard', descKey: 'planStandardDesc', price: '50 €', unitKey: 'perVisit', featured: true, bullets: { fi: ['Ikkunanpesu 50 €/h', 'Minimitilaus 1,5 h', 'Hinta sisältää ALV:n', 'Seinäjoki & lähialueet'], sv: ['Fönsterputs 50 €/h', 'Minibeställning 1,5 h', 'Pris inkl. moms', 'Seinäjoki & närområde'], en: ['Window cleaning 50 €/h', 'Min. order 1.5 h', 'Price incl. VAT', 'Seinäjoki & nearby'] } },
-        { key: 'planPremium', descKey: 'planPremiumDesc', price: 'Sovitaan', unitKey: 'perHour', featured: false, bullets: { fi: ['Parvekelasien pesu', 'Sopimuksen mukaan', 'Kohdekohtainen arvio', 'Yhteys lomakkeella'], sv: ['Balkongglasrengöring', 'Enligt överenskommelse', 'Bedömning per objekt', 'Kontakt via formulär'], en: ['Parvekelasien pesu', 'By agreement', 'Assessed per property', 'Book via inquiry'] } }
+        { name: 'Ikkunoiden pesu / Ikkunanpesu', desc: 'Kirkkaat ikkunat ja lasipinnat (min. 1,5 h, sis. ALV).', price: '50 €', unitKey: 'perHour', featured: true, serviceVal: 'Ikkunoiden pesu / Ikkunanpesu (50 €/h)', items: ['Min. 1,5 h', 'Sis. ALV', 'Yli 10 km Seinäjoelta: 0,55 €/km'] },
+        { name: 'Parvekelasien pesu', desc: 'Parvekelasien puhdistus kohteen mukaan (min. 1,5 h, sis. ALV).', price: 'Sop.', unitKey: 'perVisit', featured: false, serviceVal: 'Parvekelasien pesu', items: ['Min. 1,5 h', 'Sis. ALV', 'Sopimuksen mukaan'] },
+        { nameKey: 'planBasic', descKey: 'planBasicDesc', price: '40 €', unitKey: 'perMonth', featured: false, serviceVal: 'Kotisiivous (40 €/h)', items: ['Min. 1,5 h', 'Sis. ALV & aineet mukana', 'Kotitalousvähennys 40 %'] }
       ],
       biweekly: [
-        { key: 'planBasic', descKey: 'planBasicDesc', price: '40 €', unitKey: 'perHour', featured: false, bullets: { fi: ['Yrityssiivous 40 €/h', 'Minimitilaus 1,5 h', 'Hinta sisältää ALV:n', 'Siivousaineet sisältyvät'], sv: ['Företagsstädning 40 €/h', 'Minibeställning 1,5 h', 'Pris inkl. moms', 'Rengöringsmedel ingår'], en: ['Yrityssiivous 40 €/h', 'Min. order 1.5 h', 'Price incl. VAT', 'Supplies included'] } },
-        { key: 'planStandard', descKey: 'planStandardDesc', price: '40 €', unitKey: 'perVisit', featured: true, bullets: { fi: ['Toimistosiivous 40 €/h', 'Minimitilaus 1,5 h', 'Hinta sisältää ALV:n', 'Työ- ja taukotilat'], sv: ['Kontorsstädning 40 €/h', 'Minibeställning 1,5 h', 'Pris inkl. moms', 'Arbets- och pentryytor'], en: ['Toimistosiivous 40 €/h', 'Min. order 1.5 h', 'Price incl. VAT', 'Work & break spaces'] } },
-        { key: 'planPremium', descKey: 'planPremiumDesc', price: '55 €', unitKey: 'perHour', featured: false, bullets: { fi: ['Loppusiivous 55 €/h', 'Remontin tai rakentamisen jälkeen', 'Minimitilaus 1,5 h', 'Hinta sisältää ALV:n'], sv: ['Slutstädning 55 €/h', 'Efter renovering eller bygge', 'Minibeställning 1,5 h', 'Pris inkl. moms'], en: ['Loppusiivous 55 €/h', 'After renovation or build', 'Min. order 1.5 h', 'Price incl. VAT'] } }
+        { name: 'Yrityssiivous', desc: 'Joustava siivous yrityksille ja liiketiloille (min. 1,5 h, sis. ALV).', price: '40 €', unitKey: 'perHour', featured: false, serviceVal: 'Yrityssiivous (40 €/h)', items: ['Min. 1,5 h', 'Sis. ALV', 'Seinäjoki & lähialueet'] },
+        { name: 'Toimistosiivous', desc: 'Työpisteiden, keittiön ja yhteistilojen siisteys (min. 1,5 h, sis. ALV).', price: '40 €', unitKey: 'perVisit', featured: true, serviceVal: 'Toimistosiivous (40 €/h)', items: ['Min. 1,5 h', 'Sis. ALV', 'Sopiva rytmi'] },
+        { name: 'Loppusiivous (remontti / rakennus)', desc: 'Remontin tai rakentamisen jälkeinen siivous (min. 1,5 h, sis. ALV).', price: '55 €', unitKey: 'perMonth', featured: false, serviceVal: 'Loppusiivous (55 €/h)', items: ['Min. 1,5 h', 'Sis. ALV', 'Pölynpoisto & viimeistely'] }
       ],
       monthly: [
-        { key: 'planBasic', descKey: 'planBasicDesc', price: '55 €', unitKey: 'perHour', featured: false, bullets: { fi: ['Loppusiivous 55 €/h', 'Remontin tai rakentamisen jälkeen', 'Minimitilaus 1,5 h', 'Hinta sisältää ALV:n'], sv: ['Slutstädning 55 €/h', 'Efter renovering eller bygge', 'Minibeställning 1,5 h', 'Pris inkl. moms'], en: ['Loppusiivous 55 €/h', 'After renovation or build', 'Min. order 1.5 h', 'Price incl. VAT'] } },
-        { key: 'planStandard', descKey: 'planStandardDesc', price: '40 €', unitKey: 'perVisit', featured: true, bullets: { fi: ['Koti- ja toimistosiivous 40 €/h', 'Minimitilaus 1,5 h', 'Hinta sisältää ALV:n', 'Kotitalousvähennys 40 % (2026–2027)'], sv: ['Hem- och kontorsstäd 40 €/h', 'Minibeställning 1,5 h', 'Pris inkl. moms', 'Hushållsavdrag 40 % (2026–2027)'], en: ['Home & office 40 €/h', 'Min. order 1.5 h', 'Price incl. VAT', 'Kotitalousvähennys 40% (2026–2027)'] } },
-        { key: 'planPremium', descKey: 'planPremiumDesc', price: '50 €', unitKey: 'perHour', featured: false, bullets: { fi: ['Perussiivous, muutto & ikkunat 50 €/h', 'Minimitilaus 1,5 h', 'Hinta sisältää ALV:n', 'Parvekelasit sopimuksen mukaan'], sv: ['Grund, flytt & fönster 50 €/h', 'Minibeställning 1,5 h', 'Pris inkl. moms', 'Balkongglas enligt avtal'], en: ['Deep, move & windows 50 €/h', 'Min. order 1.5 h', 'Price incl. VAT', 'Balcony glass by agreement'] } }
+        { name: 'Loppusiivous (remontti / rakennus)', desc: 'Rakennus- ja remonttikohteen loppusiivous (min. 1,5 h, sis. ALV).', price: '55 €', unitKey: 'perHour', featured: true, serviceVal: 'Loppusiivous (55 €/h)', items: ['Min. 1,5 h', 'Sis. ALV', 'Kohdekohtainen arvio'] },
+        { nameKey: 'planStandard', descKey: 'planStandardDesc', price: '50 €', unitKey: 'perVisit', featured: false, serviceVal: 'Perussiivous (50 €/h)', items: ['Min. 1,5 h', 'Sis. ALV & aineet mukana', 'Kotitalousvähennys 40 %'] },
+        { nameKey: 'planPremium', descKey: 'planPremiumDesc', price: '50 €', unitKey: 'perMonth', featured: false, serviceVal: 'Muuttosiivous (50 €/h)', items: ['Min. 1,5 h', 'Sis. ALV & aineet mukana', 'Kotitalousvähennys 40 %'] }
       ]
     };
 
-    const QUOTES_LIST = [
+    const TESTIMONIALS_LIST = [
       {
-        text: {
-          fi: '“Paikkamerkki asiakasarvostelulle. Selkeä tuntihinta ja siisti työnjälki Seinäjoella.”',
-          sv: '“Platshållare för kundomdöme. Tydligt timpris och prydligt resultat i Seinäjoki.”',
-          en: '“Placeholder for a client review. Clear hourly pricing and tidy work in Seinäjoki.”'
+        quote: {
+          fi: 'Selkeä hinnoittelu ja täsmällinen palvelu Seinäjoella. Minimitilaus 1,5 h ja ALV-merkinnät olivat heti esillä.',
+          sv: 'Tydlig prissättning och punktlig service i Seinäjoki. Minibeställning 1,5 h och moms framgick direkt.',
+          en: 'Clear pricing and punctual service in Seinäjoki. The 1.5 h minimum and VAT details were clear upfront.'
         },
-        author: 'Aino K. (Placeholder)',
-        role: { fi: 'Kotiasiakas — Luonnos', sv: 'Hemkund — Utkast', en: 'Home Owner — Draft' }
+        author: 'Esimerkki-asiakas A (Placeholder)',
+        role: { fi: 'Kotisiivous — Seinäjoki', sv: 'Hemstädning — Seinäjoki', en: 'Home Cleaning — Seinäjoki' }
       },
       {
-        text: {
-          fi: '“Toinen paikkamerkki Trustpilot- tai Google-palautteelle. Lisää tähän omat arvostelusi.”',
-          sv: '“Andra platshållare för Trustpilot- eller Google-omdöme. Fyll i egna omdömen här.”',
-          en: '“Second placeholder slot for a Trustpilot or Google review. Add your real feedback here.”'
+        quote: {
+          fi: 'Muuttosiivous ja toimistosiivous hoituivat sovitusti. Helppo varata aika ja kysyä lisätietoja.',
+          sv: 'Flyttstädning och kontorsstädning sköttes enligt avtal. Enkelt att boka och fråga.',
+          en: 'Move-out and office cleaning were handled on schedule. Easy to book and communicate.'
         },
-        author: 'Mikko S. (Placeholder)',
-        role: { fi: 'Toimisto & yritys — Luonnos', sv: 'Kontor & företag — Utkast', en: 'Office & Business — Draft' }
+        author: 'Esimerkki-asiakas B (Placeholder)',
+        role: { fi: 'Muutto & toimisto — Etelä-Pohjanmaa', sv: 'Flytt & kontor — Södra Österbotten', en: 'Move-Out & Office — South Ostrobothnia' }
       }
+    ];
+
+    const CHAT_SHOTS = [
+      { id: 'CHAT_IMG_01', label: 'Kuvakaappaus 01', img: SCENE_IMGS.chatPlaceholder },
+      { id: 'CHAT_IMG_02', label: 'Kuvakaappaus 02', img: SCENE_IMGS.chatPlaceholder },
+      { id: 'CHAT_IMG_03', label: 'Kuvakaappaus 03', img: SCENE_IMGS.chatPlaceholder },
+      { id: 'CHAT_IMG_04', label: 'Kuvakaappaus 04', img: SCENE_IMGS.chatPlaceholder }
     ];
 
     const FAQ_ITEMS = [
       {
-        q: { fi: 'Mikä on minimitilaus ja mitä hinnat sisältävät?', sv: 'Vad är minibeställningen och vad ingår i priserna?', en: 'What is the minimum order and are prices VAT-inclusive?' },
-        a: { fi: 'Minimitilaus on 1,5 tuntia, kaikki ilmoitetut hinnat sisältävät ALV:n ja siivousaineet sisältyvät (luonnos).', sv: 'Minibeställningen är 1,5 timmar, alla priser är inklusive moms och rengöringsmedel ingår (utkast).', en: 'Minimum order is 1.5 hours, all displayed prices include VAT, and cleaning supplies are included (draft).' }
+        q: { fi: 'Mikä on minimitilaus ja sisältyykö ALV hintoihin?', sv: 'Vad är minibeställningen och ingår moms?', en: 'What is the minimum order and is VAT included?' },
+        a: { fi: 'Minimitilaus on 1,5 tuntia ja kaikki ilmoitetut hinnat sisältävät ALV:n (luonnos).', sv: 'Minibeställningen är 1,5 timmar och alla angivna priser inkluderar moms (utkast).', en: 'The minimum order is 1.5 hours and all listed prices include VAT (draft).' }
       },
       {
-        q: { fi: 'Kuinka suuri kotitalousvähennys on vuosina 2026–2027?', sv: 'Hur stort är hushållsavdraget 2026–2027?', en: 'What is the Kotitalousvähennys rate for 2026–2027?' },
-        a: { fi: 'Vuosina 2026–2027 kotitalousvähennyksen määrä yritykseltä ostetusta työstä on 40 % (luonnos).', sv: 'Under 2026–2027 är hushållsavdraget 40 % för arbete köpt från företag (utkast).', en: 'For 2026–2027, the deduction rate for household work purchased from a company is 40% (draft).' }
+        q: { fi: 'Miten kotitalousvähennys toimii vuosina 2026–2027?', sv: 'Hur fungerar hushållsavdraget 2026–2027?', en: 'How does Kotitalousvähennys work in 2026–2027?' },
+        a: { fi: 'Vuosina 2026–2027 kotitalousvähennys yritykseltä ostetusta siivoustyöstä on 40 % (luonnos).', sv: 'Under 2026–2027 är hushållsavdraget 40 % för städarbete köpt från företag (utkast).', en: 'In 2026–2027, Kotitalousvähennys for cleaning work bought from a company is 40% (draft).' }
       },
       {
-        q: { fi: 'Mitkä ovat palveluiden tuntihinnat ja parvekelasien pesu?', sv: 'Vad kostar tjänsterna per timme och hur bokas balkongglas?', en: 'What are the hourly rates and how is balcony glass priced?' },
-        a: { fi: 'Kotisiivous, yrityssiivous ja toimistosiivous ovat 40 €/h. Muuttosiivous ja ikkunoiden pesu / ikkunanpesu ovat 50 €/h, loppusiivous (remontti/rakennus) 55 €/h ja parvekelasien pesu sopimuksen mukaan.', sv: 'Hem-, företags- och kontorsstädning är 40 €/h. Flyttstädning och fönsterputs är 50 €/h, slutstädning (renovering/bygge) 55 €/h och balkongglas enligt överenskommelse.', en: 'Home, business, and office cleaning are 40 €/h; move-out and window cleaning are 50 €/h; post-renovation/construction final clean is 55 €/h; balcony glass is by agreement.' }
-      },
-      {
-        q: { fi: 'Miten matkakulut lasketaan Seinäjoen ulkopuolella?', sv: 'Hur beräknas resor utanför Seinäjoki?', en: 'How is travel calculated outside Seinäjoki?' },
-        a: { fi: 'Yli 10 km matkasta Seinäjoen keskustasta veloitetaan 0,55 €/km (luonnos).', sv: 'För sträcka över 10 km från Seinäjoki centrum tillkommer 0,55 €/km (utkast).', en: 'Distance exceeding 10 km from Seinäjoki center is charged at €0.55/km (draft).' }
-      },
-      {
-        q: { fi: 'Missä toimitte Seinäjoen lisäksi?', sv: 'Var arbetar ni utöver Seinäjoki?', en: 'Where do you operate beyond Seinäjoki?' },
-        a: { fi: 'Pääkeskus on Seinäjoki / Etelä-Pohjanmaa; ympäröivät maakunnat ja muut alueet sovitaan tapauskohtaisesti kartan mukaisesti.', sv: 'Huvudbasen är Seinäjoki / Södra Österbotten; närliggande och övriga landskap avtalas enligt kartan.', en: 'Our main hub is Seinäjoki / South Ostrobothnia; surrounding and other regions are arranged by agreement as shown on the map.' }
+        q: { fi: 'Sisältyvätkö siivousaineet hintaan ja miten matkakulut lasketaan?', sv: 'Ingår rengöringsmedel och hur räknas resor?', en: 'Are cleaning supplies included and how are travel fees calculated?' },
+        a: { fi: 'Siivousaineet sisältyvät. Yli 10 km matkasta Seinäjoelta veloitetaan 0,55 €/km (luonnos).', sv: 'Rengöringsmedel ingår. Över 10 km från Seinäjoki tillkommer 0,55 €/km (utkast).', en: 'Cleaning supplies are included. Travel over 10 km from Seinäjoki is €0.55/km (draft).' }
       }
     ];
-
-    let currentLang = 'fi';
-    let currentFreq = 'oneday';
-    let currentReviewMode = 'carousel';
-    let currentRegionKey = 'FI-03';
-    let quoteIndex = 0;
-    const openAccordions = new Set([0]);
-    const openFaqs = new Set([0]);
 
     const FINLAND_REGIONS = {
       'FI-03': {
         tier: 'hub',
         name: { fi: 'Etelä-Pohjanmaa (Seinäjoki)', sv: 'Södra Österbotten (Seinäjoki)', en: 'South Ostrobothnia (Seinäjoki)' },
         desc: {
-          fi: 'Pääasiallinen toiminta-alue ja kotikaupunki Seinäjoki sekä lähikunnat (min. 1,5 h, sis. ALV, aineet mukana, yli 10 km 0,55 €/km).',
-          sv: 'Huvudområde och hemstad Seinäjoki med närområden (min. 1,5 h, inkl. moms, rengöringsmedel ingår, över 10 km 0,55 €/km).',
-          en: 'Primary operating region and home city Seinäjoki with nearby towns (min. 1.5 h, incl. VAT, supplies included, over 10 km €0.55/km).'
+          fi: 'Pääkeskus Seinäjoella. Minimitilaus 1,5 h, hinnat sis. ALV ja siivousaineet mukana. Yli 10 km matkasta Seinäjoelta 0,55 €/km.',
+          sv: 'Huvudbas i Seinäjoki. Minibeställning 1,5 h, priser inkl. moms och medel ingår. Över 10 km från Seinäjoki: 0,55 €/km.',
+          en: 'Main hub in Seinäjoki. Min. order 1.5 h, prices incl. VAT and supplies included. Over 10 km from Seinäjoki: €0.55/km.'
         }
       },
       'FI-12': {
         tier: 'core',
         name: { fi: 'Pohjanmaa', sv: 'Österbotten', en: 'Ostrobothnia' },
         desc: {
-          fi: 'Ympäröivä maakunta Seinäjoen länsipuolella — sopimuksen mukaan, yli 10 km keskustasta 0,55 €/km (luonnos).',
-          sv: 'Omgivande landskap väster om Seinäjoki — enligt överenskommelse, över 10 km 0,55 €/km (utkast).',
-          en: 'Surrounding region west of Seinäjoki — by agreement, over 10 km from center €0.55/km (draft).'
+          fi: 'Lähialue Etelä-Pohjanmaan vieressä. Palvelut min. 1,5 h ja matkakulut yli 10 km Seinäjoelta 0,55 €/km.',
+          sv: 'Närliggande landskap intill Södra Österbotten. Min. 1,5 h och resa över 10 km från Seinäjoki 0,55 €/km.',
+          en: 'Neighboring region next to South Ostrobothnia. Min. 1.5 h and travel over 10 km from Seinäjoki at €0.55/km.'
         }
       },
       'FI-07': {
         tier: 'core',
         name: { fi: 'Keski-Pohjanmaa', sv: 'Mellersta Österbotten', en: 'Central Ostrobothnia' },
         desc: {
-          fi: 'Ympäröivä maakunta pohjoisessa — sopimuksen mukaan, yli 10 km keskustasta 0,55 €/km (luonnos).',
-          sv: 'Omgivande landskap i norr — enligt överenskommelse, över 10 km 0,55 €/km (utkast).',
-          en: 'Surrounding northern neighbor — by agreement, over 10 km from center €0.55/km (draft).'
+          fi: 'Pohjoinen lähialue Seinäjoen suunnasta. Sovitaan tilauskohtaisesti (min. 1,5 h, matka yli 10 km 0,55 €/km).',
+          sv: 'Norra närområdet från Seinäjoki. Avtalas per uppdrag (min. 1,5 h, resa över 10 km 0,55 €/km).',
+          en: 'Northern neighboring region from Seinäjoki. Arranged per booking (min. 1.5 h, travel over 10 km €0.55/km).'
         }
       },
       'FI-11': {
         tier: 'core',
         name: { fi: 'Pirkanmaa', sv: 'Birkaland', en: 'Pirkanmaa' },
         desc: {
-          fi: 'Ympäröivä maakunta etelässä Seinäjoen suunnasta — sopimuksen mukaan, yli 10 km keskustasta 0,55 €/km (luonnos).',
-          sv: 'Omgivande landskap söder om Seinäjoki — enligt överenskommelse, över 10 km 0,55 €/km (utkast).',
-          en: 'Surrounding region south of Seinäjoki — by agreement, over 10 km from center €0.55/km (draft).'
-        }
-      },
-      'FI-08': {
-        tier: 'core',
-        name: { fi: 'Keski-Suomi', sv: 'Mellersta Finland', en: 'Central Finland' },
-        desc: {
-          fi: 'Ympäröivä maakunta idässä — sopimuksen mukaan, yli 10 km keskustasta 0,55 €/km (luonnos).',
-          sv: 'Omgivande landskap öster om Seinäjoki — enligt överenskommelse, över 10 km 0,55 €/km (utkast).',
-          en: 'Surrounding region east of Seinäjoki — by agreement, over 10 km from center €0.55/km (draft).'
+          fi: 'Eteläinen lähialue. Palvelut sopimuksen ja aikataulujen mukaan (min. 1,5 h, matka yli 10 km 0,55 €/km).',
+          sv: 'Södra närområdet. Tjänster enligt överenskommelse och tidtabell (min. 1,5 h, resa över 10 km 0,55 €/km).',
+          en: 'Southern neighboring region. Services by agreement and schedule (min. 1.5 h, travel over 10 km €0.55/km).'
         }
       },
       'FI-17': {
         tier: 'core',
         name: { fi: 'Satakunta', sv: 'Satakunta', en: 'Satakunta' },
         desc: {
-          fi: 'Ympäröivä maakunta lounaassa — sopimuksen mukaan, yli 10 km keskustasta 0,55 €/km (luonnos).',
-          sv: 'Omgivande landskap sydväst om Seinäjoki — enligt överenskommelse, över 10 km 0,55 €/km (utkast).',
-          en: 'Surrounding region southwest of Seinäjoki — by agreement, over 10 km from center €0.55/km (draft).'
+          fi: 'Läntinen lähialue. Saatavuus ja matkakulut sovitaan erikseen (min. 1,5 h, yli 10 km Seinäjoelta 0,55 €/km).',
+          sv: 'Västra närområdet. Tillgänglighet och resor avtalas separat (min. 1,5 h, över 10 km från Seinäjoki 0,55 €/km).',
+          en: 'Western neighboring region. Availability and travel agreed separately (min. 1.5 h, over 10 km €0.55/km).'
         }
       },
-      'FI-14': { tier: 'agreement', name: { fi: 'Pohjois-Pohjanmaa', sv: 'Norra Österbotten', en: 'North Ostrobothnia' }, desc: { fi: 'Sopimuksen mukaan (yli 10 km Seinäjoelta 0,55 €/km).', sv: 'Enligt överenskommelse (över 10 km 0,55 €/km).', en: 'By agreement (over 10 km €0.55/km).' } },
-      'FI-15': { tier: 'agreement', name: { fi: 'Pohjois-Savo', sv: 'Norra Savolax', en: 'North Savo' }, desc: { fi: 'Sopimuksen mukaan (yli 10 km Seinäjoelta 0,55 €/km).', sv: 'Enligt överenskommelse (över 10 km 0,55 €/km).', en: 'By agreement (over 10 km €0.55/km).' } },
-      'FI-04': { tier: 'agreement', name: { fi: 'Etelä-Savo', sv: 'Södra Savolax', en: 'South Savo' }, desc: { fi: 'Sopimuksen mukaan (yli 10 km Seinäjoelta 0,55 €/km).', sv: 'Enligt överenskommelse (över 10 km 0,55 €/km).', en: 'By agreement (over 10 km €0.55/km).' } },
-      'FI-13': { tier: 'agreement', name: { fi: 'Pohjois-Karjala', sv: 'Norra Karelen', en: 'North Karelia' }, desc: { fi: 'Sopimuksen mukaan (yli 10 km Seinäjoelta 0,55 €/km).', sv: 'Enligt överenskommelse (över 10 km 0,55 €/km).', en: 'By agreement (over 10 km €0.55/km).' } },
-      'FI-02': { tier: 'agreement', name: { fi: 'Etelä-Karjala', sv: 'Södra Karelen', en: 'South Karelia' }, desc: { fi: 'Sopimuksen mukaan (yli 10 km Seinäjoelta 0,55 €/km).', sv: 'Enligt överenskommelse (över 10 km 0,55 €/km).', en: 'By agreement (over 10 km €0.55/km).' } },
-      'FI-09': { tier: 'agreement', name: { fi: 'Kymenlaakso', sv: 'Kymmenedalen', en: 'Kymenlaakso' }, desc: { fi: 'Sopimuksen mukaan (yli 10 km Seinäjoelta 0,55 €/km).', sv: 'Enligt överenskommelse (över 10 km 0,55 €/km).', en: 'By agreement (over 10 km €0.55/km).' } },
-      'FI-16': { tier: 'agreement', name: { fi: 'Päijät-Häme', sv: 'Päijänne-Tavastland', en: 'Päijät-Häme' }, desc: { fi: 'Sopimuksen mukaan (yli 10 km Seinäjoelta 0,55 €/km).', sv: 'Enligt överenskommelse (över 10 km 0,55 €/km).', en: 'By agreement (over 10 km €0.55/km).' } },
-      'FI-06': { tier: 'agreement', name: { fi: 'Kanta-Häme', sv: 'Egentliga Tavastland', en: 'Tavastia Proper' }, desc: { fi: 'Sopimuksen mukaan (yli 10 km Seinäjoelta 0,55 €/km).', sv: 'Enligt överenskommelse (över 10 km 0,55 €/km).', en: 'By agreement (over 10 km €0.55/km).' } },
-      'FI-19': { tier: 'agreement', name: { fi: 'Varsinais-Suomi', sv: 'Egentliga Finland', en: 'Southwest Finland' }, desc: { fi: 'Sopimuksen mukaan (yli 10 km Seinäjoelta 0,55 €/km).', sv: 'Enligt överenskommelse (över 10 km 0,55 €/km).', en: 'By agreement (over 10 km €0.55/km).' } },
-      'FI-18': { tier: 'agreement', name: { fi: 'Uusimaa', sv: 'Nyland', en: 'Uusimaa' }, desc: { fi: 'Sopimuksen mukaan (yli 10 km Seinäjoelta 0,55 €/km).', sv: 'Enligt överenskommelse (över 10 km 0,55 €/km).', en: 'By agreement (over 10 km €0.55/km).' } },
-      'FI-10': { tier: 'agreement', name: { fi: 'Lappi', sv: 'Lappland', en: 'Lapland' }, desc: { fi: 'Sopimuksen mukaan (yli 10 km Seinäjoelta 0,55 €/km).', sv: 'Enligt överenskommelse (över 10 km 0,55 €/km).', en: 'By agreement (over 10 km €0.55/km).' } },
-      'FI-05': { tier: 'agreement', name: { fi: 'Kainuu', sv: 'Kajanaland', en: 'Kainuu' }, desc: { fi: 'Sopimuksen mukaan (yli 10 km Seinäjoelta 0,55 €/km).', sv: 'Enligt överenskommelse (över 10 km 0,55 €/km).', en: 'By agreement (over 10 km €0.55/km).' } },
-      'FI-01': { tier: 'agreement', name: { fi: 'Ahvenanmaa', sv: 'Åland', en: 'Åland' }, desc: { fi: 'Sopimuksen mukaan (yli 10 km Seinäjoelta 0,55 €/km).', sv: 'Enligt överenskommelse (över 10 km 0,55 €/km).', en: 'By agreement (over 10 km €0.55/km).' } }
+      'FI-08': {
+        tier: 'core',
+        name: { fi: 'Keski-Suomi', sv: 'Mellersta Finland', en: 'Central Finland' },
+        desc: {
+          fi: 'Itäinen lähialue. Palvelut sovitaan tapauskohtaisesti (min. 1,5 h, yli 10 km Seinäjoelta 0,55 €/km).',
+          sv: 'Östra närområdet. Tjänster avtalas från fall till fall (min. 1,5 h, över 10 km från Seinäjoki 0,55 €/km).',
+          en: 'Eastern neighboring region. Services arranged case by case (min. 1.5 h, over 10 km €0.55/km).'
+        }
+      },
+      'FI-14': {
+        tier: 'agreement',
+        name: { fi: 'Pohjois-Pohjanmaa', sv: 'Norra Österbotten', en: 'North Ostrobothnia' },
+        desc: { fi: 'Muut alueet — palvelut sopimuksen mukaan.', sv: 'Övriga områden — tjänster enligt överenskommelse.', en: 'Other regions — services by agreement.' }
+      },
+      'FI-18': {
+        tier: 'agreement',
+        name: { fi: 'Uusimaa', sv: 'Nyland', en: 'Uusimaa' },
+        desc: { fi: 'Muut alueet — palvelut sopimuksen mukaan.', sv: 'Övriga områden — tjänster enligt överenskommelse.', en: 'Other regions — services by agreement.' }
+      },
+      'FI-19': {
+        tier: 'agreement',
+        name: { fi: 'Varsinais-Suomi', sv: 'Egentliga Finland', en: 'Southwest Finland' },
+        desc: { fi: 'Muut alueet — palvelut sopimuksen mukaan.', sv: 'Övriga områden — tjänster enligt överenskommelse.', en: 'Other regions — services by agreement.' }
+      },
+      'FI-10': {
+        tier: 'agreement',
+        name: { fi: 'Lappi', sv: 'Lappland', en: 'Lapland' },
+        desc: { fi: 'Muut alueet — palvelut sopimuksen mukaan.', sv: 'Övriga områden — tjänster enligt överenskommelse.', en: 'Other regions — services by agreement.' }
+      }
     };
+
+    let currentLang = 'fi';
+    let currentFreq = 'oneday';
+    let currentReviewMode = 'carousel';
+    let currentSlideIdx = 0;
+    let selectedRegionId = 'FI-03';
+
+    function t(key) {
+      const pack = DICT[currentLang] || DICT.fi;
+      return pack[key] !== undefined ? pack[key] : (DICT.fi[key] || '');
+    }
 
     function setLanguage(lang) {
       if (!DICT[lang]) return;
       currentLang = lang;
       document.documentElement.lang = lang;
-      document.title = DICT[lang].title;
+      document.title = t('title');
 
       document.querySelectorAll('.lang-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        btn.classList.toggle('active', btn.dataset.lang === lang);
       });
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
-        if (DICT[lang][key] !== undefined) {
-          el.innerHTML = DICT[lang][key];
-        }
+        const val = t(key);
+        if (val) el.innerHTML = val;
       });
 
       document.querySelectorAll('[data-placeholder-key]').forEach((el) => {
         const key = el.getAttribute('data-placeholder-key');
-        if (DICT[lang][key] !== undefined) {
-          el.setAttribute('placeholder', DICT[lang][key]);
-        }
+        const val = t(key);
+        if (val) el.setAttribute('placeholder', val);
       });
 
       const waBtn = document.getElementById('whatsappContactBtn');
-      if (waBtn && DICT[lang].whatsappPresetMsg) {
-        waBtn.href = `https://wa.me/358407597407?text=${encodeURIComponent(DICT[lang].whatsappPresetMsg)}`;
+      if (waBtn) {
+        waBtn.href = 'https://wa.me/358407597407?text=' + encodeURIComponent(t('whatsappPresetMsg'));
       }
 
-      renderHeroMarquee();
       renderServicesAccordion();
       renderPricingGrid();
-      renderReviewArea();
-      renderWordsMarquee();
-      renderFaqList();
+      renderReviews();
+      renderFaq();
       renderCoverageMap();
-    }
-
-    function renderHeroMarquee() {
-      const track = document.getElementById('heroMarqueeTrack');
-      if (!track) return;
-      const items = [
-        { img: SCENE_IMGS.s1, alt: { fi: 'Kotisiivous', sv: 'Hemstädning', en: 'Home cleaning' } },
-        { img: SCENE_IMGS.s2, alt: { fi: 'Siivous ja kodin tilat', sv: 'Städning och hemmiljö', en: 'Cleaning and home spaces' } },
-        { img: SCENE_IMGS.s3, alt: { fi: 'Puhdas sisustus', sv: 'Ren interiör', en: 'Clean interior' } },
-        { img: SCENE_IMGS.window, alt: { fi: 'Ikkunanpesu', sv: 'Fönsterputs', en: 'Window cleaning' } },
-        { img: SCENE_IMGS.office, alt: { fi: 'Toimistosiivous', sv: 'Kontorsstädning', en: 'Office cleaning' } },
-        { img: SCENE_IMGS.s4, alt: { fi: 'Loppusiivous', sv: 'Slutstädning', en: 'Final cleaning' } }
-      ];
-      const doubled = [...items, ...items];
-      track.innerHTML = doubled.map((it) => `
-        <div class="hero-card">
-          <img src="${it.img}" alt="${escAttr(it.alt[currentLang])}" />
-        </div>
-      `).join('');
-    }
-
-    function renderServicesAccordion() {
-      const wrap = document.getElementById('servicesAccordion');
-      if (!wrap) return;
-      const t = DICT[currentLang];
-      wrap.innerHTML = SERVICES_LIST.map((srv, idx) => {
-        const isOpen = openAccordions.has(idx);
-        const tags = srv.tags[currentLang] || srv.tags.fi;
-        return `
-          <div class="accordion-item ${isOpen ? 'open' : ''}">
-            <button type="button" class="accordion-trigger" onclick="toggleAccordion(${idx})" aria-expanded="${isOpen}">
-              <span class="acc-num">${srv.num}</span>
-              <div>
-                <div class="acc-title">${escHtml(srv.title[currentLang])}</div>
-                <p class="acc-summary">${escHtml(srv.summary[currentLang])}</p>
-              </div>
-              <span class="acc-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="accordion-panel">
-              <div class="accordion-panel-inner">
-                <div class="acc-body-grid">
-                  <div class="acc-tags">
-                    ${tags.map((tg) => `<span class="acc-tag">${escHtml(tg)}</span>`).join('')}
-                  </div>
-                  <div class="acc-photo-box">
-                    <img src="${srv.img}" alt="${escAttr(srv.caption[currentLang])}" />
-                  </div>
-                  <div>
-                    <a href="#contact" class="btn-pill btn-lime">
-                      <span>${escHtml(t.bookServiceBtn)}</span>
-                      <span class="arrow-circle" aria-hidden="true">→</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function toggleAccordion(idx) {
-      if (openAccordions.has(idx)) {
-        openAccordions.delete(idx);
-      } else {
-        openAccordions.add(idx);
-      }
-      renderServicesAccordion();
-    }
-
-    function setPricingFreq(freq) {
-      currentFreq = freq;
-      document.querySelectorAll('.freq-tab').forEach((btn) => {
-        btn.classList.toggle('active', btn.getAttribute('data-freq') === freq);
-      });
-      renderPricingGrid();
-    }
-
-    function renderPricingGrid() {
-      const grid = document.getElementById('pricingGrid');
-      if (!grid) return;
-      const t = DICT[currentLang];
-      const list = PRICING_BY_FREQ[currentFreq] || PRICING_BY_FREQ.oneday;
-
-      grid.innerHTML = list.map((p) => {
-        const bullets = p.bullets[currentLang] || p.bullets.fi;
-        const btnCls = p.featured ? 'btn-pill btn-lime' : 'btn-pill btn-forest';
-        return `
-          <div class="price-card ${p.featured ? 'featured' : ''}">
-            <div>
-              <h3 class="price-plan-name">${escHtml(t[p.key])}</h3>
-              <p class="price-plan-desc">${escHtml(t[p.descKey])}</p>
-              <div class="price-amount-row">
-                <span class="price-val">${escHtml(p.price)}</span>
-                <span class="price-unit">${escHtml(t[p.unitKey])}</span>
-              </div>
-              <a href="#contact" class="${btnCls}" style="width:100%;">
-                <span>${escHtml(t.bookNowBtn)}</span>
-                <span class="arrow-circle" aria-hidden="true">→</span>
-              </a>
-              <ul class="price-features">
-                ${bullets.map((b) => `<li><span style="color:var(--lime-text);font-weight:700;">✓</span><span>${escHtml(b)}</span></li>`).join('')}
-              </ul>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function setReviewMode(mode) {
-      currentReviewMode = mode;
-      document.querySelectorAll('.review-mode-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.getAttribute('data-rmode') === mode);
-      });
-      renderReviewArea();
-    }
-
-    function renderReviewArea() {
-      const area = document.getElementById('reviewDisplayArea');
-      if (!area) return;
-      const t = DICT[currentLang];
-
-      /* Trustpilot & Google source rendering temporarily commented out
-      if (currentReviewMode === 'sources') {
-        area.innerHTML = `
-          <div class="source-cards-grid">
-            ${SOURCE_REVIEWS.map((r) => `
-              <div class="source-card">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-                  <span style="font-size:12px;font-weight:700;color:#2d6a4f;">${escHtml(r.badge)}</span>
-                  <span style="font-size:12px;font-weight:700;color:var(--forest);">★ ${escHtml(r.score)}</span>
-                </div>
-                <p style="font-size:14px;line-height:1.6;color:var(--ink);margin-bottom:14px;">${escHtml(r.text[currentLang])}</p>
-                <div style="font-size:12px;font-weight:600;color:var(--muted);">${escHtml(r.author)}</div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-        return;
-      }
-      */
-
-      if (currentReviewMode === 'chats') {
-        area.innerHTML = `
-          <div class="chat-frames-grid">
-            ${CHAT_SHOTS.map((slot) => `
-              <div class="chat-frame-card">
-                <div class="chat-frame-box" style="border:none;padding:0;height:230px;">
-                  <img src="${escAttr(slot.src)}" alt="${escAttr(slot.code)}" />
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-        return;
-      }
-
-      const q = QUOTES_LIST[quoteIndex % QUOTES_LIST.length];
-      area.innerHTML = `
-        <div class="testimonials-grid">
-          <div class="test-photo-box">
-            <img src="${SCENE_IMGS.reviews}" alt="Testimonials placeholder" />
-            <div class="guaranteed-badge">${t.guaranteedText}</div>
-          </div>
-          <div class="quote-card-dark">
-            <div>
-              <div class="quote-mark" aria-hidden="true">“</div>
-              <p class="quote-text">${escHtml(q.text[currentLang])}</p>
-            </div>
-            <div class="quote-footer">
-              <div>
-                <div class="quote-author">${escHtml(q.author)}</div>
-                <div class="quote-role">${escHtml(q.role[currentLang])}</div>
-              </div>
-              <div class="slider-controls">
-                <button type="button" class="circle-nav-btn" onclick="prevQuote()" aria-label="Previous">←</button>
-                <button type="button" class="circle-nav-btn" onclick="nextQuote()" aria-label="Next">→</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function prevQuote() {
-      quoteIndex = (quoteIndex - 1 + QUOTES_LIST.length) % QUOTES_LIST.length;
-      renderReviewArea();
-    }
-
-    function nextQuote() {
-      quoteIndex = (quoteIndex + 1) % QUOTES_LIST.length;
-      renderReviewArea();
-    }
-
-    function handleChatUpload(event, id) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const slot = CHAT_SHOTS.find((s) => s.id === id);
-      if (!slot) return;
-      slot.src = URL.createObjectURL(file);
-      renderReviewArea();
-    }
-
-    function renderWordsMarquee() {
-      const track = document.getElementById('wordsMarqueeTrack');
-      if (!track) return;
-      const base = ['Kotisiivous', 'Perussiivous', 'Muuttosiivous', 'Yrityssiivous', 'Loppusiivous'];
-      const repeated = [...base, ...base, ...base];
-      track.innerHTML = repeated.map((w) => `<span>${escHtml(w)}</span><span class="words-dot">✦</span>`).join('');
-    }
-
-    function renderFaqList() {
-      const list = document.getElementById('faqList');
-      if (!list) return;
-      list.innerHTML = FAQ_ITEMS.map((item, idx) => {
-        const isOpen = openFaqs.has(idx);
-        return `
-          <div class="faq-item ${isOpen ? 'open' : ''}">
-            <button type="button" class="faq-q" onclick="toggleFaq(${idx})" aria-expanded="${isOpen}">
-              <span>${escHtml(item.q[currentLang])}</span>
-              <span class="faq-chevron" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a">${escHtml(item.a[currentLang])}</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function toggleFaq(idx) {
-      if (openFaqs.has(idx)) {
-        openFaqs.delete(idx);
-      } else {
-        openFaqs.add(idx);
-      }
-      renderFaqList();
-    }
-
-    function selectRegion(key) {
-      if (!FINLAND_REGIONS[key]) return;
-      currentRegionKey = key;
-      renderCoverageMap();
-    }
-
-    function selectRegionForBooking() {
-      const reg = FINLAND_REGIONS[currentRegionKey] || FINLAND_REGIONS['FI-03'];
-      const msgEl = document.getElementById('fMessage');
-      if (msgEl) {
-        const prefix = currentLang === 'fi'
-          ? 'Alue / Region: '
-          : currentLang === 'sv'
-            ? 'Område / Region: '
-            : 'Region: ';
-        const label = reg.name[currentLang] || reg.name.fi;
-        if (!msgEl.value.includes(label)) {
-          msgEl.value = msgEl.value ? `${prefix}${label}\n${msgEl.value}` : `${prefix}${label}`;
-        }
-      }
-    }
-
-    function renderCoverageMap() {
-      const t = DICT[currentLang];
-      const reg = FINLAND_REGIONS[currentRegionKey] || FINLAND_REGIONS['FI-03'];
-
-      document.querySelectorAll('#finlandRegionsSvg path[id^="FI-"]').forEach((poly) => {
-        const key = poly.getAttribute('id');
-        const info = FINLAND_REGIONS[key];
-        poly.classList.add('region-shape');
-        poly.classList.remove('tier-hub', 'tier-core', 'tier-agreement');
-        if (info) {
-          poly.classList.add(`tier-${info.tier}`);
-        } else {
-          poly.classList.add('tier-agreement');
-        }
-        poly.classList.toggle('is-selected', key === currentRegionKey);
-      });
-
-      const badgeEl = document.getElementById('covTierBadge');
-      const nameEl = document.getElementById('covRegionName');
-      const descEl = document.getElementById('covRegionDesc');
-
-      if (badgeEl) {
-        badgeEl.textContent = reg.tier === 'hub'
-          ? t.tierHubLabel
-          : reg.tier === 'core'
-            ? t.tierCoreLabel
-            : t.tierAgreementLabel;
-      }
-      if (nameEl) nameEl.textContent = reg.name[currentLang] || reg.name.fi;
-      if (descEl) descEl.textContent = reg.desc[currentLang] || reg.desc.fi;
-
-      const quickList = document.getElementById('regionQuickButtons');
-      if (quickList) {
-        const priorityKeys = ['FI-03', 'FI-12', 'FI-07', 'FI-11', 'FI-08', 'FI-17'];
-        const otherKeys = Object.keys(FINLAND_REGIONS).filter((k) => !priorityKeys.includes(k));
-        const ordered = [...priorityKeys, ...otherKeys];
-
-        quickList.innerHTML = ordered.map((key) => {
-          const item = FINLAND_REGIONS[key];
-          const isActive = key === currentRegionKey;
-          return `
-            <button type="button" class="region-chip-btn ${isActive ? 'active' : ''}" onclick="selectRegion('${key}')">
-              ${escHtml(item.name[currentLang] || item.name.fi)}
-            </button>
-          `;
-        }).join('');
-      }
-    }
-
-    function toggleCalendarPreview() {
-      const wrap = document.getElementById('gcalFrameWrap');
-      if (!wrap) return;
-      wrap.style.display = wrap.style.display === 'none' ? 'block' : 'none';
-    }
-
-    function handleBookingSubmit(event) {
-      event.preventDefault();
-      const statusEl = document.getElementById('formStatusMsg');
-      if (statusEl) {
-        statusEl.textContent = DICT[currentLang].formSentMsg;
-        statusEl.style.display = 'block';
-      }
-    }
-
-    function handleNewsletterSubmit(event) {
-      event.preventDefault();
-      const statusEl = document.getElementById('newsStatusMsg');
-      if (statusEl) {
-        statusEl.textContent = DICT[currentLang].newsSentMsg;
-        statusEl.style.display = 'block';
-      }
     }
 
     function toggleDrawer() {
@@ -3802,30 +3453,316 @@
       if (drawer) drawer.classList.remove('open');
     }
 
-    function escHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    function renderHeroMarquee() {
+      const track = document.getElementById('heroMarqueeTrack');
+      if (!track) return;
+      const cards = [
+        { img: SCENE_IMGS.s1, alt: 'Cleaning service' },
+        { img: SCENE_IMGS.s2, alt: 'Home care' },
+        { img: SCENE_IMGS.s3, alt: 'Interior cleaning' },
+        { img: SCENE_IMGS.window, alt: 'Window cleaning' },
+        { img: SCENE_IMGS.office, alt: 'Office cleaning' },
+        { img: SCENE_IMGS.s4, alt: 'Final cleaning' }
+      ];
+      const doubled = [...cards, ...cards];
+      track.innerHTML = doubled.map((c) => `
+        <div class="hero-card">
+          <img src="${c.img}" alt="${c.alt}" loading="lazy" />
+        </div>
+      `).join('');
     }
 
-    function escAttr(str) {
-      return escHtml(str).replace(/'/g, '&#39;');
+    function renderWordsMarquee() {
+      const track = document.getElementById('wordsMarqueeTrack');
+      if (!track) return;
+      const words = ['Kotisiivous', 'Perussiivous', 'Muuttosiivous', 'Yrityssiivous', 'Loppusiivous'];
+      const repeated = [...words, ...words, ...words, ...words];
+      track.innerHTML = repeated.map((w) => `<span>${w}</span><span class="words-dot">✦</span>`).join('');
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const aboutImg = document.getElementById('aboutPhotoImg');
-      const faqImg = document.getElementById('faqPhotoImg');
-      if (aboutImg) aboutImg.src = SCENE_IMGS.about;
-      if (faqImg) faqImg.src = SCENE_IMGS.faq;
+    function renderServicesAccordion() {
+      const list = document.getElementById('servicesAccordion');
+      if (!list) return;
+      list.innerHTML = SERVICES_LIST.map((item, idx) => {
+        const loc = item[currentLang] || item.fi;
+        const isOpen = idx === 0 ? 'open' : '';
+        return `
+          <div class="accordion-item ${isOpen}" id="acc-item-${idx}">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(${idx})" aria-expanded="${idx === 0}">
+              <span class="acc-num">${item.num}</span>
+              <div>
+                <div class="acc-title">${loc.title}</div>
+                <div class="acc-summary">${loc.summary}</div>
+              </div>
+              <span class="acc-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-panel-inner">
+                <div class="acc-body-grid">
+                  <div class="acc-tags">
+                    ${loc.tags.map((tag) => `<span class="acc-tag">${tag}</span>`).join('')}
+                  </div>
+                  <div class="acc-photo-box">
+                    <img src="${item.img}" alt="${loc.title}" loading="lazy" />
+                  </div>
+                  <a href="#contact" onclick="preselectService('${item.num}')" class="btn-pill btn-lime">
+                    <span>${t('bookServiceBtn')}</span>
+                    <span class="arrow-circle" aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
 
-      document.querySelectorAll('#finlandRegionsSvg path[id^="FI-"]').forEach((poly) => {
-        const key = poly.getAttribute('id');
-        poly.addEventListener('click', () => selectRegion(key));
-        poly.addEventListener('mouseenter', () => selectRegion(key));
+    function toggleAccordion(idx) {
+      const el = document.getElementById(`acc-item-${idx}`);
+      if (!el) return;
+      const willOpen = !el.classList.contains('open');
+      el.classList.toggle('open', willOpen);
+      const trigger = el.querySelector('.accordion-trigger');
+      if (trigger) trigger.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    function preselectService(num) {
+      const select = document.getElementById('Service');
+      if (!select || !select.options.length) return;
+      const index = Math.max(0, Math.min(select.options.length - 1, parseInt(num, 10) - 1));
+      select.selectedIndex = index;
+    }
+
+    function setPricingFreq(freq) {
+      currentFreq = freq;
+      document.querySelectorAll('.freq-tab').forEach((tab) => {
+        tab.classList.toggle('active', tab.dataset.freq === freq);
       });
+      renderPricingGrid();
+    }
 
+    function renderPricingGrid() {
+      const grid = document.getElementById('pricingGrid');
+      if (!grid) return;
+      const plans = PRICING_PLANS[currentFreq] || PRICING_PLANS.oneday;
+      grid.innerHTML = plans.map((plan) => {
+        const title = plan.nameKey ? t(plan.nameKey) : plan.name;
+        const desc = plan.descKey ? t(plan.descKey) : plan.desc;
+        const unit = t(plan.unitKey || 'perHour');
+        const featClass = plan.featured ? 'price-card featured' : 'price-card';
+        const btnClass = plan.featured ? 'btn-pill btn-lime' : 'btn-pill btn-forest';
+        return `
+          <div class="${featClass}">
+            <div>
+              <h3 class="price-plan-name">${title}</h3>
+              <p class="price-plan-desc">${desc}</p>
+              <div class="price-amount-row">
+                <span class="price-val">${plan.price}</span>
+                <span class="price-unit">${unit}</span>
+              </div>
+              <ul class="price-features">
+                ${plan.items.map((f) => `<li><span>✓</span><span>${f}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div style="margin-top:24px;">
+              <a href="#contact" onclick="selectPlanService('${plan.serviceVal || ''}')" class="${btnClass}" style="width:100%;">
+                <span>${t('bookNowBtn')}</span>
+                <span class="arrow-circle" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectPlanService(val) {
+      const select = document.getElementById('Service');
+      if (!select || !val) return;
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === val) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+    }
+
+    function setReviewMode(mode) {
+      currentReviewMode = mode;
+      document.querySelectorAll('.review-mode-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.rmode === mode);
+      });
+      renderReviews();
+    }
+
+    function renderReviews() {
+      const area = document.getElementById('reviewDisplayArea');
+      if (!area) return;
+
+      if (currentReviewMode === 'chats') {
+        area.innerHTML = `
+          <div class="chat-frames-grid">
+            ${CHAT_SHOTS.map((shot) => `
+              <div class="chat-frame-card">
+                <div class="chat-frame-box">
+                  <img src="${shot.img}" alt="${shot.label}" loading="lazy" />
+                </div>
+                <div style="font-size:12px;font-weight:600;color:var(--forest);text-align:center;">${shot.label}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      const item = TESTIMONIALS_LIST[currentSlideIdx % TESTIMONIALS_LIST.length];
+      const quoteText = item.quote[currentLang] || item.quote.fi;
+      const roleText = item.role[currentLang] || item.role.fi;
+      area.innerHTML = `
+        <div class="testimonials-grid">
+          <div class="test-photo-box">
+            <img src="${SCENE_IMGS.reviews}" alt="Client review" loading="lazy" />
+            <div class="guaranteed-badge">${t('guaranteedText')}</div>
+          </div>
+          <div class="quote-card-dark">
+            <div>
+              <div class="quote-mark" aria-hidden="true">“</div>
+              <p class="quote-text">${quoteText}</p>
+            </div>
+            <div class="quote-footer">
+              <div>
+                <div class="quote-author">${item.author}</div>
+                <div class="quote-role">${roleText}</div>
+              </div>
+              <div class="slider-controls">
+                <button type="button" class="circle-nav-btn" onclick="prevReview()" aria-label="Previous">←</button>
+                <button type="button" class="circle-nav-btn" onclick="nextReview()" aria-label="Next">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function prevReview() {
+      currentSlideIdx = (currentSlideIdx - 1 + TESTIMONIALS_LIST.length) % TESTIMONIALS_LIST.length;
+      renderReviews();
+    }
+
+    function nextReview() {
+      currentSlideIdx = (currentSlideIdx + 1) % TESTIMONIALS_LIST.length;
+      renderReviews();
+    }
+
+    function renderFaq() {
+      const list = document.getElementById('faqList');
+      if (!list) return;
+      list.innerHTML = FAQ_ITEMS.map((f, idx) => {
+        const openClass = idx === 0 ? 'faq-item open' : 'faq-item';
+        const qText = f.q[currentLang] || f.q.fi;
+        const aText = f.a[currentLang] || f.a.fi;
+        return `
+          <div class="${openClass}" id="faq-item-${idx}">
+            <button type="button" class="faq-q" onclick="toggleFaq(${idx})" aria-expanded="${idx === 0}">
+              <span>${qText}</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">${aText}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleFaq(idx) {
+      const el = document.getElementById(`faq-item-${idx}`);
+      if (!el) return;
+      const willOpen = !el.classList.contains('open');
+      el.classList.toggle('open', willOpen);
+      const btn = el.querySelector('.faq-q');
+      if (btn) btn.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    function renderCoverageMap() {
+      const svg = document.getElementById('finlandRegionsSvg');
+      if (svg) {
+        svg.querySelectorAll('path[id^="FI-"]').forEach((path) => {
+          const id = path.id;
+          const info = FINLAND_REGIONS[id] || {
+            tier: 'agreement',
+            name: { fi: path.getAttribute('title') || id, sv: path.getAttribute('title') || id, en: path.getAttribute('title') || id },
+            desc: {
+              fi: 'Muut alueet — palvelut sopimuksen mukaan.',
+              sv: 'Övriga områden — tjänster enligt överenskommelse.',
+              en: 'Other regions — services by agreement.'
+            }
+          };
+          path.classList.remove('tier-hub', 'tier-core', 'tier-agreement', 'is-selected');
+          path.classList.add(`tier-${info.tier}`);
+          if (id === selectedRegionId) path.classList.add('is-selected');
+          path.onclick = () => selectRegion(id);
+        });
+      }
+
+      const activeInfo = FINLAND_REGIONS[selectedRegionId] || FINLAND_REGIONS['FI-03'];
+      const tierBadge = document.getElementById('covTierBadge');
+      const regionName = document.getElementById('covRegionName');
+      const regionDesc = document.getElementById('covRegionDesc');
+
+      if (tierBadge) {
+        tierBadge.textContent = activeInfo.tier === 'hub'
+          ? t('tierHubLabel')
+          : (activeInfo.tier === 'core' ? t('tierCoreLabel') : t('tierAgreementLabel'));
+      }
+      if (regionName) {
+        regionName.textContent = activeInfo.name[currentLang] || activeInfo.name.fi;
+      }
+      if (regionDesc) {
+        regionDesc.textContent = activeInfo.desc[currentLang] || activeInfo.desc.fi;
+      }
+
+      const quickBox = document.getElementById('regionQuickButtons');
+      if (quickBox) {
+        quickBox.innerHTML = Object.entries(FINLAND_REGIONS).map(([id, data]) => {
+          const label = data.name[currentLang] || data.name.fi;
+          const activeClass = id === selectedRegionId ? 'region-chip-btn active' : 'region-chip-btn';
+          return `<button type="button" class="${activeClass}" onclick="selectRegion('${id}')">${label}</button>`;
+        }).join('');
+      }
+    }
+
+    function selectRegion(id) {
+      selectedRegionId = id;
+      renderCoverageMap();
+    }
+
+    function selectRegionForBooking() {
+      const info = FINLAND_REGIONS[selectedRegionId] || FINLAND_REGIONS['FI-03'];
+      const label = info.name[currentLang] || info.name.fi;
+      const msgBox = document.getElementById('fMessage');
+      if (msgBox && !msgBox.value.includes(label)) {
+        msgBox.value = (msgBox.value ? msgBox.value + ' — ' : '') + label;
+      }
+    }
+
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      const statusEl = document.getElementById('formStatusMsg');
+      if (statusEl) {
+        statusEl.textContent = t('formSentMsg');
+        statusEl.style.display = 'block';
+      }
+    }
+
+    function initMediaSlots() {
+      const aboutImg = document.getElementById('aboutPhotoImg');
+      if (aboutImg) aboutImg.src = SCENE_IMGS.about;
+      const faqImg = document.getElementById('faqPhotoImg');
+      if (faqImg) faqImg.src = SCENE_IMGS.faq;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initMediaSlots();
+      renderHeroMarquee();
+      renderWordsMarquee();
       setLanguage('fi');
     });
   </script>

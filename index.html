@@ -492,9 +492,44 @@
 
     .about-media-wrap img {
       width: 100%;
-      height: 470px;
+      height: 640px;
       object-fit: cover;
+      object-position: center 62%;
       display: block;
+    }
+
+    .founder-edu {
+      margin-top: 22px;
+      background-color: var(--surface);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .founder-edu-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+
+    .founder-edu p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--forest);
+    }
+
+    .founder-aside {
+      margin: 14px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .about-section .hero-actions {
+      margin-top: 28px;
     }
 
     .floating-clients-card {
@@ -780,10 +815,41 @@
       display: grid;
       grid-template-columns: 1fr 1.15fr auto;
       gap: 24px;
-      align-items: center;
+      align-items: start;
       background-color: var(--forest-mid);
       border-radius: 5px;
       padding: 18px;
+    }
+
+    .acc-includes-label,
+    .price-includes-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 14px 0 8px;
+    }
+
+    .acc-includes-label {
+      color: var(--lime);
+    }
+
+    .acc-includes {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .acc-includes li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.4;
+      color: #e7f3ec;
     }
 
     .acc-tags {
@@ -932,7 +998,7 @@
 
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 22px;
       align-items: stretch;
     }
@@ -986,6 +1052,11 @@
       color: var(--forest);
     }
 
+    .price-val-sm {
+      font-size: 26px;
+      line-height: 1.2;
+    }
+
     .price-card.featured .price-val {
       color: var(--white);
     }
@@ -999,11 +1070,18 @@
       color: #a9c2b7;
     }
 
+    .price-includes-label {
+      color: var(--forest);
+    }
+
+    .price-card.featured .price-includes-label {
+      color: var(--lime-text);
+    }
+
     .price-features {
       list-style: none;
       padding: 0;
-      margin: 22px 0 0;
-      padding-top: 18px;
+      margin: 0;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -1016,8 +1094,9 @@
 
     .price-features li {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
+      line-height: 1.4;
     }
 
     /* TESTIMONIALS SECTION */
@@ -1864,42 +1943,26 @@
     <section id="about" class="about-section">
       <div class="container about-grid">
         <div class="about-media-wrap">
-          <img id="aboutPhotoImg" src="https://images.unsplash.com/photo-1713110824336-f78c320dcf8e?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="About Puhdas Koti" />
-          <div class="floating-clients-card">
-            <div class="avatar-stack" aria-hidden="true">
-              <span class="avatar-dot">PK</span>
-              <span class="avatar-dot">FI</span>
-              <span class="avatar-dot">SV</span>
-            </div>
-            <div>
-              <div class="clients-count">250+</div>
-              <div class="clients-sub" data-i18n="aboutFloatingText">Tyytyväisiä asiakkaita, jotka luottavat meihin kotinsa tai työtilansa kanssa</div>
-            </div>
-          </div>
+          <img id="aboutPhotoImg" src="prof.jpg" alt="Olena, PUHDAS KOTI -yrityksen perustaja" />
         </div>
 
         <div>
           <div class="subtitle-pill">
             <span class="subtitle-dot"></span>
-            <span data-i18n="aboutEyebrow">Tietoa meistä</span>
+            <span data-i18n="aboutEyebrow">Perustaja</span>
           </div>
           <h2 class="section-h2" data-i18n="aboutTitle">
-            Missä laatu kohtaa <span style="color:#2d6a4f;">aidon huolenpidon</span>
+            Hei, olen <span style="color:#2d6a4f;">Olena</span>
           </h2>
           <p class="body-copy" data-i18n="aboutDesc">
-            Puhdas Koti palvelee koteja, muuttoja, ikkunoita, parvekelaseja, toimistoja ja yrityksiä Seinäjoen seudulla. Minimitilaus on 1,5 tuntia ja hinnat ovat selkeästi esillä.
+            Olen PUHDAS KOTI -yrityksen perustaja.
           </p>
 
-          <div class="check-grid">
-            <div class="check-item"><span class="check-icon">✓</span><span data-i18n="chk1">Minimitilaus 1,5 h</span></div>
-            <div class="check-item"><span class="check-icon">✓</span><span data-i18n="chk2">Hinnat sisältävät ALV:n</span></div>
-            <div class="check-item"><span class="check-icon">✓</span><span data-i18n="chk3">Kotitalousvähennys 40 % (2026–2027)</span></div>
-            <div class="check-item"><span class="check-icon">✓</span><span data-i18n="chk4">Siivousaineet sisältyvät</span></div>
-            <div class="check-item"><span class="check-icon">✓</span><span data-i18n="chk5">Aina sama tuttu siivooja</span></div>
-            <div class="check-item"><span class="check-icon">✓</span><span data-i18n="chk6">Ei sitoutumisaikaa</span></div>
-            <div class="check-item"><span class="check-icon">✓</span><span data-i18n="chk7">Laskutus jälkikäteen</span></div>
-            <div class="check-item"><span class="check-icon">✓</span><span data-i18n="chk8">Asiakastyytyväisyys</span></div>
+          <div class="founder-edu">
+            <div class="founder-edu-kicker" data-i18n="founderEduLabel">Ammattikoulutus</div>
+            <p data-i18n="founderEdu">Suomen koulutusjärjestelmässä. Valmistunut Sedusta.</p>
           </div>
+          <p class="founder-aside" data-i18n="founderAside">Sama tuttu siivooja, ei sitoutumisaikaa.</p>
 
           <div class="hero-actions">
             <a href="#contact" class="btn-pill btn-forest">
@@ -1964,7 +2027,7 @@
             <div class="why-card dark">
               <div class="why-icon-box" aria-hidden="true">€</div>
               <h3 class="why-card-title" data-i18n="why4Title">Selkeät palveluhinnat</h3>
-              <p class="why-card-text" data-i18n="why4Desc">Kotisiivous, yritys- ja toimistosiivous 40 €/h, perussiivous, muutto ja ikkunat 50 €/h, loppusiivous 55 €/h.</p>
+              <p class="why-card-text" data-i18n="why4Desc">Ylläpito- ja kertasiivous sekä yritys- ja toimistosiivous 40 €/h. Perussiivous, muuttosiivous ja ikkunanpesu 50 €/h. Loppusiivous 55 €/h. Parvekelasit sopimuksen mukaan.</p>
             </div>
           </div>
         </div>
@@ -1985,7 +2048,7 @@
             </h2>
           </div>
           <p class="body-copy on-dark" data-i18n="servicesDesc">
-            Avaa kohta nähdäksesi palvelun hinnan, työvaiheet ja portfoliokuvan.
+            Avaa kohta: näet hinnan ja listan siitä, mitä työhön kuuluu.
           </p>
         </div>
 
@@ -2060,10 +2123,10 @@
         </div>
 
         <div class="freq-tabs" role="tablist" aria-label="Pricing frequency">
-          <button type="button" class="freq-tab active" data-freq="oneday" onclick="setPricingFreq('oneday')" data-i18n="freqOneDay">Koti &amp; muutto</button>
-          <button type="button" class="freq-tab" data-freq="weekly" onclick="setPricingFreq('weekly')" data-i18n="freqWeekly">Ikkunat &amp; lasit</button>
+          <button type="button" class="freq-tab active" data-freq="oneday" onclick="setPricingFreq('oneday')" data-i18n="freqOneDay">Koti</button>
+          <button type="button" class="freq-tab" data-freq="weekly" onclick="setPricingFreq('weekly')" data-i18n="freqWeekly">Ikkunat</button>
           <button type="button" class="freq-tab" data-freq="biweekly" onclick="setPricingFreq('biweekly')" data-i18n="freqBiWeekly">Yritys &amp; toimisto</button>
-          <button type="button" class="freq-tab" data-freq="monthly" onclick="setPricingFreq('monthly')" data-i18n="freqMonthly">Loppusiivous</button>
+          <button type="button" class="freq-tab" data-freq="monthly" onclick="setPricingFreq('monthly')" data-i18n="freqMonthly">Muutto &amp; remontti</button>
         </div>
 
         <div id="pricingGrid" class="pricing-grid"></div>
@@ -2278,13 +2341,14 @@
                 <input class="field-input" maxlength="256" name="Phone" data-placeholder-key="phPhone" placeholder="Puhelinnumero" type="tel" id="Phone" />
               </div>
               <select id="Service" name="Service" class="field-select">
-                <option value="Kotisiivous (40 €/h)">Kotisiivous — 40 €/h (min. 1,5 h, sis. ALV)</option>
-                <option value="Perussiivous (50 €/h)">Perussiivous — 50 €/h (min. 1,5 h, sis. ALV)</option>
-                <option value="Muuttosiivous (50 €/h)">Muuttosiivous — 50 €/h (min. 1,5 h, sis. ALV)</option>
-                <option value="Ikkunoiden pesu / Ikkunanpesu (50 €/h)">Ikkunoiden pesu / Ikkunanpesu — 50 €/h</option>
+                <option value="Ylläpitosiivous (40 €/h)">Ylläpitosiivous — säännöllinen kotisiivous, 40 €/h</option>
+                <option value="Kertasiivous (40 €/h)">Kertasiivous — kertaluonteinen kotisiivous, 40 €/h</option>
+                <option value="Perussiivous (50 €/h)">Perussiivous — 50 €/h</option>
+                <option value="Muuttosiivous (50 €/h)">Muuttosiivous — siivous muuton jälkeen, 50 €/h</option>
+                <option value="Ikkunanpesu (50 €/h)">Ikkunanpesu — 50 €/h</option>
                 <option value="Yrityssiivous (40 €/h)">Yrityssiivous — 40 €/h</option>
-                <option value="Parvekelasien pesu">Parvekelasien pesu — Sopimuksen mukaan</option>
-                <option value="Loppusiivous (55 €/h)">Loppusiivous (remontti / rakennus) — 55 €/h</option>
+                <option value="Parvekelasien pesu">Parvekelasien pesu — sopimuksen mukaan</option>
+                <option value="Loppusiivous (55 €/h)">Loppusiivous remontin tai rakentamisen jälkeen — 55 €/h</option>
                 <option value="Toimistosiivous (40 €/h)">Toimistosiivous — 40 €/h</option>
               </select>
               <div class="form-row-2">
@@ -2464,9 +2528,13 @@
         promo1: '−20 % uusille asiakkaille kolmen ensimmäisen kuukauden ajan.',
         promo2: 'Suosittele uusi vakiasiakas — saat 1 tunnin siivousta veloituksetta.',
         aboutFloatingText: 'Tyytyväisiä asiakkaita, jotka luottavat meihin kotinsa tai työtilansa kanssa',
-        aboutEyebrow: 'Tietoa meistä',
-        aboutTitle: 'Missä laatu kohtaa <span style="color:#2d6a4f;">aidon huolenpidon</span>',
-        aboutDesc: 'Puhdas Koti palvelee koteja, muuttoja, ikkunoita, parvekelaseja, toimistoja ja yrityksiä Seinäjoen seudulla. Minimitilaus on 1,5 tuntia ja hinnat ovat selkeästi esillä.',
+        aboutEyebrow: 'Perustaja',
+        aboutTitle: 'Hei, olen <span style="color:#2d6a4f;">Olena</span>',
+        aboutDesc: 'Olen PUHDAS KOTI -yrityksen perustaja.',
+        founderRole: 'PUHDAS KOTI -yrityksen perustaja',
+        founderEduLabel: 'Ammattikoulutus',
+        founderEdu: 'Suomen koulutusjärjestelmässä. Valmistunut Sedusta.',
+        founderAside: 'Sama tuttu siivooja, ei sitoutumisaikaa.',
         chk1: 'Minimitilaus 1,5 h',
         chk2: 'Hinnat sisältävät ALV:n',
         chk3: 'Kotitalousvähennys 40 % (2026–2027)',
@@ -2487,10 +2555,10 @@
         why3Title: 'Kotitalousvähennys 40 %',
         why3Desc: 'Vuosina 2026–2027 kotitalousvähennys on 40 % yritykseltä ostetusta kotitaloustyöstä.',
         why4Title: 'Selkeät palveluhinnat',
-        why4Desc: 'Kotisiivous, yritys- ja toimistosiivous 40 €/h, perussiivous, muutto ja ikkunat 50 €/h, loppusiivous 55 €/h.',
+        why4Desc: 'Ylläpito- ja kertasiivous sekä yritys- ja toimistosiivous 40 €/h. Perussiivous, muuttosiivous ja ikkunanpesu 50 €/h. Loppusiivous 55 €/h. Parvekelasit sopimuksen mukaan.',
         servicesEyebrow: 'Palvelut & portfolio',
         servicesTitle: 'Palvelut, jotka saavat tilasi <span class="text-lime">loistamaan</span>',
-        servicesDesc: 'Avaa kohta nähdäksesi palvelun hinnan, työvaiheet ja portfoliokuvan.',
+        servicesDesc: 'Avaa kohta: näet hinnan ja listan siitä, mitä työhön kuuluu.',
         bookServiceBtn: 'Varaa palvelu',
         processEyebrow: 'Työvaiheet',
         processTitle: 'Puhtaampi tila vain <span style="color:#2d6a4f;">kolmessa askeleessa</span>',
@@ -2504,10 +2572,12 @@
         pricingEyebrow: 'Hinnasto',
         pricingTitle: '<span style="color:#2d6a4f;">Selkeä</span> hinnasto jokaiseen tarpeeseen',
         pricingSub: 'Min. 1,5 h · Kaikki hinnat sis. ALV · Siivousaineet sisältyvät · Vähennys 2026–2027: 40 % · Yli 10 km Seinäjoelta: 0,55 €/km.',
-        freqOneDay: 'Koti & muutto',
-        freqWeekly: 'Ikkunat & lasit',
+        freqOneDay: 'Koti',
+        freqWeekly: 'Ikkunat',
         freqBiWeekly: 'Yritys & toimisto',
-        freqMonthly: 'Loppusiivous',
+        freqMonthly: 'Muutto & remontti',
+        includesLabel: 'Mitä hintaan kuuluu',
+        unitAgreement: 'sopimuksen mukaan',
         planBasic: 'Kotisiivous (ylläpito / kerta)',
         planStandard: 'Perussiivous',
         planPremium: 'Muuttosiivous',
@@ -2586,9 +2656,13 @@
         promo1: '−20 % för nya kunder under de första tre månaderna.',
         promo2: 'Värva en ny stamkund — få 1 timmes städning kostnadsfritt.',
         aboutFloatingText: 'Nöjda kunder som litar på oss med sitt hem eller sin arbetsplats',
-        aboutEyebrow: 'Om oss',
-        aboutTitle: 'Där kvalitet möter <span style="color:#2d6a4f;">äkta omtanke</span>',
-        aboutDesc: 'Puhdas Koti erbjuder hemstädning, flyttstädning, fönsterputs, balkongglas, företagsstädning och kontorsstädning kring Seinäjoki.',
+        aboutEyebrow: 'Grundare',
+        aboutTitle: 'Hej, jag är <span style="color:#2d6a4f;">Olena</span>',
+        aboutDesc: 'Jag är grundare av PUHDAS KOTI.',
+        founderRole: 'Grundare av PUHDAS KOTI',
+        founderEduLabel: 'Yrkesutbildning',
+        founderEdu: 'I det finländska utbildningssystemet. Utexaminerad från Sedu.',
+        founderAside: 'Samma välbekanta städare, ingen bindningstid.',
         chk1: 'Minibeställning 1,5 h',
         chk2: 'Priser inkl. moms',
         chk3: 'Hushållsavdrag 40 % (2026–2027)',
@@ -2609,10 +2683,10 @@
         why3Title: 'Hushållsavdrag 40 %',
         why3Desc: 'Under 2026–2027 är hushållsavdraget 40 % för arbete köpt från företag.',
         why4Title: 'Tydliga tjänstepriser',
-        why4Desc: 'Hem-, företags- och kontorsstädning 40 €/h, grund-, flytt- & fönsterputs 50 €/h, slutstädning 55 €/h.',
+        why4Desc: 'Underhålls- och engångsstädning samt företags- och kontorsstädning 40 €/h. Grundstädning, flyttstädning och fönsterputs 50 €/h. Slutstädning 55 €/h. Balkongglas enligt överenskommelse.',
         servicesEyebrow: 'Tjänster & portfolio',
         servicesTitle: 'Tjänster som får ditt utrymme <span class="text-lime">att glänsa</span>',
-        servicesDesc: 'Öppna en rad för att se pris, moment och portfoliobild.',
+        servicesDesc: 'Öppna en rad: du ser priset och vad som ingår i arbetet.',
         bookServiceBtn: 'Boka tjänst',
         processEyebrow: 'Arbetsgång',
         processTitle: 'Renare utrymme på bara <span style="color:#2d6a4f;">tre steg</span>',
@@ -2626,10 +2700,12 @@
         pricingEyebrow: 'Prislista',
         pricingTitle: '<span style="color:#2d6a4f;">Enkel</span> prissättning för alla behov',
         pricingSub: 'Min. 1,5 h · Alla priser inkl. moms · Rengöringsmedel ingår · Avdrag 2026–2027: 40 % · Över 10 km från Seinäjoki: 0,55 €/km.',
-        freqOneDay: 'Hem & flytt',
-        freqWeekly: 'Fönster & glas',
+        freqOneDay: 'Hem',
+        freqWeekly: 'Fönster',
         freqBiWeekly: 'Företag & kontor',
-        freqMonthly: 'Slutstädning',
+        freqMonthly: 'Flytt & renovering',
+        includesLabel: 'Det här ingår i priset',
+        unitAgreement: 'enligt överenskommelse',
         planBasic: 'Hemstädning (underhåll / engångs)',
         planStandard: 'Grundstädning',
         planPremium: 'Flyttstädning',
@@ -2708,9 +2784,13 @@
         promo1: '−20% for new clients for the first three months.',
         promo2: 'Refer a new regular client — get 1 hour of cleaning for free.',
         aboutFloatingText: 'Satisfied clients who trust us with their home or workspace',
-        aboutEyebrow: 'About Us',
-        aboutTitle: 'Where quality meets <span style="color:#2d6a4f;">genuine care</span>',
-        aboutDesc: 'Puhdas Koti provides home cleaning, move-out cleaning, window washing, balcony glazing, office cleaning, and business cleaning in Seinäjoki and nearby regions.',
+        aboutEyebrow: 'Founder',
+        aboutTitle: 'Hi, I’m <span style="color:#2d6a4f;">Olena</span>',
+        aboutDesc: 'I’m the founder of PUHDAS KOTI.',
+        founderRole: 'Founder of PUHDAS KOTI',
+        founderEduLabel: 'Vocational training',
+        founderEdu: 'In the Finnish education system. Graduated from Sedu.',
+        founderAside: 'The same cleaner each time, no commitment.',
         chk1: 'Min. order 1.5 h',
         chk2: 'All prices incl. VAT',
         chk3: 'Kotitalousvähennys 40% (2026–2027)',
@@ -2731,10 +2811,10 @@
         why3Title: '40% tax deduction',
         why3Desc: 'In 2026–2027, Kotitalousvähennys is 40% for household work purchased from a company.',
         why4Title: 'Clear service rates',
-        why4Desc: 'Home, business & office cleaning €40/h, deep, move-out & windows €50/h, final clean €55/h.',
+        why4Desc: 'Regular and one-off home cleaning, plus business and office cleaning, €40/h. Deep cleaning, move-out cleaning and windows €50/h. Final clean €55/h. Balcony glass by agreement.',
         servicesEyebrow: 'Services & Portfolio',
         servicesTitle: 'Services that make your space <span class="text-lime">shine</span>',
-        servicesDesc: 'Expand an item to view the rate, key checklist items, and portfolio photo.',
+        servicesDesc: 'Open a service to see the price and exactly what the work includes.',
         bookServiceBtn: 'Book Service',
         processEyebrow: 'How It Works',
         processTitle: 'A cleaner space in just <span style="color:#2d6a4f;">three steps</span>',
@@ -2748,10 +2828,12 @@
         pricingEyebrow: 'Pricing',
         pricingTitle: '<span style="color:#2d6a4f;">Simple</span> pricing for every need',
         pricingSub: 'Min. 1.5 h · All prices incl. VAT · Supplies included · Deduction 2026–2027: 40% · Over 10 km from Seinäjoki: €0.55/km.',
-        freqOneDay: 'Home & Move',
-        freqWeekly: 'Windows & Glass',
-        freqBiWeekly: 'Business & Office',
-        freqMonthly: 'Final Clean',
+        freqOneDay: 'Home',
+        freqWeekly: 'Windows',
+        freqBiWeekly: 'Business & office',
+        freqMonthly: 'Move & renovation',
+        includesLabel: 'What the price covers',
+        unitAgreement: 'by agreement',
         planBasic: 'Home Cleaning (regular / one-off)',
         planStandard: 'Deep Cleaning (Perussiivous)',
         planPremium: 'Move-Out Cleaning (Muuttosiivous)',
@@ -2812,86 +2894,321 @@
       }
     };
 
+    const HOME_TASKS = {
+      fi: ['Imurointi', 'Lattioiden pesu', 'Pintojen pyyhintä', 'Keittiön siivous', 'WC:n ja kylpyhuoneen siivous', 'Roskien vienti'],
+      sv: ['Dammsugning', 'Golvtvätt', 'Avtorkning av ytor', 'Städning av kök', 'Städning av badrum', 'Soptömning'],
+      en: ['Vacuuming', 'Mopping the floors', 'Wiping surfaces', 'Kitchen cleaning', 'Bathroom cleaning', 'Taking out the trash']
+    };
+
     const SERVICES_LIST = [
       {
+        id: 'yllapito',
         num: '01',
-        fi: { title: 'Kotisiivous — 40 €/h (min. 1,5 h, sis. ALV)', summary: 'Säännöllinen tai kertaluonteinen kodin ylläpitosiivous. Siivousaineet sisältyvät.', tags: ['Min. 1,5 h', 'Sis. ALV', 'Aineet mukana', 'Kotitalousvähennys 40 %'] },
-        sv: { title: 'Hemstädning — 40 €/h (min. 1,5 h, inkl. moms)', summary: 'Regelbunden eller engångsstädning i hemmet. Rengöringsmedel ingår.', tags: ['Min. 1,5 h', 'Inkl. moms', 'Medel ingår', 'Avdrag 40 %'] },
-        en: { title: 'Home Cleaning — €40/h (min. 1.5 h, incl. VAT)', summary: 'Regular or one-off home maintenance cleaning. Cleaning supplies included.', tags: ['Min. 1.5 h', 'Incl. VAT', 'Supplies incl.', '40% Deduction'] },
-        img: SCENE_IMGS.s1
+        value: 'Ylläpitosiivous (40 €/h)',
+        price: '40 €',
+        group: 'oneday',
+        featured: true,
+        img: SCENE_IMGS.s1,
+        fi: {
+          title: 'Ylläpitosiivous — 40 €/h',
+          name: 'Ylläpitosiivous',
+          option: 'Ylläpitosiivous — säännöllinen kotisiivous, 40 €/h',
+          summary: 'Säännöllinen kotisiivous. Hinta kattaa nämä työt jokaisella käynnillä.',
+          tags: ['40 €/h', 'Min. 1,5 h', 'Sis. ALV'],
+          includes: HOME_TASKS.fi
+        },
+        sv: {
+          title: 'Underhållsstädning — 40 €/h',
+          name: 'Underhållsstädning',
+          option: 'Underhållsstädning — regelbunden hemstädning, 40 €/h',
+          summary: 'Regelbunden hemstädning. Priset täcker dessa moment vid varje besök.',
+          tags: ['40 €/h', 'Min. 1,5 h', 'Inkl. moms'],
+          includes: HOME_TASKS.sv
+        },
+        en: {
+          title: 'Regular cleaning — €40/h',
+          name: 'Regular cleaning',
+          option: 'Regular cleaning — recurring home clean, €40/h',
+          summary: 'Recurring home cleaning. The rate covers these tasks on every visit.',
+          tags: ['€40/h', 'Min. 1.5 h', 'Incl. VAT'],
+          includes: HOME_TASKS.en
+        }
       },
       {
+        id: 'kerta',
         num: '02',
-        fi: { title: 'Perussiivous — 50 €/h (min. 1,5 h, sis. ALV)', summary: 'Perusteellisempi kodin tai tilan puhdistus ja pintojen läpikäynti.', tags: ['Min. 1,5 h', 'Sis. ALV', 'Pintojen pesu', 'Keittiö & kylpyhuone'] },
-        sv: { title: 'Grundstädning — 50 €/h (min. 1,5 h, inkl. moms)', summary: 'Noggrannare genomgång och rengöring av bostad eller utrymme.', tags: ['Min. 1,5 h', 'Inkl. moms', 'Ytor & lister', 'Kök & badrum'] },
-        en: { title: 'Deep Cleaning — €50/h (min. 1.5 h, incl. VAT)', summary: 'Thorough home or room cleaning covering detailed surfaces.', tags: ['Min. 1.5 h', 'Incl. VAT', 'Detailed surfaces', 'Kitchen & bath'] },
-        img: SCENE_IMGS.s2
+        value: 'Kertasiivous (40 €/h)',
+        price: '40 €',
+        group: 'oneday',
+        featured: false,
+        img: SCENE_IMGS.s2,
+        fi: {
+          title: 'Kertasiivous — 40 €/h',
+          name: 'Kertasiivous',
+          option: 'Kertasiivous — kertaluonteinen kotisiivous, 40 €/h',
+          summary: 'Kertaluonteinen kotisiivous ilman jatkosopimusta. Sama työ kuin ylläpitosiivouksessa.',
+          tags: ['40 €/h', 'Min. 1,5 h', 'Sis. ALV'],
+          includes: HOME_TASKS.fi
+        },
+        sv: {
+          title: 'Engångsstädning — 40 €/h',
+          name: 'Engångsstädning',
+          option: 'Engångsstädning — enstaka hemstädning, 40 €/h',
+          summary: 'Enstaka hemstädning utan abonnemang. Samma arbete som underhållsstädning.',
+          tags: ['40 €/h', 'Min. 1,5 h', 'Inkl. moms'],
+          includes: HOME_TASKS.sv
+        },
+        en: {
+          title: 'One-off cleaning — €40/h',
+          name: 'One-off cleaning',
+          option: 'One-off cleaning — single home visit, €40/h',
+          summary: 'A single home visit with no ongoing plan. Same work as regular cleaning.',
+          tags: ['€40/h', 'Min. 1.5 h', 'Incl. VAT'],
+          includes: HOME_TASKS.en
+        }
       },
       {
+        id: 'perus',
         num: '03',
-        fi: { title: 'Muuttosiivous — 50 €/h (min. 1,5 h, sis. ALV)', summary: 'Huolellinen muuttosiivous tyhjenevään tai uuteen kotiin.', tags: ['Min. 1,5 h', 'Sis. ALV', 'Kaapistot & pinnat', 'Muuttovalmis'] },
-        sv: { title: 'Flyttstädning — 50 €/h (min. 1,5 h, inkl. moms)', summary: 'Noggrann flyttstädning inför utflyttning eller inflyttning.', tags: ['Min. 1,5 h', 'Inkl. moms', 'Skåp & ytor', 'Infärdigt'] },
-        en: { title: 'Move-Out Cleaning — €50/h (min. 1.5 h, incl. VAT)', summary: 'Detailed move-out cleaning for vacating or incoming homes.', tags: ['Min. 1.5 h', 'Incl. VAT', 'Cabinets & surfaces', 'Handover ready'] },
-        img: SCENE_IMGS.s3
+        value: 'Perussiivous (50 €/h)',
+        price: '50 €',
+        group: 'oneday',
+        featured: false,
+        img: SCENE_IMGS.s3,
+        fi: {
+          title: 'Perussiivous — 50 €/h',
+          name: 'Perussiivous',
+          option: 'Perussiivous — perusteellisempi siivous, 50 €/h',
+          summary: 'Tavallista perusteellisempi tilan siivous. Lisätyöt sovitaan asiakkaan kanssa.',
+          tags: ['50 €/h', 'Min. 1,5 h', 'Sis. ALV'],
+          includes: ['Perusteellisempi siivous koko tilassa', 'Ylläpitosiivouksen työt sisältyvät', 'Lisätyöt sovitaan asiakkaan kanssa']
+        },
+        sv: {
+          title: 'Grundstädning — 50 €/h',
+          name: 'Grundstädning',
+          option: 'Grundstädning — noggrannare städning, 50 €/h',
+          summary: 'En noggrannare städning av utrymmet. Extra moment avtalas med kunden.',
+          tags: ['50 €/h', 'Min. 1,5 h', 'Inkl. moms'],
+          includes: ['Noggrannare städning av hela utrymmet', 'Underhållsstädningens moment ingår', 'Extra moment avtalas med kunden']
+        },
+        en: {
+          title: 'Deep cleaning — €50/h',
+          name: 'Deep cleaning',
+          option: 'Deep cleaning — more thorough clean, €50/h',
+          summary: 'A more thorough clean of the space. Extra tasks are agreed with you.',
+          tags: ['€50/h', 'Min. 1.5 h', 'Incl. VAT'],
+          includes: ['A more thorough clean of the whole space', 'Regular-cleaning tasks are included', 'Extra tasks are agreed with you']
+        }
       },
       {
+        id: 'muutto',
         num: '04',
-        fi: { title: 'Ikkunoiden pesu / Ikkunanpesu — 50 €/h (min. 1,5 h, sis. ALV)', summary: 'Kirkkaat ikkunat ja lasipinnat huolellisesti puhdistettuina.', tags: ['Min. 1,5 h', 'Sis. ALV', 'Sisä- & ulkopinnat', 'Karmin pyyhintä'] },
-        sv: { title: 'Fönsterputs — 50 €/h (min. 1,5 h, inkl. moms)', summary: 'Klara fönster och glasytor noggrant rengjorda.', tags: ['Min. 1,5 h', 'Inkl. moms', 'In- & utsida', 'Karmar'] },
-        en: { title: 'Window Cleaning — €50/h (min. 1.5 h, incl. VAT)', summary: 'Clear windows and glass surfaces cleaned with care.', tags: ['Min. 1.5 h', 'Incl. VAT', 'Inside & outside', 'Frames wiped'] },
-        img: SCENE_IMGS.window
+        value: 'Muuttosiivous (50 €/h)',
+        price: '50 €',
+        group: 'monthly',
+        featured: true,
+        img: SCENE_IMGS.s4,
+        fi: {
+          title: 'Muuttosiivous — 50 €/h',
+          name: 'Muuttosiivous',
+          option: 'Muuttosiivous — siivous muuton jälkeen, 50 €/h',
+          summary: 'Siivous muuton jälkeen. Tyhjä asunto siivotaan luovutusta tai sisäänmuuttoa varten.',
+          tags: ['50 €/h', 'Min. 1,5 h', 'Sis. ALV'],
+          includes: ['Lattioiden imurointi ja pesu', 'Pintojen pyyhintä', 'Keittiön siivous', 'Kylpyhuoneen siivous', 'Kaappien ja tasojen pyyhintä tyhjässä asunnossa']
+        },
+        sv: {
+          title: 'Flyttstädning — 50 €/h',
+          name: 'Flyttstädning',
+          option: 'Flyttstädning — städning efter flytt, 50 €/h',
+          summary: 'Städning efter flytt. Den tomma bostaden städas för överlämning eller inflytt.',
+          tags: ['50 €/h', 'Min. 1,5 h', 'Inkl. moms'],
+          includes: ['Dammsugning och tvätt av golv', 'Avtorkning av ytor', 'Städning av kök', 'Städning av badrum', 'Avtorkning av skåp och bänkar i tom bostad']
+        },
+        en: {
+          title: 'Move-out cleaning — €50/h',
+          name: 'Move-out cleaning',
+          option: 'Move-out cleaning — after a move, €50/h',
+          summary: 'Cleaning after a move. The empty home is cleaned for handover or moving in.',
+          tags: ['€50/h', 'Min. 1.5 h', 'Incl. VAT'],
+          includes: ['Vacuuming and mopping floors', 'Wiping surfaces', 'Kitchen cleaning', 'Bathroom cleaning', 'Wiping cabinets and counters in an empty home']
+        }
       },
       {
+        id: 'ikkuna',
         num: '05',
-        fi: { title: 'Yrityssiivous — 40 €/h (min. 1,5 h, sis. ALV)', summary: 'Luotettava siivous yrityksille ja liiketiloille Seinäjoella ja lähialueilla.', tags: ['Min. 1,5 h', 'Sis. ALV', 'Yritykset & liiketilat', 'Joustava aikataulu'] },
-        sv: { title: 'Företagsstädning — 40 €/h (min. 1,5 h, inkl. moms)', summary: 'Pålitlig städning för företag och affärslokaler kring Seinäjoki.', tags: ['Min. 1,5 h', 'Inkl. moms', 'Företag & butiker', 'Flexibla tider'] },
-        en: { title: 'Business Cleaning — €40/h (min. 1.5 h, incl. VAT)', summary: 'Reliable cleaning for businesses and commercial spaces around Seinäjoki.', tags: ['Min. 1.5 h', 'Incl. VAT', 'Businesses & retail', 'Flexible schedule'] },
-        img: SCENE_IMGS.office
+        value: 'Ikkunanpesu (50 €/h)',
+        price: '50 €',
+        group: 'weekly',
+        featured: true,
+        img: SCENE_IMGS.window,
+        fi: {
+          title: 'Ikkunanpesu — 50 €/h',
+          name: 'Ikkunanpesu',
+          option: 'Ikkunanpesu (ikkunoiden pesu) — 50 €/h',
+          summary: 'Ikkunoiden pesu. Hinta on lasien pesu sisältä ja ulkoa sekä karmien pyyhintä.',
+          tags: ['50 €/h', 'Min. 1,5 h', 'Sis. ALV'],
+          includes: ['Lasien pesu sisältä', 'Lasien pesu ulkoa, kun ikkuna on turvallisesti saavutettavissa', 'Karmien ja ikkunalautojen pyyhintä']
+        },
+        sv: {
+          title: 'Fönsterputs — 50 €/h',
+          name: 'Fönsterputs',
+          option: 'Fönsterputs — 50 €/h',
+          summary: 'Fönsterputs. Priset täcker glas in- och utvändigt samt avtorkning av karmar.',
+          tags: ['50 €/h', 'Min. 1,5 h', 'Inkl. moms'],
+          includes: ['Putsning av glas invändigt', 'Putsning av glas utvändigt när fönstret kan nås säkert', 'Avtorkning av karmar och fönsterbrädor']
+        },
+        en: {
+          title: 'Window cleaning — €50/h',
+          name: 'Window cleaning',
+          option: 'Window cleaning — €50/h',
+          summary: 'Window washing. The rate covers glass inside and outside, plus frames and sills.',
+          tags: ['€50/h', 'Min. 1.5 h', 'Incl. VAT'],
+          includes: ['Washing the glass inside', 'Washing the glass outside when the window can be reached safely', 'Wiping frames and sills']
+        }
       },
       {
+        id: 'yritys',
         num: '06',
-        fi: { title: 'Parvekelasien pesu — Sopimuksen mukaan (min. 1,5 h, sis. ALV)', summary: 'Parvekelasituksen puhdistus kohteen ja lasien määrän mukaan.', tags: ['Min. 1,5 h', 'Sis. ALV', 'Sopimuksen mukaan', 'Parvekelasit'] },
-        sv: { title: 'Balkongglasputs — Enligt överenskommelse (min. 1,5 h, inkl. moms)', summary: 'Rengöring av balkongglas anpassat efter objekt och antal glas.', tags: ['Min. 1,5 h', 'Inkl. moms', 'Enligt överenskommelse', 'Balkongglas'] },
-        en: { title: 'Balcony Glass Cleaning — By agreement (min. 1.5 h, incl. VAT)', summary: 'Balcony glass cleaning tailored to the property and glass panels.', tags: ['Min. 1,5 h', 'Incl. VAT', 'By agreement', 'Balcony glazing'] },
-        img: SCENE_IMGS.window
+        value: 'Yrityssiivous (40 €/h)',
+        price: '40 €',
+        group: 'biweekly',
+        featured: false,
+        img: SCENE_IMGS.office,
+        fi: {
+          title: 'Yrityssiivous — 40 €/h',
+          name: 'Yrityssiivous',
+          option: 'Yrityssiivous — 40 €/h',
+          summary: 'Yrityksen tilojen siivous. Hinta kattaa lattiat, pinnat, saniteettitilat ja roskat.',
+          tags: ['40 €/h', 'Min. 1,5 h', 'Sis. ALV'],
+          includes: ['Lattiat ja kulkupinnat', 'Asiakas- ja työtilojen pinnat', 'Saniteettitilat', 'Keittiö tai taukotila', 'Roskien vienti']
+        },
+        sv: {
+          title: 'Företagsstädning — 40 €/h',
+          name: 'Företagsstädning',
+          option: 'Företagsstädning — 40 €/h',
+          summary: 'Städning av företagets lokaler. Priset täcker golv, ytor, sanitet och sopor.',
+          tags: ['40 €/h', 'Min. 1,5 h', 'Inkl. moms'],
+          includes: ['Golv och gångytor', 'Ytor i kund- och arbetsutrymmen', 'Sanitetsutrymmen', 'Kök eller pausutrymme', 'Soptömning']
+        },
+        en: {
+          title: 'Business cleaning — €40/h',
+          name: 'Business cleaning',
+          option: 'Business cleaning — €40/h',
+          summary: 'Cleaning of business premises. The rate covers floors, surfaces, washrooms and trash.',
+          tags: ['€40/h', 'Min. 1.5 h', 'Incl. VAT'],
+          includes: ['Floors and walkways', 'Surfaces in customer and work areas', 'Washrooms', 'Kitchen or break area', 'Taking out the trash']
+        }
       },
       {
+        id: 'parveke',
         num: '07',
-        fi: { title: 'Loppusiivous (remontti / rakennus) — 55 €/h (min. 1,5 h, sis. ALV)', summary: 'Rakennus- ja remonttipölyn poisto sekä viimeistelysiivous.', tags: ['Min. 1,5 h', 'Sis. ALV', 'Remontti & rakennus', 'Pölynpoisto'] },
-        sv: { title: 'Slutstädning (renovering / bygge) — 55 €/h (min. 1,5 h, inkl. moms)', summary: 'Borttagning av bygg- och renoveringsdamm samt slutfinish.', tags: ['Min. 1,5 h', 'Inkl. moms', 'Renovering & bygge', 'Dammborttagning'] },
-        en: { title: 'Final Clean (renovation / construction) — €55/h (min. 1.5 h, incl. VAT)', summary: 'Post-renovation and construction dust removal and finishing clean.', tags: ['Min. 1,5 h', 'Incl. VAT', 'Renovation & build', 'Dust removal'] },
-        img: SCENE_IMGS.s4
+        value: 'Parvekelasien pesu',
+        price: '',
+        agreement: true,
+        group: 'weekly',
+        featured: false,
+        img: SCENE_IMGS.window,
+        fi: {
+          title: 'Parvekelasien pesu — sopimuksen mukaan',
+          name: 'Parvekelasien pesu',
+          option: 'Parvekelasien pesu — sopimuksen mukaan',
+          summary: 'Parvekelasien pesu. Hinta sovitaan lasien määrän ja kohteen mukaan.',
+          priceLabel: 'Sopimuksen mukaan',
+          tags: ['Sopimuksen mukaan', 'Min. 1,5 h', 'Sis. ALV'],
+          includes: ['Parvekelasien pesu', 'Hinta lasien määrän mukaan', 'Minimitilaus 1,5 tuntia']
+        },
+        sv: {
+          title: 'Balkongglas — enligt överenskommelse',
+          name: 'Balkongglas',
+          option: 'Balkongglasputs — enligt överenskommelse',
+          summary: 'Putsning av balkongglas. Priset avtalas enligt antal glas och objekt.',
+          priceLabel: 'Enligt överenskommelse',
+          tags: ['Enligt överenskommelse', 'Min. 1,5 h', 'Inkl. moms'],
+          includes: ['Putsning av balkongglas', 'Pris enligt antal glas', 'Minibeställning 1,5 timmar']
+        },
+        en: {
+          title: 'Balcony glass — by agreement',
+          name: 'Balcony glass cleaning',
+          option: 'Balcony glass cleaning — by agreement',
+          summary: 'Balcony glass washing. The price is agreed from the number of panels and the site.',
+          priceLabel: 'By agreement',
+          tags: ['By agreement', 'Min. 1.5 h', 'Incl. VAT'],
+          includes: ['Washing the balcony glass', 'Price based on the number of panels', 'Minimum order 1.5 hours']
+        }
       },
       {
+        id: 'loppu',
         num: '08',
-        fi: { title: 'Toimistosiivous — 40 €/h (min. 1,5 h, sis. ALV)', summary: 'Siistit työpisteet, neuvottelutilat, keittiö ja saniteettitilat.', tags: ['Min. 1,5 h', 'Sis. ALV', 'Työpisteet & taukotilat', 'Siisti työympäristö'] },
-        sv: { title: 'Kontorsstädning — 40 €/h (min. 1,5 h, inkl. moms)', summary: 'Rena arbetsplatser, mötesrum, pentry och sanitetsutrymmen.', tags: ['Min. 1,5 h', 'Inkl. moms', 'Kontor & pentry', 'Fräsch arbetsmiljö'] },
-        en: { title: 'Office Cleaning — €40/h (min. 1.5 h, incl. VAT)', summary: 'Clean workstations, meeting rooms, kitchenettes, and restrooms.', tags: ['Min. 1,5 h', 'Incl. VAT', 'Desks & breakrooms', 'Tidy workspace'] },
-        img: SCENE_IMGS.office
+        value: 'Loppusiivous (55 €/h)',
+        price: '55 €',
+        group: 'monthly',
+        featured: false,
+        img: SCENE_IMGS.s4,
+        fi: {
+          title: 'Loppusiivous — 55 €/h',
+          name: 'Loppusiivous',
+          option: 'Loppusiivous remontin tai rakentamisen jälkeen — 55 €/h',
+          summary: 'Finaalinen siivous remontin tai rakentamisen jälkeen.',
+          tags: ['55 €/h', 'Min. 1,5 h', 'Sis. ALV'],
+          includes: ['Rakennus- ja remonttipölyn poisto', 'Lattiat ja pinnat', 'Keittiö, kylpyhuone ja kiinteät kalusteet', 'Kohde siivottuna luovutusta varten']
+        },
+        sv: {
+          title: 'Slutstädning — 55 €/h',
+          name: 'Slutstädning',
+          option: 'Slutstädning efter renovering eller bygge — 55 €/h',
+          summary: 'Slutstädning efter renovering eller byggarbete.',
+          tags: ['55 €/h', 'Min. 1,5 h', 'Inkl. moms'],
+          includes: ['Borttagning av bygg- och renoveringsdamm', 'Golv och ytor', 'Kök, badrum och fasta inredningar', 'Utrymmet städat för överlämning']
+        },
+        en: {
+          title: 'Final clean — €55/h',
+          name: 'Final clean',
+          option: 'Final clean after renovation or construction — €55/h',
+          summary: 'A finishing clean after renovation or construction.',
+          tags: ['€55/h', 'Min. 1.5 h', 'Incl. VAT'],
+          includes: ['Removing construction and renovation dust', 'Floors and surfaces', 'Kitchen, bathroom and fixed fittings', 'The space cleaned for handover']
+        }
+      },
+      {
+        id: 'toimisto',
+        num: '09',
+        value: 'Toimistosiivous (40 €/h)',
+        price: '40 €',
+        group: 'biweekly',
+        featured: true,
+        img: SCENE_IMGS.office,
+        fi: {
+          title: 'Toimistosiivous — 40 €/h',
+          name: 'Toimistosiivous',
+          option: 'Toimistosiivous — 40 €/h',
+          summary: 'Toimiston siivous. Hinta kattaa työpisteet, lattiat, keittiön, WC:t ja roskat.',
+          tags: ['40 €/h', 'Min. 1,5 h', 'Sis. ALV'],
+          includes: ['Työpöytien ja tasojen pyyhintä', 'Lattioiden imurointi ja pesu', 'Neuvottelutilat', 'Keittiö tai taukotila', 'WC-tilojen siivous', 'Roskien vienti']
+        },
+        sv: {
+          title: 'Kontorsstädning — 40 €/h',
+          name: 'Kontorsstädning',
+          option: 'Kontorsstädning — 40 €/h',
+          summary: 'Kontorsstädning. Priset täcker arbetsplatser, golv, kök, toaletter och sopor.',
+          tags: ['40 €/h', 'Min. 1,5 h', 'Inkl. moms'],
+          includes: ['Avtorkning av skrivbord och ytor', 'Dammsugning och tvätt av golv', 'Mötesrum', 'Kök eller pausutrymme', 'Städning av toaletter', 'Soptömning']
+        },
+        en: {
+          title: 'Office cleaning — €40/h',
+          name: 'Office cleaning',
+          option: 'Office cleaning — €40/h',
+          summary: 'Office cleaning. The rate covers desks, floors, the kitchen, toilets and trash.',
+          tags: ['€40/h', 'Min. 1.5 h', 'Incl. VAT'],
+          includes: ['Wiping desks and surfaces', 'Vacuuming and mopping floors', 'Meeting rooms', 'Kitchen or break area', 'Toilet cleaning', 'Taking out the trash']
+        }
       }
     ];
 
-    const PRICING_PLANS = {
-      oneday: [
-        { nameKey: 'planBasic', descKey: 'planBasicDesc', price: '40 €', unitKey: 'perHour', featured: false, serviceVal: 'Kotisiivous (40 €/h)', items: ['Min. 1,5 h', 'Sis. ALV & siivousaineet', 'Kotitalousvähennys 40 % (2026–2027)'] },
-        { nameKey: 'planStandard', descKey: 'planStandardDesc', price: '50 €', unitKey: 'perVisit', featured: true, serviceVal: 'Perussiivous (50 €/h)', items: ['Min. 1,5 h', 'Sis. ALV & siivousaineet', 'Kotitalousvähennys 40 % (2026–2027)'] },
-        { nameKey: 'planPremium', descKey: 'planPremiumDesc', price: '50 €', unitKey: 'perMonth', featured: false, serviceVal: 'Muuttosiivous (50 €/h)', items: ['Min. 1,5 h', 'Sis. ALV & siivousaineet', 'Kotitalousvähennys 40 % (2026–2027)'] }
-      ],
-      weekly: [
-        { name: 'Ikkunoiden pesu / Ikkunanpesu', desc: 'Kirkkaat ikkunat ja lasipinnat (min. 1,5 h, sis. ALV).', price: '50 €', unitKey: 'perHour', featured: true, serviceVal: 'Ikkunoiden pesu / Ikkunanpesu (50 €/h)', items: ['Min. 1,5 h', 'Sis. ALV', 'Yli 10 km Seinäjoelta: 0,55 €/km'] },
-        { name: 'Parvekelasien pesu', desc: 'Parvekelasien puhdistus kohteen mukaan (min. 1,5 h, sis. ALV).', price: 'Sop.', unitKey: 'perVisit', featured: false, serviceVal: 'Parvekelasien pesu', items: ['Min. 1,5 h', 'Sis. ALV', 'Sopimuksen mukaan'] },
-        { nameKey: 'planBasic', descKey: 'planBasicDesc', price: '40 €', unitKey: 'perMonth', featured: false, serviceVal: 'Kotisiivous (40 €/h)', items: ['Min. 1,5 h', 'Sis. ALV & aineet mukana', 'Kotitalousvähennys 40 %'] }
-      ],
-      biweekly: [
-        { name: 'Yrityssiivous', desc: 'Joustava siivous yrityksille ja liiketiloille (min. 1,5 h, sis. ALV).', price: '40 €', unitKey: 'perHour', featured: false, serviceVal: 'Yrityssiivous (40 €/h)', items: ['Min. 1,5 h', 'Sis. ALV', 'Seinäjoki & lähialueet'] },
-        { name: 'Toimistosiivous', desc: 'Työpisteiden, keittiön ja yhteistilojen siisteys (min. 1,5 h, sis. ALV).', price: '40 €', unitKey: 'perVisit', featured: true, serviceVal: 'Toimistosiivous (40 €/h)', items: ['Min. 1,5 h', 'Sis. ALV', 'Sopiva rytmi'] },
-        { nameKey: 'Loppusiivous (remontti / rakennus)', desc: 'Remontin tai rakentamisen jälkeinen siivous (min. 1,5 h, sis. ALV).', price: '55 €', unitKey: 'perMonth', featured: false, serviceVal: 'Loppusiivous (55 €/h)', items: ['Min. 1,5 h', 'Sis. ALV', 'Pölynpoisto & viimeistely'] }
-      ],
-      monthly: [
-        { name: 'Loppusiivous (remontti / rakennus)', desc: 'Rakennus- ja remonttikohteen loppusiivous (min. 1,5 h, sis. ALV).', price: '55 €', unitKey: 'perHour', featured: true, serviceVal: 'Loppusiivous (55 €/h)', items: ['Min. 1,5 h', 'Sis. ALV', 'Kohdekohtainen arvio'] },
-        { nameKey: 'planStandard', descKey: 'planStandardDesc', price: '50 €', unitKey: 'perVisit', featured: false, serviceVal: 'Perussiivous (50 €/h)', items: ['Min. 1,5 h', 'Sis. ALV & aineet mukana', 'Kotitalousvähennys 40 %'] },
-        { nameKey: 'planPremium', descKey: 'planPremiumDesc', price: '50 €', unitKey: 'perMonth', featured: false, serviceVal: 'Muuttosiivous (50 €/h)', items: ['Min. 1,5 h', 'Sis. ALV & aineet mukana', 'Kotitalousvähennys 40 %'] }
-      ]
+    const PRICING_GROUPS = {
+      oneday: ['yllapito', 'kerta', 'perus'],
+      weekly: ['ikkuna', 'parveke'],
+      biweekly: ['yritys', 'toimisto'],
+      monthly: ['muutto', 'loppu']
     };
 
     const TESTIMONIALS_LIST = [
@@ -2923,6 +3240,22 @@
     ];
 
     const FAQ_ITEMS = [
+      {
+        q: { fi: 'Mitä ylläpitosiivoukseen kuuluu?', sv: 'Vad ingår i underhållsstädning?', en: 'What does regular cleaning include?' },
+        a: {
+          fi: 'Ylläpitosiivous on säännöllinen kotisiivous, 40 €/h. Hintaan kuuluu imurointi, lattioiden pesu, pintojen pyyhintä, keittiö, WC ja kylpyhuone sekä roskien vienti. Kertasiivous on sama työ yhdellä käynnillä, myös 40 €/h.',
+          sv: 'Underhållsstädning är regelbunden hemstädning, 40 €/h. I priset ingår dammsugning, golvtvätt, avtorkning av ytor, kök, badrum och soptömning. Engångsstädning är samma arbete vid ett besök, också 40 €/h.',
+          en: 'Regular cleaning is a recurring home clean at €40/h. The price covers vacuuming, mopping, wiping surfaces, the kitchen, the bathroom and taking out the trash. One-off cleaning is the same work on a single visit, also €40/h.'
+        }
+      },
+      {
+        q: { fi: 'Miten perussiivous, muuttosiivous ja loppusiivous eroavat?', sv: 'Hur skiljer sig grund-, flytt- och slutstädning?', en: 'How do deep, move-out and final cleaning differ?' },
+        a: {
+          fi: 'Perussiivous (50 €/h) on tavallista perusteellisempi siivous, ja lisätyöt sovitaan asiakkaan kanssa. Muuttosiivous (50 €/h) on siivous muuton jälkeen. Loppusiivous (55 €/h) on finaalinen siivous remontin tai rakentamisen jälkeen. Parvekelasien pesu hinnoitellaan sopimuksen mukaan.',
+          sv: 'Grundstädning (50 €/h) är en noggrannare städning, och extra moment avtalas med kunden. Flyttstädning (50 €/h) är städning efter flytt. Slutstädning (55 €/h) är slutfinish efter renovering eller bygge. Balkongglas prissätts enligt överenskommelse.',
+          en: 'Deep cleaning (€50/h) is a more thorough clean, and extra tasks are agreed with you. Move-out cleaning (€50/h) is cleaning after a move. Final cleaning (€55/h) is the finishing clean after renovation or construction. Balcony glass is priced by agreement.'
+        }
+      },
       {
         q: { fi: 'Mikä on minimitilaus ja sisältyykö ALV hintoihin?', sv: 'Vad är minibeställningen och ingår moms?', en: 'What is the minimum order and is VAT included?' },
         a: { fi: 'Minimitilaus on 1,5 tuntia ja kaikki ilmoitetut hinnat sisältävät ALV:n.', sv: 'Minibeställningen är 1,5 timmar och alla angivna priser inkluderar moms.', en: 'The minimum order is 1.5 hours and all listed prices include VAT.' }
@@ -3052,6 +3385,7 @@
         waBtn.href = 'https://wa.me/358407597407?text=' + encodeURIComponent(t('whatsappPresetMsg'));
       }
 
+      renderServiceSelect();
       renderServicesAccordion();
       renderPricingGrid();
       renderReviews();
@@ -3091,7 +3425,7 @@
     function renderWordsMarquee() {
       const track = document.getElementById('wordsMarqueeTrack');
       if (!track) return;
-      const words = ['Kotisiivous', 'Perussiivous', 'Muuttosiivous', 'Yrityssiivous', 'Loppusiivous'];
+      const words = ['Ylläpitosiivous', 'Kertasiivous', 'Perussiivous', 'Muuttosiivous', 'Ikkunanpesu', 'Yrityssiivous', 'Toimistosiivous', 'Loppusiivous'];
       const repeated = [...words, ...words, ...words, ...words];
       track.innerHTML = repeated.map((w) => `<span>${w}</span><span class="words-dot">✦</span>`).join('');
     }
@@ -3115,8 +3449,14 @@
             <div class="accordion-panel">
               <div class="accordion-panel-inner">
                 <div class="acc-body-grid">
-                  <div class="acc-tags">
-                    ${loc.tags.map((tag) => `<span class="acc-tag">${tag}</span>`).join('')}
+                  <div>
+                    <div class="acc-tags">
+                      ${loc.tags.map((tag) => `<span class="acc-tag">${tag}</span>`).join('')}
+                    </div>
+                    <p class="acc-includes-label">${t('includesLabel')}</p>
+                    <ul class="acc-includes">
+                      ${(loc.includes || []).map((line) => `<li><span>✓</span><span>${line}</span></li>`).join('')}
+                    </ul>
                   </div>
                   <div class="acc-photo-box">
                     <img src="${item.img}" alt="${loc.title}" loading="lazy" />
@@ -3157,31 +3497,51 @@
       renderPricingGrid();
     }
 
+    function serviceById(id) {
+      return SERVICES_LIST.find((item) => item.id === id);
+    }
+
+    function renderServiceSelect() {
+      const select = document.getElementById('Service');
+      if (!select) return;
+      const prev = select.value;
+      select.innerHTML = SERVICES_LIST.map((item) => {
+        const loc = item[currentLang] || item.fi;
+        return `<option value="${item.value}">${loc.option}</option>`;
+      }).join('');
+      if (prev && [...select.options].some((opt) => opt.value === prev)) {
+        select.value = prev;
+      }
+    }
+
     function renderPricingGrid() {
       const grid = document.getElementById('pricingGrid');
       if (!grid) return;
-      const plans = PRICING_PLANS[currentFreq] || PRICING_PLANS.oneday;
-      grid.innerHTML = plans.map((plan) => {
-        const title = plan.nameKey ? t(plan.nameKey) : plan.name;
-        const desc = plan.descKey ? t(plan.descKey) : plan.desc;
-        const unit = t(plan.unitKey || 'perHour');
-        const featClass = plan.featured ? 'price-card featured' : 'price-card';
-        const btnClass = plan.featured ? 'btn-pill btn-lime' : 'btn-pill btn-forest';
+      const ids = PRICING_GROUPS[currentFreq] || PRICING_GROUPS.oneday;
+      grid.innerHTML = ids.map((id) => {
+        const svc = serviceById(id);
+        if (!svc) return '';
+        const loc = svc[currentLang] || svc.fi;
+        const featClass = svc.featured ? 'price-card featured' : 'price-card';
+        const btnClass = svc.featured ? 'btn-pill btn-lime' : 'btn-pill btn-forest';
+        const priceHtml = svc.agreement
+          ? `<span class="price-val price-val-sm">${loc.priceLabel || t('unitAgreement')}</span>`
+          : `<span class="price-val">${svc.price}</span><span class="price-unit">${t('perHour')}</span>`;
         return `
           <div class="${featClass}">
             <div>
-              <h3 class="price-plan-name">${title}</h3>
-              <p class="price-plan-desc">${desc}</p>
+              <h3 class="price-plan-name">${loc.name}</h3>
+              <p class="price-plan-desc">${loc.summary}</p>
               <div class="price-amount-row">
-                <span class="price-val">${plan.price}</span>
-                <span class="price-unit">${unit}</span>
+                ${priceHtml}
               </div>
+              <p class="price-includes-label">${t('includesLabel')}</p>
               <ul class="price-features">
-                ${plan.items.map((f) => `<li><span>✓</span><span>${f}</span></li>`).join('')}
+                ${(loc.includes || []).map((line) => `<li><span>✓</span><span>${line}</span></li>`).join('')}
               </ul>
             </div>
             <div style="margin-top:24px;">
-              <a href="#contact" onclick="selectPlanService('${plan.serviceVal || ''}')" class="${btnClass}" style="width:100%;">
+              <a href="#contact" onclick="selectPlanService('${svc.value}')" class="${btnClass}" style="width:100%;">
                 <span>${t('bookNowBtn')}</span>
                 <span class="arrow-circle" aria-hidden="true">→</span>
               </a>
@@ -3413,8 +3773,6 @@
     }
 
     function initMediaSlots() {
-      const aboutImg = document.getElementById('aboutPhotoImg');
-      if (aboutImg) aboutImg.src = SCENE_IMGS.about;
       const faqImg = document.getElementById('faqPhotoImg');
       if (faqImg) faqImg.src = SCENE_IMGS.faq;
     }

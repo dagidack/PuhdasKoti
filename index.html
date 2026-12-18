@@ -215,6 +215,22 @@
       color: #25d366;
     }
 
+    .btn-facebook {
+      margin-top: 14px;
+      width: 100%;
+      background-color: #1877f2;
+      color: #ffffff;
+    }
+
+    .btn-facebook:hover {
+      background-color: #166fe5;
+    }
+
+    .btn-facebook .arrow-circle {
+      background-color: #0b261e;
+      color: #ffffff;
+    }
+
     .link-arrow-inline {
       display: inline-flex;
       align-items: center;
@@ -2160,7 +2176,7 @@
 
           <div class="founder-edu">
             <div class="founder-edu-kicker" data-i18n="founderEduLabel">Ammattikoulutus</div>
-            <p data-i18n="founderEdu">Toimitilahuoltaja ja laitoshuoltaja (puhtaus- ja kiinteistöpalvelualan ammattitutkinto, Sedu). Panostan hyvään asiakaspalveluun ja tarkkaan työnjälkeen.</p>
+            <p data-i18n="founderEdu">Ennen Suomeen muuttoa tein kirjanpitoa Ukrainassa. Valmistuin Sedusta (puhtaus- ja kiinteistöpalvelualan ammattitutkinto, toimitilahuolto). Osaan koti- ja ylläpitosiivouksen, laitoshygienian sekä koulujen ja päiväkotien siivouksen. Käytän ammattivälineitä ja teen työn tarkasti, jotta sinulle jää vapaa-aikaa .</p>
           </div>
           <p class="founder-aside" data-i18n="founderAside">Sama siivooja, ei sitoutumisaikaa.</p>
 
@@ -2511,7 +2527,7 @@
               <div id="covTierBadge" class="coverage-tier-tag"></div>
               <h3 id="covRegionName" class="coverage-region-title"></h3>
               <p id="covRegionDesc" class="coverage-region-desc"></p>
-              <a href="#contact" onclick="selectRegionForBooking()" class="btn-pill btn-lime">
+              <a href="#contact" id="covBookRegionBtn" class="btn-pill btn-lime">
                 <span data-i18n="covBookRegionBtn">Varaa tälle alueelle</span>
                 <span class="arrow-circle" aria-hidden="true">→</span>
               </a>
@@ -2584,6 +2600,16 @@
                   </div>
                 </div>
               </div>
+
+              <a
+                id="facebookContactBtn"
+                href="https://www.facebook.com/share/1JSpZ8te9R/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-pill btn-facebook">
+                <span>Facebook</span>
+                <span class="arrow-circle" aria-hidden="true">→</span>
+              </a>
 
               <a
                 id="whatsappContactBtn"
@@ -2736,7 +2762,7 @@
           aboutEyebrow: 'Tekijä', aboutTitle: 'Hei, olen <span style="color:#2d6a4f;">Olena</span>',
           aboutDesc: 'PUHDAS KOTI -yrityksen perustaja. Tiedät aina, kuka siivoaa.',
           founderEduLabel: 'Ammattikoulutus',
-          founderEdu: 'Ennen Suomeen muuttoa tein kirjanpitoa Ukrainassa. Valmistuin Sedusta (puhtaus- ja kiinteistöpalvelualan ammattitutkinto, toimitilahuolto). Osaan koti- ja ylläpitosiivouksen, laitoshygienian sekä koulujen ja päiväkotien siivouksen. Käytän ammattivälineitä ja teen työn tarkasti, jotta sinulle jää vapaa-aikaa .',
+          founderEdu: 'Ennen Suomeen muuttoa tein kirjanpitoa Ukrainassa. Valmistuin Sedusta (puhtaus- ja kiinteistöpalvelualan ammattitutkinto, toimitilahuolto). Osaan koti- ja ylläpitosiivouksen, laitoshygienian sekä koulujen ja päiväkotien siivouksen. Käytän ammattivälineitä ja teen työn tarkasti, jotta sinulle jää vapaa-aikaa.',
           founderAside: 'Sama siivooja, ei sitoutumisaikaa.',
           chk1: 'Minimitilaus 1,5 h', chk2: 'Hinnat sisältävät ALV:n', chk3: 'Kotitalousvähennys 40 % (2026–2027)',
           aboutQuoteBtn: 'Kysy vapaa aika', aboutServicesLink: 'Palvelut',

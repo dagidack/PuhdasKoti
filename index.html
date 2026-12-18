@@ -1313,6 +1313,93 @@
       display: block;
     }
 
+    .chat-frame-btn {
+      width: 100%;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      display: block;
+    }
+
+    .rewpics-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background-color: rgba(7, 27, 21, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .rewpics-lightbox.open {
+      display: flex;
+    }
+
+    .rewpics-lightbox-inner {
+      position: relative;
+      max-width: min(1040px, 94vw);
+      max-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rewpics-lightbox-img {
+      max-width: 100%;
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .rewpics-lightbox-close,
+    .rewpics-lightbox-nav {
+      position: fixed;
+      border: 1px solid var(--forest-border);
+      background-color: var(--forest);
+      color: var(--lime);
+      border-radius: 50%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .rewpics-lightbox-close:hover,
+    .rewpics-lightbox-nav:hover {
+      background-color: var(--lime);
+      color: var(--forest);
+    }
+
+    .rewpics-lightbox-close {
+      top: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      font-size: 22px;
+    }
+
+    .rewpics-lightbox-nav {
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      font-size: 20px;
+    }
+
+    .rewpics-lightbox-prev {
+      left: 20px;
+    }
+
+    .rewpics-lightbox-next {
+      right: 20px;
+    }
+
     /* KEYWORDS MARQUEE STRIP */
     .words-marquee {
       background-color: var(--forest);
@@ -1849,7 +1936,16 @@
       font-size: 13px;
       line-height: 1.45;
       color: #dce9e3;
-      flex: 1 1 280px;
+      flex: 1 1 260px;
+      margin: 0;
+    }
+
+    .cookie-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .cookie-actions {
@@ -2602,14 +2698,24 @@
       <div class="cookie-actions">
         <button type="button" class="cookie-btn cookie-btn-accept" onclick="setCookieConsent('accepted')" data-i18n="cookieAccept">Hyväksy</button>
         <button type="button" class="cookie-btn cookie-btn-decline" onclick="setCookieConsent('declined')" data-i18n="cookieDecline">Hylkää</button>
-        <button type="button" class="cookie-btn cookie-btn-more" id="cookieMoreBtn" onclick="toggleCookieDetails()" aria-expanded="false" data-i18n="cookieMore">Näytä lisää</button>
+        <button type="button" id="cookieMoreBtn" class="cookie-btn cookie-btn-more" onclick="toggleCookieDetails()" aria-expanded="false" aria-controls="cookieDetails">Näytä lisää</button>
       </div>
     </div>
     <div id="cookieDetails" class="cookie-details">
       <p data-i18n="cookieNecessary"><strong>Välttämättömät:</strong> Kielivalinta ja lomakkeen perustoiminnot.</p>
-      <p data-i18n="cookieAnalytics"><strong>Analytiikka:</strong> Anonymisoitu kävijäseuranta (PulseGeoNews) palvelun kehittämiseen.</p>
-      <p data-i18n="cookieRights"><strong>GDPR-oikeudet:</strong> Voit muuttaa tai peruuttaa valintasi milloin tahansa alatunnisteen Evästeet-painikkeesta. Rekisterinpitäjä: Puhdas Koti (Y-tunnus 3609893-5, info@puhdaskoti.fi).</p>
+      <p data-i18n="cookieAnalytics"><strong>Analytiikka:</strong> Käytämme evästeitä sivuston toimintaan ja kävijätilastoihin (GDPR).</p>
+      <p data-i18n="cookieRights"><strong>GDPR-oikeudet:</strong> Voit muuttaa tai peruuttaa valintasi milloin tahansa Evästeet-painikkeesta. Rekisterinpitäjä: Puhdas Koti (Y-tunnus 3609893-5, info@puhdaskoti.fi).</p>
     </div>
+  </div>
+
+  <!-- SCOPED LIGHTBOX FOR PHOTOS (PERMISSION) TAB -->
+  <div id="rewpicsLightbox" class="rewpics-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" onclick="handleRewpicsBackdropClick(event)">
+    <button type="button" class="rewpics-lightbox-close" onclick="closeRewpicsLightbox()" aria-label="Close">✕</button>
+    <button type="button" class="rewpics-lightbox-nav rewpics-lightbox-prev" onclick="prevRewpicsPhoto()" aria-label="Previous">←</button>
+    <div class="rewpics-lightbox-inner">
+      <img id="rewpicsLightboxImg" class="rewpics-lightbox-img" src="" alt="" />
+    </div>
+    <button type="button" class="rewpics-lightbox-nav rewpics-lightbox-next" onclick="nextRewpicsPhoto()" aria-label="Next">→</button>
   </div>
 
   <script>
@@ -3565,6 +3671,7 @@
     let currentReviewMode = 'carousel';
     let currentSlideIdx = 0;
     let selectedRegionId = 'FI-03';
+    let rewpicsLightboxIdx = 0;
 
     function t(key) {
       const pack = DICT[currentLang] || DICT.fi;
@@ -3831,8 +3938,50 @@
       document.querySelectorAll('.review-mode-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.rmode === mode);
       });
+      if (mode !== 'chats') {
+        closeRewpicsLightbox();
+      }
       renderReviews();
     }
+
+    function openRewpicsLightbox(idx) {
+      if (currentReviewMode !== 'chats' || !CHAT_SHOTS.length) return;
+      rewpicsLightboxIdx = ((idx % CHAT_SHOTS.length) + CHAT_SHOTS.length) % CHAT_SHOTS.length;
+      const modal = document.getElementById('rewpicsLightbox');
+      const img = document.getElementById('rewpicsLightboxImg');
+      if (!modal || !img) return;
+      const shot = CHAT_SHOTS[rewpicsLightboxIdx];
+      img.src = shot.img;
+      img.alt = shot.id;
+      modal.classList.add('open');
+    }
+
+    function closeRewpicsLightbox() {
+      const modal = document.getElementById('rewpicsLightbox');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function prevRewpicsPhoto() {
+      openRewpicsLightbox(rewpicsLightboxIdx - 1);
+    }
+
+    function nextRewpicsPhoto() {
+      openRewpicsLightbox(rewpicsLightboxIdx + 1);
+    }
+
+    function handleRewpicsBackdropClick(event) {
+      if (event.target && event.target.id === 'rewpicsLightbox') {
+        closeRewpicsLightbox();
+      }
+    }
+
+    document.addEventListener('keydown', (event) => {
+      const modal = document.getElementById('rewpicsLightbox');
+      if (!modal || !modal.classList.contains('open')) return;
+      if (event.key === 'Escape') closeRewpicsLightbox();
+      if (event.key === 'ArrowLeft') prevRewpicsPhoto();
+      if (event.key === 'ArrowRight') nextRewpicsPhoto();
+    });
 
     function renderReviews() {
       const area = document.getElementById('reviewDisplayArea');
@@ -3841,12 +3990,13 @@
       if (currentReviewMode === 'chats') {
         area.innerHTML = `
           <div class="chat-frames-grid">
-            ${CHAT_SHOTS.map((shot) => `
+            ${CHAT_SHOTS.map((shot, idx) => `
               <div class="chat-frame-card">
-                <div class="chat-frame-box">
-                  <img src="${shot.img}" alt="${shot.label}" loading="lazy" />
-                </div>
-                <div style="font-size:12px;font-weight:600;color:var(--forest);text-align:center;">${shot.label}</div>
+                <button type="button" class="chat-frame-btn" onclick="openRewpicsLightbox(${idx})" aria-label="Open photo ${idx + 1}">
+                  <div class="chat-frame-box" style="margin-bottom:0;">
+                    <img src="${shot.img}" alt="" loading="lazy" />
+                  </div>
+                </button>
               </div>
             `).join('')}
           </div>

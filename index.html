@@ -1226,6 +1226,40 @@
       gap: 8px;
     }
 
+    .review-dots {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      margin-top: auto;
+      padding-top: 20px;
+      margin-bottom: -8px;
+    }
+
+    .review-dot {
+      width: 5px;
+      height: 5px;
+      flex: 0 0 5px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background-color: rgba(163, 230, 53, 0.24);
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .review-dot:hover {
+      background-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .review-dot.active {
+      background-color: #ffffff;
+      box-shadow: none;
+      transform: none;
+    }
+
     .circle-nav-btn {
       width: 38px;
       height: 38px;
@@ -3732,6 +3766,10 @@
       const quoteText = item.quote[currentLang] || item.quote.fi;
       const authorText = typeof item.author === 'object' ? (item.author[currentLang] || item.author.fi) : item.author;
       const roleText = item.role[currentLang] || item.role.fi;
+      const dotsHtml = TESTIMONIALS_LIST.map((_, idx) => {
+        const isActive = idx === (currentSlideIdx % TESTIMONIALS_LIST.length);
+        return `<button type="button" class="review-dot ${isActive ? 'active' : ''}" onclick="goToReview(${idx})" aria-label="Review ${idx + 1}" aria-current="${isActive ? 'true' : 'false'}"></button>`;
+      }).join('');
       area.innerHTML = `
         <div class="testimonials-grid">
           <div class="test-photo-box">
@@ -3743,6 +3781,7 @@
               <div class="quote-mark" aria-hidden="true">“</div>
               <p class="quote-text">${quoteText}</p>
             </div>
+            <div class="review-dots" role="tablist" aria-label="Review slides">${dotsHtml}</div>
             <div class="quote-footer">
               <div>
                 <div class="quote-author">${authorText}</div>
@@ -3756,6 +3795,11 @@
           </div>
         </div>
       `;
+    }
+
+    function goToReview(idx) {
+      currentSlideIdx = ((idx % TESTIMONIALS_LIST.length) + TESTIMONIALS_LIST.length) % TESTIMONIALS_LIST.length;
+      renderReviews();
     }
 
     function prevReview() {

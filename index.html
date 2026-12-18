@@ -203,116 +203,6 @@
       color: #25d366;
     }
 
-    /* COOKIE BANNER (GDPR) */
-    .cookie-banner {
-      position: fixed;
-      left: 16px;
-      right: 16px;
-      bottom: 16px;
-      z-index: 80;
-      max-width: 760px;
-      margin: 0 auto;
-      background-color: var(--forest-deep);
-      color: var(--white);
-      border: 1px solid var(--forest-border);
-      border-radius: 14px;
-      padding: 14px 18px;
-      box-shadow: 0 16px 36px rgba(7, 27, 21, 0.28);
-      display: none;
-    }
-
-    .cookie-banner.open {
-      display: block;
-    }
-
-    .cookie-banner-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 18px;
-    }
-
-    .cookie-banner-text {
-      font-size: 13.5px;
-      line-height: 1.45;
-      color: #dce9e3;
-      flex: 1 1 320px;
-    }
-
-    .cookie-banner-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .cookie-btn {
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 8px 14px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .cookie-btn-accept {
-      background-color: var(--lime);
-      color: var(--forest);
-    }
-
-    .cookie-btn-accept:hover {
-      background-color: var(--lime-hover);
-    }
-
-    .cookie-btn-ghost {
-      background-color: var(--forest-mid);
-      color: #dce9e3;
-    }
-
-    .cookie-btn-ghost:hover {
-      background-color: var(--forest-border);
-      color: var(--white);
-    }
-
-    .cookie-details {
-      display: none;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--forest-border);
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: #c5d8cf;
-    }
-
-    .cookie-details.open {
-      display: block;
-    }
-
-    .cookie-details ul {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .footer-link-btn {
-      background: transparent;
-      border: none;
-      padding: 0;
-      color: inherit;
-      font: inherit;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .footer-link-btn:hover {
-      color: var(--lime-text);
-    }
-
     .link-arrow-inline {
       display: inline-flex;
       align-items: center;
@@ -1423,6 +1313,93 @@
       display: block;
     }
 
+    .chat-frame-btn {
+      width: 100%;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      display: block;
+    }
+
+    .rewpics-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background-color: rgba(7, 27, 21, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .rewpics-lightbox.open {
+      display: flex;
+    }
+
+    .rewpics-lightbox-inner {
+      position: relative;
+      max-width: min(1040px, 94vw);
+      max-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rewpics-lightbox-img {
+      max-width: 100%;
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .rewpics-lightbox-close,
+    .rewpics-lightbox-nav {
+      position: fixed;
+      border: 1px solid var(--forest-border);
+      background-color: var(--forest);
+      color: var(--lime);
+      border-radius: 50%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .rewpics-lightbox-close:hover,
+    .rewpics-lightbox-nav:hover {
+      background-color: var(--lime);
+      color: var(--forest);
+    }
+
+    .rewpics-lightbox-close {
+      top: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      font-size: 22px;
+    }
+
+    .rewpics-lightbox-nav {
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      font-size: 20px;
+    }
+
+    .rewpics-lightbox-prev {
+      left: 20px;
+    }
+
+    .rewpics-lightbox-next {
+      right: 20px;
+    }
+
     /* KEYWORDS MARQUEE STRIP */
     .words-marquee {
       background-color: var(--forest);
@@ -1635,18 +1612,18 @@
       stroke-width: 1.1;
     }
 
-    #finlandRegionsSvg path.is-selected,
+    #finlandRegionsSvg path[id^="FI-"].is-selected,
     .region-shape.is-selected {
-      fill: #a3e635;
-      stroke: #071b15;
-      stroke-width: 2;
+      fill: #a3e635 !important;
+      stroke: #071b15 !important;
+      stroke-width: 1.8 !important;
     }
 
     #finlandRegionsSvg path.tier-hub.is-selected,
     .region-shape.tier-hub.is-selected {
-      fill: #1b5e3a;
-      stroke: #a3e635;
-      stroke-width: 2.2;
+      fill: #1b5e3a !important;
+      stroke: #a3e635 !important;
+      stroke-width: 2 !important;
     }
 
     .seinajoki-pulse {
@@ -1900,6 +1877,20 @@
       color: var(--lime-text);
     }
 
+    .footer-link-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .footer-link-btn:hover {
+      color: var(--lime-text);
+    }
+
     .footer-bottom {
       padding-top: 24px;
       display: flex;
@@ -1909,6 +1900,117 @@
       gap: 16px;
       font-size: 13px;
       color: #9cb8ac;
+    }
+
+    /* COOKIE BANNER */
+    .cookie-banner {
+      position: fixed;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      max-width: 780px;
+      margin: 0 auto;
+      background-color: var(--forest-deep);
+      color: var(--white);
+      border: 1px solid var(--forest-border);
+      border-radius: var(--radius-card);
+      padding: 14px 18px;
+      box-shadow: 0 16px 36px rgba(7, 27, 21, 0.35);
+      display: none;
+    }
+
+    .cookie-banner.open {
+      display: block;
+    }
+
+    .cookie-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+    }
+
+    .cookie-summary {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #dce9e3;
+      flex: 1 1 260px;
+      margin: 0;
+    }
+
+    .cookie-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .cookie-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cookie-btn {
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .cookie-btn-accept {
+      background-color: var(--lime);
+      color: var(--forest);
+    }
+
+    .cookie-btn-accept:hover {
+      background-color: var(--lime-hover);
+    }
+
+    .cookie-btn-decline {
+      background-color: var(--forest-mid);
+      color: var(--white);
+      border-color: var(--forest-border);
+    }
+
+    .cookie-btn-decline:hover {
+      background-color: var(--forest);
+    }
+
+    .cookie-btn-more {
+      background: transparent;
+      color: var(--lime-text);
+      border-color: transparent;
+      padding: 7px 10px;
+    }
+
+    .cookie-btn-more:hover {
+      text-decoration: underline;
+    }
+
+    .cookie-details {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--forest-border);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #c5d8cf;
+    }
+
+    .cookie-details.open {
+      display: block;
+    }
+
+    .cookie-details p + p {
+      margin-top: 6px;
     }
 
     @media (max-width: 1024px) {
@@ -2231,8 +2333,8 @@
               <span class="process-icon" aria-hidden="true">🧹</span>
               <span class="process-num">02</span>
             </div>
-            <h3 class="process-title" data-i18n="step2Title">Me hoidamme siivouksen</h3>
-            <p class="process-desc" data-i18n="step2Desc">Saavumme sovittuna aikana siivousaineet mukana ja teemme työn huolellisesti.</p>
+            <h3 class="process-title" data-i18n="step2Title">Siivous sovitusti</h3>
+            <p class="process-desc" data-i18n="step2Desc">Toimitilahuoltajana ja laitoshuoltajana teen työn tarkasti ja palvelen ystävällisesti.</p>
           </div>
 
           <div class="process-card step-3">
@@ -2240,8 +2342,8 @@
               <span class="process-icon" aria-hidden="true">✨</span>
               <span class="process-num">03</span>
             </div>
-            <h3 class="process-title" data-i18n="step3Title">Nauti raikkaasta tilasta</h3>
-            <p class="process-desc" data-i18n="step3Desc">Astu siistiin ja raikkaaseen kotiin, toimistoon tai luovutettavaan kohteeseen.</p>
+            <h3 class="process-title" data-i18n="step3Title">Siisti lopputulos</h3>
+            <p class="process-desc" data-i18n="step3Desc">Laskutus jälkikäteen. Kuvia omista kohteista lisätään asiakasluvalla.</p>
           </div>
         </div>
       </div>
@@ -2259,7 +2361,7 @@
             <span style="color:#2d6a4f;">Selkeä</span> hinnasto jokaiseen tarpeeseen
           </h2>
           <p class="body-copy" data-i18n="pricingSub">
-            Min. 1,5 h · Kaikki hinnat sis. ALV · Siivousaineet sisältyvät · Vähennys 2026–2027: 40 % · Yli 10 km Seinäjoelta: 0,55 €/km.
+            Min. 1,5 h · Sis. ALV ja aineet · Vähennys 2026–2027: 40 % · Yli 10 km Seinäjoelta: 0,55 €/km.
           </p>
         </div>
 
@@ -2281,16 +2383,16 @@
           <div>
             <div class="subtitle-pill">
               <span class="subtitle-dot"></span>
-              <span data-i18n="reviewsEyebrow">Arvostelut</span>
+              <span data-i18n="reviewsEyebrow">Kommentit</span>
             </div>
             <h2 class="section-h2" data-i18n="reviewsTitle">
-              Mitä <span style="color:#2d6a4f;">tyytyväiset</span> asiakkaat sanovat
+              Asiakkaiden <span style="color:#2d6a4f;">kommentit</span>
             </h2>
           </div>
 
           <div class="review-mode-tabs" role="tablist" aria-label="Review view mode">
-            <button type="button" class="review-mode-btn active" data-rmode="carousel" onclick="setReviewMode('carousel')" data-i18n="rmodeQuotes">Nostot</button>
-            <button type="button" class="review-mode-btn" data-rmode="chats" onclick="setReviewMode('chats')" data-i18n="rmodeChats">Kuvakaappaukset</button>
+            <button type="button" class="review-mode-btn active" data-rmode="carousel" onclick="setReviewMode('carousel')" data-i18n="rmodeQuotes">Kommentit</button>
+            <button type="button" class="review-mode-btn" data-rmode="chats" onclick="setReviewMode('chats')" data-i18n="rmodeChats">Kuvat (luvalla)</button>
           </div>
         </div>
 
@@ -2312,7 +2414,7 @@
             <span data-i18n="faqEyebrow">UKK</span>
           </div>
           <h2 class="section-h2" data-i18n="faqTitle">
-            Kysymyksiä? Meillä on <span style="color:#2d6a4f;">vastaukset</span>
+            Usein <span style="color:#2d6a4f;">kysyttyä</span>
           </h2>
           <div class="faq-photo">
             <img id="faqPhotoImg" src="https://images.unsplash.com/photo-1713110824336-f78c320dcf8e?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="FAQ photo" />
@@ -2478,8 +2580,8 @@
                 <input class="field-input" maxlength="256" name="Last-Name" data-placeholder-key="phLastName" placeholder="Sukunimi" type="text" id="Last-Name" />
               </div>
               <div class="form-row-2">
-                <input class="field-input" maxlength="256" name="Email" data-placeholder-key="phEmail" placeholder="Sähköpostiosoite" type="email" id="Email" required />
-                <input class="field-input" maxlength="256" name="Phone" data-placeholder-key="phPhone" placeholder="Puhelinnumero" type="tel" id="Phone" />
+                <input class="field-input" maxlength="256" name="Email" data-placeholder-key="phEmail" placeholder="Sähköposti" type="email" id="Email" required />
+                <input class="field-input" maxlength="256" name="Phone" data-placeholder-key="phPhone" placeholder="Puhelin" type="tel" id="Phone" />
               </div>
               <select id="Service" name="Service" class="field-select">
                 <option value="Ylläpitosiivous (40 €/h)">Ylläpitosiivous — säännöllinen kotisiivous, 40 €/h</option>
@@ -2503,8 +2605,8 @@
                   <option value="2+ kylpyhuonetta / toimitila" data-i18n="optBath2">2+ kylpyhuonetta / toimitila</option>
                 </select>
               </div>
-              <textarea id="fMessage" name="Message" maxlength="5000" data-placeholder-key="phMessage" placeholder="Viesti tai toiveet (esim. vähintään 1,5 h, neliöt, paikkakunta)..." class="field-textarea"></textarea>
-              <button type="submit" class="submit-lime-btn" data-i18n="submitBtn">Lähetä varauspyyntö</button>
+              <textarea id="fMessage" name="Message" maxlength="5000" data-placeholder-key="phMessage" placeholder="Kohde, neliöt, paikkakunta ja toivottu ajankohta..." class="field-textarea"></textarea>
+              <button type="submit" class="submit-lime-btn" data-i18n="submitBtn">Lähetä viesti</button>
               <div id="formStatusMsg" style="display:none;margin-top:12px;font-size:13px;color:var(--lime-text);font-weight:600;"></div>
             </form>
           </div>
@@ -2513,7 +2615,7 @@
             <div class="contact-side-card">
               <div class="subtitle-pill">
                 <span class="subtitle-dot"></span>
-                <span data-i18n="contactEyebrow">Yhteystiedot</span>
+                <span data-i18n="contactEyebrow">Yhteys</span>
               </div>
               <h2 class="section-h2" data-i18n="contactTitle">
                 Soita tai <span style="color:#2d6a4f;">viestitä</span>
@@ -2538,11 +2640,11 @@
 
               <a
                 id="whatsappContactBtn"
-                href="https://wa.me/358407597407?text=Hei%2C%20haluaisin%20tilata%20siivouspalveluitanne."
+                href="https://wa.me/358407597407?text=Hei%2C%20haluaisin%20kysy%C3%A4%20siivousaikaa."
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-pill btn-whatsapp">
-                <span data-i18n="whatsappBtnText">Kirjoita WhatsAppissa</span>
+                <span data-i18n="whatsappBtnText">WhatsApp</span>
                 <span class="arrow-circle" aria-hidden="true">→</span>
               </a>
             </div>
@@ -2558,7 +2660,7 @@
     <div class="container">
       <div class="newsletter-bar">
         <h2 class="section-h2 on-dark" style="max-width:440px;" data-i18n="newsTitle">
-          Tilaa siivousvinkit ja <span class="text-lime">ajankohtaiset</span>
+          Ajankohtaiset
         </h2>
       </div>
 
@@ -2569,7 +2671,7 @@
             <span>Puhdas Koti</span>
           </div>
           <p style="color:#b7cdc3;line-height:1.6;max-width:300px;" data-i18n="footerAbout">
-            Puhdas Koti — pohjoisen minimalistinen siivouspalvelu Seinäjoella.
+            Puhdas Koti — toimitilahuoltaja ja laitoshuoltaja Seinäjoella.
           </p>
           <div style="margin-top:16px;color:#cfe0d8;font-size:13px;">
             <div style="font-weight:700;color:var(--white);margin-bottom:4px;" data-i18n="hoursTitle">Aukioloajat</div>
@@ -2587,12 +2689,12 @@
             <li><a href="#coverage" data-i18n="navCoverage">Alueet</a></li>
             <li><a href="#testimonials" data-i18n="navReviews">Arvostelut</a></li>
             <li><a href="#contact" data-i18n="navContact">Yhteys</a></li>
-            <li><button type="button" class="footer-link-btn" onclick="openCookieBanner(false)" data-i18n="cookieFooterBtn">Evästeet</button></li>
+            <li><button type="button" class="footer-link-btn" onclick="openCookieBanner()" data-i18n="cookieFooterBtn">Evästeet</button></li>
           </ul>
         </div>
 
         <div>
-          <div class="footer-col-title" data-i18n="colMarket">Suomi &amp; ehdot</div>
+          <div class="footer-col-title" data-i18n="colMarket">Ehdot</div>
           <ul class="footer-links">
             <li><a href="#about" data-i18n="chk3">Kotitalousvähennys 40 % (2026–2027)</a></li>
             <li><a href="#about" data-i18n="chk1">Minimitilaus 1,5 h</a></li>
@@ -2602,11 +2704,11 @@
         </div>
 
         <div>
-          <div class="footer-col-title" data-i18n="contactEyebrow">Yhteystiedot</div>
+          <div class="footer-col-title" data-i18n="contactEyebrow">Yhteys</div>
           <ul class="footer-links">
             <li><a href="mailto:info@puhdaskoti.fi">info@puhdaskoti.fi</a></li>
             <li><a href="tel:+358407597407">+358 40 7597407</a></li>
-            <li data-i18n="valLocation">Seinäjoki / Etelä-Pohjanmaa</li>
+            <li data-i18n="valLocation">Seinäjoki ja lähialueet</li>
             <li>Y-tunnus: 3609893-5</li>
             <li><a href="https://www.facebook.com/share/1JSpZ8te9R/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
           </ul>
@@ -2614,34 +2716,38 @@
       </div>
 
       <div class="footer-bottom">
-        <span data-i18n="copyright">© 2026 Puhdas Koti. Kaikki oikeudet pidätetään.</span>
+        <span data-i18n="copyright">© 2026 Puhdas Koti</span>
       </div>
     </div>
   </footer>
 
   <!-- EXPANDABLE GDPR COOKIE BANNER -->
-  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookies">
-    <div class="cookie-banner-row">
-      <p class="cookie-banner-text" data-i18n="cookieShortText">
-        Käytämme evästeitä sivuston toimintaan ja kävijämäärän seurantaan.
+  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+    <div class="cookie-bar-row">
+      <p class="cookie-summary" data-i18n="cookieShort">
+        Kuten muutkin, käytämme evästeitä 🍪
       </p>
-      <div class="cookie-banner-actions">
-        <button type="button" class="cookie-btn cookie-btn-ghost" onclick="toggleCookieDetails()" aria-expanded="false" id="cookieMoreBtn" data-i18n="cookieMoreBtn">
-          Näytä lisää
-        </button>
-        <button type="button" class="cookie-btn cookie-btn-accept" onclick="acceptCookies()" data-i18n="cookieAcceptBtn">
-          Hyväksy
-        </button>
+      <div class="cookie-actions">
+        <button type="button" class="cookie-btn cookie-btn-accept" onclick="setCookieConsent('accepted')" data-i18n="cookieAccept">Hyväksy</button>
+        <button type="button" class="cookie-btn cookie-btn-decline" onclick="setCookieConsent('declined')" data-i18n="cookieDecline">Hylkää</button>
+        <button type="button" id="cookieMoreBtn" class="cookie-btn cookie-btn-more" onclick="toggleCookieDetails()" aria-expanded="false" aria-controls="cookieDetails">Näytä lisää</button>
       </div>
     </div>
     <div id="cookieDetails" class="cookie-details">
-      <div data-i18n="cookieGdprIntro">GDPR-yhteenveto — Puhdas Koti (Y-tunnus: 3609893-5, info@puhdaskoti.fi):</div>
-      <ul>
-        <li data-i18n="cookieItemNecessary">Välttämättömät: kielivalinta ja evästelupa (localStorage), ei vaadi suostumusta.</li>
-        <li data-i18n="cookieItemAnalytics">Analytiikka: evästeetön kävijäseuranta (PulseGeoNews) sivuston kehittämiseen.</li>
-        <li data-i18n="cookieItemRights">Oikeutesi: tarkastus-, oikaisu- ja poistopyynnöt sähköpostitse GDPR:n mukaisesti.</li>
-      </ul>
+      <p data-i18n="cookieNecessary"><strong>Välttämättömät:</strong> Kielivalinta ja lomakkeen perustoiminnot.</p>
+      <p data-i18n="cookieAnalytics"><strong>Analytiikka:</strong> Käytämme evästeitä sivuston toimintaan ja kävijätilastoihin (GDPR).</p>
+      <p data-i18n="cookieRights"><strong>GDPR-oikeudet:</strong> Voit muuttaa tai peruuttaa valintasi milloin tahansa Evästeet-painikkeesta. Rekisterinpitäjä: Puhdas Koti (Y-tunnus 3609893-5, info@puhdaskoti.fi).</p>
     </div>
+  </div>
+
+  <!-- SCOPED LIGHTBOX FOR PHOTOS (PERMISSION) TAB -->
+  <div id="rewpicsLightbox" class="rewpics-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" onclick="handleRewpicsBackdropClick(event)">
+    <button type="button" class="rewpics-lightbox-close" onclick="closeRewpicsLightbox()" aria-label="Close">✕</button>
+    <button type="button" class="rewpics-lightbox-nav rewpics-lightbox-prev" onclick="prevRewpicsPhoto()" aria-label="Previous">←</button>
+    <div class="rewpics-lightbox-inner">
+      <img id="rewpicsLightboxImg" class="rewpics-lightbox-img" src="" alt="" />
+    </div>
+    <button type="button" class="rewpics-lightbox-nav rewpics-lightbox-next" onclick="nextRewpicsPhoto()" aria-label="Next">→</button>
   </div>
 
   <script>
@@ -2787,14 +2893,14 @@
         colSite: 'Sivusto',
         colMarket: 'Ehdot',
         cookieFooterBtn: 'Evästeet',
-        cookieShortText: 'Käytämme evästeitä sivuston toimintaan ja kävijämäärän seurantaan.',
-        cookieMoreBtn: 'Näytä lisää',
-        cookieLessBtn: 'Piilota',
-        cookieAcceptBtn: 'Hyväksy',
-        cookieGdprIntro: 'GDPR-yhteenveto — Puhdas Koti (Y-tunnus: 3609893-5, info@puhdaskoti.fi):',
-        cookieItemNecessary: 'Välttämättömät: kielivalinta ja evästelupa (localStorage), ei vaadi suostumusta.',
-        cookieItemAnalytics: 'Analytiikka: evästeetön kävijäseuranta (PulseGeoNews) sivuston kehittämiseen.',
-        cookieItemRights: 'Oikeutesi: tarkastus-, oikaisu- ja poistopyynnöt sähköpostitse GDPR:n mukaisesti.',
+        cookieShort: 'Kuten muutkin, käytämme evästeitä 🍪',
+        cookieAccept: 'Hyväksy',
+        cookieDecline: 'Hylkää',
+        cookieMore: 'Näytä lisää',
+        cookieLess: 'Piilota',
+        cookieNecessary: '<strong>Välttämättömät:</strong> Kielivalinta ja lomakkeen perustoiminnot.',
+        cookieAnalytics: '<strong>Analytiikka:</strong> Käytämme evästeitä sivuston toimintaan ja kävijätilastoihin (GDPR).',
+        cookieRights: '<strong>GDPR-oikeudet:</strong> Voit muuttaa valintasi milloin tahansa Evästeet-painikkeesta. Rekisterinpitäjä: Puhdas Koti (Y-tunnus 3609893-5, info@puhdaskoti.fi).',
         copyright: '© 2026 Puhdas Koti'
       },
       sv: {
@@ -2925,14 +3031,14 @@
         colSite: 'Sidor',
         colMarket: 'Villkor',
         cookieFooterBtn: 'Cookies',
-        cookieShortText: 'Vi använder cookies för grundfunktion och besöksstatistik.',
-        cookieMoreBtn: 'Visa mer',
-        cookieLessBtn: 'Dölj',
-        cookieAcceptBtn: 'Godkänn',
-        cookieGdprIntro: 'GDPR-översikt — Puhdas Koti (FO-nr: 3609893-5, info@puhdaskoti.fi):',
-        cookieItemNecessary: 'Nödvändiga: språkval och samtycke (localStorage).',
-        cookieItemAnalytics: 'Analys: cookiefri besöksstatistik (PulseGeoNews) för att förbättra sidan.',
-        cookieItemRights: 'Dina rättigheter: begäran om tillgång, rättelse eller radering via e-post enligt GDPR.',
+        cookieShort: 'Precis som andra använder vi cookies 🍪',
+        cookieAccept: 'Acceptera',
+        cookieDecline: 'Avvisa',
+        cookieMore: 'Visa mer',
+        cookieLess: 'Dölj',
+        cookieNecessary: '<strong>Nödvändiga:</strong> Språkval och grundläggande formulärfunktion.',
+        cookieAnalytics: '<strong>Analys:</strong> Vi använder cookies för funktion och besöksstatistik (GDPR).',
+        cookieRights: '<strong>GDPR-rättigheter:</strong> Ändra ditt val när som helst via Cookies i sidfoten. Personuppgiftsansvarig: Puhdas Koti (FO-nr 3609893-5, info@puhdaskoti.fi).',
         copyright: '© 2026 Puhdas Koti'
       },
       en: {
@@ -3063,14 +3169,14 @@
         colSite: 'Pages',
         colMarket: 'Terms',
         cookieFooterBtn: 'Cookies',
-        cookieShortText: 'We use cookies for site functionality and visit statistics.',
-        cookieMoreBtn: 'Show more',
-        cookieLessBtn: 'Show less',
-        cookieAcceptBtn: 'Accept',
-        cookieGdprIntro: 'GDPR summary — Puhdas Koti (Business ID: 3609893-5, info@puhdaskoti.fi):',
-        cookieItemNecessary: 'Essential: language choice and consent state (localStorage).',
-        cookieItemAnalytics: 'Analytics: cookieless visit measurement (PulseGeoNews) to improve the site.',
-        cookieItemRights: 'Your rights: request access, rectification, or erasure by email under GDPR.',
+        cookieShort: 'Like everyone else, we use cookies 🍪',
+        cookieAccept: 'Accept',
+        cookieDecline: 'Decline',
+        cookieMore: 'Show more',
+        cookieLess: 'Show less',
+        cookieNecessary: '<strong>Essential:</strong> Language selection and basic form behavior.',
+        cookieAnalytics: '<strong>Analytics:</strong> We use cookies for core site features and visitor stats (GDPR).',
+        cookieRights: '<strong>GDPR rights:</strong> Reopen and change your choice anytime via Cookies in the footer. Controller: Puhdas Koti (Business ID 3609893-5, info@puhdaskoti.fi).',
         copyright: '© 2026 Puhdas Koti'
       }
     };
@@ -3399,16 +3505,8 @@
           sv: 'Hej, tack för städningen. Min mamma är så glad nu. Jag betalade fakturan idag. En underbar jul till dig och din familj.',
           en: 'Hi, thank you for the cleaning. My mother is so happy now. I paid the invoice today. Wishing you and your family a wonderful Christmas.'
         },
-        author: {
-          fi: 'Perhe',
-          sv: 'Familj',
-          en: 'Family'
-        },
-        role: {
-          fi: 'Seinäjoki',
-          sv: 'Seinäjoki',
-          en: 'Seinäjoki'
-        }
+        author: { fi: 'Perhe', sv: 'Familj', en: 'Family' },
+        role: { fi: 'Seinäjoki', sv: 'Seinäjoki', en: 'Seinäjoki' }
       },
       {
         quote: {
@@ -3416,16 +3514,8 @@
           sv: 'Underbart rent hem, jättemycket tack ❤️ och en härlig doft.',
           en: 'A wonderfully clean home, thank you so much ❤️ and such a nice scent.'
         },
-        author: {
-          fi: 'Yksityisasiakas',
-          sv: 'Privatkund',
-          en: 'Private client'
-        },
-        role: {
-          fi: 'Etelä-Pohjanmaa',
-          sv: 'Södra Österbotten',
-          en: 'South Ostrobothnia'
-        }
+        author: { fi: 'Yksityisasiakas', sv: 'Privatkund', en: 'Private client' },
+        role: { fi: 'Etelä-Pohjanmaa', sv: 'Södra Österbotten', en: 'South Ostrobothnia' }
       },
       {
         quote: {
@@ -3433,16 +3523,8 @@
           sv: 'Det blev verkligen ett fint hem, din yrkesskicklighet är på topp ❤️',
           en: 'The home turned out so lovely, your craftsmanship is top-notch ❤️'
         },
-        author: {
-          fi: 'Koti',
-          sv: 'Hem',
-          en: 'Home'
-        },
-        role: {
-          fi: 'Seinäjoki',
-          sv: 'Seinäjoki',
-          en: 'Seinäjoki'
-        }
+        author: { fi: 'Koti', sv: 'Hem', en: 'Home' },
+        role: { fi: 'Seinäjoki', sv: 'Seinäjoki', en: 'Seinäjoki' }
       },
       {
         quote: {
@@ -3450,16 +3532,8 @@
           sv: 'Tack till dig. Det var ett nöje att få hjälp i hemmet. Tack så mycket. Jag bokar en ny tid när jag behöver igen. Jag tror det blir till julstädningen 🥰',
           en: 'Thank you. It was a joy to get help at home. Thank you so much. I will book again when I need it—probably for Christmas cleaning 🥰'
         },
-        author: {
-          fi: 'Yksityisasiakas',
-          sv: 'Privatkund',
-          en: 'Private client'
-        },
-        role: {
-          fi: 'Etelä-Pohjanmaa',
-          sv: 'Södra Österbotten',
-          en: 'South Ostrobothnia'
-        }
+        author: { fi: 'Yksityisasiakas', sv: 'Privatkund', en: 'Private client' },
+        role: { fi: 'Etelä-Pohjanmaa', sv: 'Södra Österbotten', en: 'South Ostrobothnia' }
       },
       {
         quote: {
@@ -3467,16 +3541,8 @@
           sv: 'Tack. Trevligt att komma till ett rent hem! 😊 Jag tar gärna nästa städning i början av december. Om man kunde ta madrassen samtidigt då.',
           en: 'Thank you. Nice to come home to a clean place! 😊 I would book the next clean for early December—and maybe the mattress at the same time.'
         },
-        author: {
-          fi: 'Perhe',
-          sv: 'Familj',
-          en: 'Family'
-        },
-        role: {
-          fi: 'Seinäjoki',
-          sv: 'Seinäjoki',
-          en: 'Seinäjoki'
-        }
+        author: { fi: 'Perhe', sv: 'Familj', en: 'Family' },
+        role: { fi: 'Seinäjoki', sv: 'Seinäjoki', en: 'Seinäjoki' }
       },
       {
         quote: {
@@ -3484,16 +3550,8 @@
           sv: 'Det var återigen trevligare att komma hem. Tack 👍🏻',
           en: 'It felt even nicer to come home again. Thanks 👍🏻'
         },
-        author: {
-          fi: 'Vakiasiakas',
-          sv: 'Stamkund',
-          en: 'Regular client'
-        },
-        role: {
-          fi: 'Etelä-Pohjanmaa',
-          sv: 'Södra Österbotten',
-          en: 'South Ostrobothnia'
-        }
+        author: { fi: 'Vakiasiakas', sv: 'Stamkund', en: 'Regular client' },
+        role: { fi: 'Etelä-Pohjanmaa', sv: 'Södra Österbotten', en: 'South Ostrobothnia' }
       },
       {
         quote: {
@@ -3501,16 +3559,8 @@
           sv: 'Hej! Tack igen för ett mycket bra jobb! Vi bokar en ny tid närmare inpå, men kanske om cirka 3 veckor.',
           en: 'Hi! Thanks again for a really great job! Let’s set the next time closer to the date, maybe in about 3 weeks.'
         },
-        author: {
-          fi: 'Toimisto',
-          sv: 'Kontor',
-          en: 'Office'
-        },
-        role: {
-          fi: 'Seinäjoki',
-          sv: 'Seinäjoki',
-          en: 'Seinäjoki'
-        }
+        author: { fi: 'Toimisto', sv: 'Kontor', en: 'Office' },
+        role: { fi: 'Seinäjoki', sv: 'Seinäjoki', en: 'Seinäjoki' }
       },
       {
         quote: {
@@ -3518,16 +3568,8 @@
           sv: 'Det var riktigt trevligt att komma hem igen när det är städat. Jag betalar fakturan under helgen. Tack och vi hörs igen om cirka en månad. Trevlig fortsättning på veckan.',
           en: 'It was really nice to come home with everything cleaned. I will pay the invoice over the weekend. Thanks, and see you in about a month. Have a great rest of the week.'
         },
-        author: {
-          fi: 'Yksityisasiakas',
-          sv: 'Privatkund',
-          en: 'Private client'
-        },
-        role: {
-          fi: 'Etelä-Pohjanmaa',
-          sv: 'Södra Österbotten',
-          en: 'South Ostrobothnia'
-        }
+        author: { fi: 'Yksityisasiakas', sv: 'Privatkund', en: 'Private client' },
+        role: { fi: 'Etelä-Pohjanmaa', sv: 'Södra Österbotten', en: 'South Ostrobothnia' }
       },
       {
         quote: {
@@ -3535,16 +3577,8 @@
           sv: 'Tack själv, det är skönt när det är rent.',
           en: 'Thank you too—it’s nice when everything is clean.'
         },
-        author: {
-          fi: 'Koti',
-          sv: 'Hem',
-          en: 'Home'
-        },
-        role: {
-          fi: 'Seinäjoki',
-          sv: 'Seinäjoki',
-          en: 'Seinäjoki'
-        }
+        author: { fi: 'Koti', sv: 'Hem', en: 'Home' },
+        role: { fi: 'Seinäjoki', sv: 'Seinäjoki', en: 'Seinäjoki' }
       },
       {
         quote: {
@@ -3552,16 +3586,8 @@
           sv: 'Hej, stort tack till dig. Lägenheten är mycket ren.',
           en: 'Hi, thank you very much. The apartment is very clean.'
         },
-        author: {
-          fi: 'Toimisto',
-          sv: 'Kontor',
-          en: 'Office'
-        },
-        role: {
-          fi: 'Etelä-Pohjanmaa',
-          sv: 'Södra Österbotten',
-          en: 'South Ostrobothnia'
-        }
+        author: { fi: 'Toimisto', sv: 'Kontor', en: 'Office' },
+        role: { fi: 'Etelä-Pohjanmaa', sv: 'Södra Österbotten', en: 'South Ostrobothnia' }
       },
       {
         quote: {
@@ -3569,24 +3595,14 @@
           sv: 'Det var riktigt trevligt att komma hem igen när det var städat.',
           en: 'It was really nice to come home with the place cleaned.'
         },
-        author: {
-          fi: 'Vakiasiakas',
-          sv: 'Stamkund',
-          en: 'Regular client'
-        },
-        role: {
-          fi: 'Seinäjoki',
-          sv: 'Seinäjoki',
-          en: 'Seinäjoki'
-        }
+        author: { fi: 'Vakiasiakas', sv: 'Stamkund', en: 'Regular client' },
+        role: { fi: 'Seinäjoki', sv: 'Seinäjoki', en: 'Seinäjoki' }
       }
     ];
 
     const CHAT_SHOTS = [
-      { id: 'CHAT_IMG_01', label: 'Kuvakaappaus 01', img: SCENE_IMGS.chatPlaceholder },
-      { id: 'CHAT_IMG_02', label: 'Kuvakaappaus 02', img: SCENE_IMGS.chatPlaceholder },
-      { id: 'CHAT_IMG_03', label: 'Kuvakaappaus 03', img: SCENE_IMGS.chatPlaceholder },
-      { id: 'CHAT_IMG_04', label: 'Kuvakaappaus 04', img: SCENE_IMGS.chatPlaceholder }
+      { id: 'REWPICS_01', label: 'rewpics/rew1.jpeg', img: 'rewpics/rew1.jpeg' },
+      { id: 'REWPICS_02', label: 'rewpics/rew2.jpeg', img: 'rewpics/rew2.jpeg' }
     ];
 
     const FAQ_ITEMS = [
@@ -3687,6 +3703,7 @@
     let currentReviewMode = 'carousel';
     let currentSlideIdx = 0;
     let selectedRegionId = 'FI-03';
+    let rewpicsLightboxIdx = 0;
 
     function t(key) {
       const pack = DICT[currentLang] || DICT.fi;
@@ -3726,60 +3743,56 @@
       renderReviews();
       renderFaq();
       renderCoverageMap();
-      syncCookieMoreBtnLabel();
+      updateCookieMoreLabel();
     }
 
     const COOKIE_CONSENT_KEY = 'pk_cookie_consent_v1';
 
-    function syncCookieMoreBtnLabel() {
-      const details = document.getElementById('cookieDetails');
-      const btn = document.getElementById('cookieMoreBtn');
-      if (!details || !btn) return;
-      const isOpen = details.classList.contains('open');
-      btn.setAttribute('aria-expanded', String(isOpen));
-      btn.textContent = isOpen ? t('cookieLessBtn') : t('cookieMoreBtn');
+    function openCookieBanner() {
+      const banner = document.getElementById('cookieBanner');
+      if (banner) banner.classList.add('open');
     }
 
-    function openCookieBanner(expandDetails) {
+    function closeCookieBanner() {
       const banner = document.getElementById('cookieBanner');
-      const details = document.getElementById('cookieDetails');
-      if (!banner) return;
-      banner.classList.add('open');
-      if (typeof expandDetails === 'boolean' && details) {
-        details.classList.toggle('open', expandDetails);
-        syncCookieMoreBtnLabel();
-      }
+      if (banner) banner.classList.remove('open');
     }
 
     function toggleCookieDetails() {
       const details = document.getElementById('cookieDetails');
+      const btn = document.getElementById('cookieMoreBtn');
       if (!details) return;
-      details.classList.toggle('open');
-      syncCookieMoreBtnLabel();
+      const willOpen = !details.classList.contains('open');
+      details.classList.toggle('open', willOpen);
+      if (btn) btn.setAttribute('aria-expanded', String(willOpen));
+      updateCookieMoreLabel();
     }
 
-    function acceptCookies() {
-      try {
-        localStorage.setItem(COOKIE_CONSENT_KEY, 'accepted');
-      } catch (err) {
-        // Ignore storage restrictions in private browsing modes.
-      }
-      const banner = document.getElementById('cookieBanner');
+    function updateCookieMoreLabel() {
       const details = document.getElementById('cookieDetails');
-      if (banner) banner.classList.remove('open');
-      if (details) details.classList.remove('open');
-      syncCookieMoreBtnLabel();
+      const btn = document.getElementById('cookieMoreBtn');
+      if (!details || !btn) return;
+      btn.textContent = details.classList.contains('open') ? t('cookieLess') : t('cookieMore');
+    }
+
+    function setCookieConsent(choice) {
+      try {
+        localStorage.setItem(COOKIE_CONSENT_KEY, choice);
+      } catch (err) {
+        // Ignore storage restrictions
+      }
+      closeCookieBanner();
     }
 
     function initCookieBanner() {
-      let saved = '';
+      let saved = null;
       try {
-        saved = localStorage.getItem(COOKIE_CONSENT_KEY) || '';
+        saved = localStorage.getItem(COOKIE_CONSENT_KEY);
       } catch (err) {
-        saved = '';
+        saved = null;
       }
-      if (saved !== 'accepted') {
-        openCookieBanner(false);
+      if (!saved) {
+        openCookieBanner();
       }
     }
 
@@ -3957,8 +3970,50 @@
       document.querySelectorAll('.review-mode-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.rmode === mode);
       });
+      if (mode !== 'chats') {
+        closeRewpicsLightbox();
+      }
       renderReviews();
     }
+
+    function openRewpicsLightbox(idx) {
+      if (currentReviewMode !== 'chats' || !CHAT_SHOTS.length) return;
+      rewpicsLightboxIdx = ((idx % CHAT_SHOTS.length) + CHAT_SHOTS.length) % CHAT_SHOTS.length;
+      const modal = document.getElementById('rewpicsLightbox');
+      const img = document.getElementById('rewpicsLightboxImg');
+      if (!modal || !img) return;
+      const shot = CHAT_SHOTS[rewpicsLightboxIdx];
+      img.src = shot.img;
+      img.alt = shot.id;
+      modal.classList.add('open');
+    }
+
+    function closeRewpicsLightbox() {
+      const modal = document.getElementById('rewpicsLightbox');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function prevRewpicsPhoto() {
+      openRewpicsLightbox(rewpicsLightboxIdx - 1);
+    }
+
+    function nextRewpicsPhoto() {
+      openRewpicsLightbox(rewpicsLightboxIdx + 1);
+    }
+
+    function handleRewpicsBackdropClick(event) {
+      if (event.target && event.target.id === 'rewpicsLightbox') {
+        closeRewpicsLightbox();
+      }
+    }
+
+    document.addEventListener('keydown', (event) => {
+      const modal = document.getElementById('rewpicsLightbox');
+      if (!modal || !modal.classList.contains('open')) return;
+      if (event.key === 'Escape') closeRewpicsLightbox();
+      if (event.key === 'ArrowLeft') prevRewpicsPhoto();
+      if (event.key === 'ArrowRight') nextRewpicsPhoto();
+    });
 
     function renderReviews() {
       const area = document.getElementById('reviewDisplayArea');
@@ -3967,12 +4022,13 @@
       if (currentReviewMode === 'chats') {
         area.innerHTML = `
           <div class="chat-frames-grid">
-            ${CHAT_SHOTS.map((shot) => `
+            ${CHAT_SHOTS.map((shot, idx) => `
               <div class="chat-frame-card">
-                <div class="chat-frame-box">
-                  <img src="${shot.img}" alt="${shot.label}" loading="lazy" />
-                </div>
-                <div style="font-size:12px;font-weight:600;color:var(--forest);text-align:center;">${shot.label}</div>
+                <button type="button" class="chat-frame-btn" onclick="openRewpicsLightbox(${idx})" aria-label="Open photo ${idx + 1}">
+                  <div class="chat-frame-box" style="margin-bottom:0;">
+                    <img src="${shot.img}" alt="" loading="lazy" />
+                  </div>
+                </button>
               </div>
             `).join('')}
           </div>
@@ -4060,11 +4116,6 @@
 
     function renderCoverageMap() {
       const svg = document.getElementById('finlandRegionsSvg');
-      const fillMap = {
-        hub: '#0b261e',
-        core: '#3d7a58',
-        agreement: '#dce8da'
-      };
       const isOtherSelected = selectedRegionId === 'OTHER';
 
       if (svg) {
@@ -4081,15 +4132,9 @@
             path.classList.add('is-selected');
           }
 
-          if (isSelected) {
-            path.setAttribute('fill', '#a3e635');
-            path.setAttribute('stroke', '#071b15');
-            path.setAttribute('stroke-width', '2');
-          } else {
-            path.setAttribute('fill', fillMap[tier] || '#dce8da');
-            path.setAttribute('stroke', tier === 'hub' ? '#a3e635' : '#ffffff');
-            path.setAttribute('stroke-width', tier === 'hub' ? '1.4' : '1.1');
-          }
+          path.removeAttribute('fill');
+          path.removeAttribute('stroke');
+          path.removeAttribute('stroke-width');
 
           path.style.pointerEvents = 'all';
           path.style.cursor = 'pointer';

@@ -371,12 +371,33 @@
       border-bottom: 1px solid #eef2ee;
     }
 
+    .mobile-drawer-lang {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+    }
+
+    .mobile-drawer-lang .lang-switch {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .mobile-drawer-lang .lang-btn {
+      flex: 1 1 0;
+      text-align: center;
+    }
+
     /* HERO */
     .hero-section {
       background-color: var(--forest);
       color: var(--white);
       padding-top: 48px;
       padding-bottom: 64px;
+      overflow: hidden;
+      max-width: 100vw;
     }
 
     .hero-top {
@@ -2034,6 +2055,22 @@
     }
 
     @media (max-width: 640px) {
+      .navbar-inner {
+        padding: 0 14px;
+        gap: 8px;
+      }
+      .brand-mark {
+        font-size: 18px;
+        gap: 8px;
+      }
+      .nav-right .lang-switch,
+      .nav-right .btn-pill {
+        display: none;
+      }
+      .hero-card {
+        width: 300px;
+        height: 208px;
+      }
       .hero-stats,
       .hero-promos,
       .pricing-grid,
@@ -2095,6 +2132,13 @@
       <a href="#coverage" data-i18n="navCoverage">Alueet</a>
       <a href="#testimonials" data-i18n="navReviews">Arvostelut</a>
       <a href="#contact" data-i18n="navContact">Yhteys</a>
+      <div class="mobile-drawer-lang">
+        <div class="lang-switch" role="group" aria-label="Language switcher mobile">
+          <button type="button" class="lang-btn active" data-lang="fi" aria-pressed="true">FI</button>
+          <button type="button" class="lang-btn" data-lang="sv" aria-pressed="false">SV</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
     </div>
   </header>
 

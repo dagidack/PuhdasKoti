@@ -1807,6 +1807,20 @@
       color: var(--forest);
     }
 
+    .gcal-frame-container {
+      width: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: var(--white);
+    }
+
+    .gcal-frame-container iframe {
+      display: block;
+      width: 100%;
+      height: 600px;
+      border: 0;
+    }
+
     /* FOOTER */
     .footer-section {
       background-color: var(--forest);
@@ -2670,10 +2684,7 @@
       </div>
     </section>
 
-  </main>
-
-
- <!-- GOOGLE CALENDAR SECTION -->
+    <!-- GOOGLE CALENDAR SECTION -->
     <section id="calendar" class="contact-section" style="padding-top:0;">
       <div class="container">
         <div class="gcal-frame-container">
@@ -2682,8 +2693,7 @@
       </div>
     </section>
   </main>
-  
-  
+
   <!-- FOOTER -->
   <footer class="footer-section">
     <div class="container">
@@ -3669,8 +3679,10 @@
         if (dom['email-form']) {
           dom['email-form'].addEventListener('submit', (event) => {
             event.preventDefault();
-            const firstName = (document.getElementById('First-Name')?.value || '').trim();
-            const email = (document.getElementById('Email')?.value || '').trim();
+            const firstNameEl = document.getElementById('First-Name');
+            const emailEl = document.getElementById('Email');
+            const firstName = firstNameEl ? firstNameEl.value.trim() : '';
+            const email = emailEl ? emailEl.value.trim() : '';
             const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
             if (!dom.formStatusMsg) return;

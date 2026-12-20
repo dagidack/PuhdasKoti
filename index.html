@@ -1761,6 +1761,19 @@
       display: block;
     }
 
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .form-status-msg.error {
+      color: #fca5a5;
+    }
+
     .contact-side-card {
       background-color: var(--white);
       border-radius: var(--radius-card);
@@ -2605,7 +2618,7 @@
       <div class="container">
         <div class="contact-grid">
           <div class="form-card-dark">
-            <form id="email-form" name="email-form" method="post" novalidate>
+           <form id="email-form" name="email-form" action="/api/booking" method="post" novalidate>
               <div class="form-row-2">
                 <input class="field-input" maxlength="256" name="First-Name" data-placeholder-key="phFirstName" placeholder="Etunimi" type="text" id="First-Name" required />
                 <input class="field-input" maxlength="256" name="Last-Name" data-placeholder-key="phLastName" placeholder="Sukunimi" type="text" id="Last-Name" />
@@ -2623,11 +2636,12 @@
                 </select>
                 <select id="Bathroom" name="Bathroom" class="field-select">
                   <option value="1 kylpyhuone / sauna" data-i18n="optBath1">1 kylpyhuone / sauna</option>
-                  <option value="2+ kylpyhuonetta / toimitila" data-i18n="optBath2">2+ kylpyhuonetta / toimitila</option>
+                  <option value="2+ kylpyhuone / toimitila" data-i18n="optBath2">2+ kylpyhuonetta / toimitila</option>
                 </select>
               </div>
               <textarea id="fMessage" name="Message" maxlength="5000" data-placeholder-key="phMessage" placeholder="Kohde, neliöt, paikkakunta ja toivottu ajankohta..." class="field-textarea"></textarea>
-              <button type="submit" class="submit-lime-btn" data-i18n="submitBtn">Lähetä viesti</button>
+              <input class="hp-field" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <button type="submit" id="submitBookingBtn" class="submit-lime-btn" data-i18n="submitBtn">Lähetä viesti</button>
               <div id="formStatusMsg" class="form-status-msg" role="status" aria-live="polite"></div>
             </form>
           </div>
@@ -3675,26 +3689,70 @@
           });
         }
 
-        if (dom['email-form']) {
-          dom['email-form'].addEventListener('submit', (event) => {
+if (dom['email-form']) {
+          dom['email-form'].addEventListener('submit', async (event) => {
             event.preventDefault();
             const firstNameEl = document.getElementById('First-Name');
+            const lastNameEl = document.getElementById('Last-Name');
             const emailEl = document.getElementById('Email');
+            const phoneEl = document.getElementById('Phone');
+            const serviceEl = document.getElementById('Service');
+            const bedroomEl = document.getElementById('Bedroom');
+            const bathroomEl = document.getElementById('Bathroom');
+            const messageEl = document.getElementById('fMessage');
+            const websiteEl = document.getElementById('website');
+            const submitBtn = document.getElementById('submitBookingBtn');
+
             const firstName = firstNameEl ? firstNameEl.value.trim() : '';
             const email = emailEl ? emailEl.value.trim() : '';
             const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
             if (!dom.formStatusMsg) return;
+            dom.formStatusMsg.classList.remove('error');
+
             if (!firstName || !emailValid) {
               dom.formStatusMsg.textContent = t('formErrorMsg');
-              dom.formStatusMsg.classList.add('visible');
+              dom.formStatusMsg.classList.add('error', 'visible');
               return;
             }
-            dom.formStatusMsg.textContent = t('formSentMsg');
-            dom.formStatusMsg.classList.add('visible');
+
+            const payload = {
+              firstName,
+              lastName: lastNameEl ? lastNameEl.value.trim() : '',
+              email,
+              phone: phoneEl ? phoneEl.value.trim() : '',
+              service: serviceEl ? serviceEl.value : '',
+              bedroom: bedroomEl ? bedroomEl.value : '',
+              bathroom: bathroomEl ? bathroomEl.value : '',
+              message: messageEl ? messageEl.value.trim() : '',
+              lang: state.lang,
+              website: websiteEl ? websiteEl.value : ''
+            };
+
+            if (submitBtn) submitBtn.disabled = true;
+
+            try {
+              const resp = await fetch('/api/booking', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+              if (!resp.ok) throw new Error('Booking request failed');
+
+              dom['email-form'].reset();
+              renderServiceSelect();
+              dom.formStatusMsg.textContent = t('formSentMsg');
+              dom.formStatusMsg.classList.add('visible');
+            } catch (_) {
+              dom.formStatusMsg.textContent = 'Lähetys epäonnistui. Yritä myöhemmin tai soita.';
+              dom.formStatusMsg.classList.add('error', 'visible');
+            } finally {
+              if (submitBtn) submitBtn.disabled = false;
+            }
           });
         }
 
+        
         document.addEventListener('keydown', (event) => {
           if (!dom.rewpicsLightbox || !dom.rewpicsLightbox.classList.contains('open')) return;
           if (event.key === 'Escape') closeLightbox();

@@ -73,18 +73,17 @@ export default async function handler(req, res) {
   const timestamp = new Date().toISOString();
 
   const text = [
-    '<b>🧹 Uusi varauspyyntö — Puhdas Koti</b>',
+    '<b>Новий запит на бронювання</b>',
     '',
-    `<b>Asiakas:</b> ${escapeHtml(fullName)}`,
-    `<b>Sähköposti:</b> ${escapeHtml(cleanEmail)}`,
-    `<b>Puhelin:</b> ${escapeHtml(String(phone).trim() || '—')}`,
-    `<b>Palvelu:</b> ${escapeHtml(String(service).trim() || '—')}`,
-    `<b>Koko / kesto:</b> ${escapeHtml(String(bedroom).trim() || '—')}`,
-    `<b>Kylpyhuone / kohde:</b> ${escapeHtml(String(bathroom).trim() || '—')}`,
-    `<b>Kieli:</b> ${escapeHtml(String(lang).toUpperCase())}`,
-    `<b>Viesti:</b>\n${escapeHtml(String(message).trim() || '—')}`,
+    `<b>Клієнт:</b> ${escapeHtml(fullName)}`,
+    `<b>Емейл:</b> ${escapeHtml(cleanEmail)}`,
+    `<b>Телефон:</b> ${escapeHtml(String(phone).trim() || '—')}`,
+    `<b>Послуга:</b> ${escapeHtml(String(service).trim() || '—')}`,
+    `<b>Розмір / тривалість:</b> ${escapeHtml(String(bedroom).trim() || '—')}`,
+    `<b>Ванна кімната / об’єкт:</b> ${escapeHtml(String(bathroom).trim() || '—')}`,
+    `<b>Мова:</b> ${escapeHtml(String(lang).toUpperCase())}`,
+    `<b>Повідомлення:</b>\n${escapeHtml(String(message).trim() || '—')}`,
     '',
-    `<code>IP: ${escapeHtml(clientIp)} · ${escapeHtml(timestamp)}</code>`
   ].join('\n');
 
   try {
@@ -108,4 +107,18 @@ export default async function handler(req, res) {
   } catch (error) {
     return res.status(500).json({ error: 'Failed to deliver Telegram notification' });
   }
+}
+
+
+reply_markup: {
+  inline_keyboard: [
+    [
+      { text: '⏳ Очікується', callback_data: 'st:pending' },
+      { text: '📅 Призначено', callback_data: 'st:scheduled' }
+    ],
+    [
+      { text: '🏠 Очікує на візит', callback_data: 'st:awaiting_visit' },
+      { text: '✅ Закрито', callback_data: 'st:done' }
+    ]
+  ]
 }

@@ -1,9 +1,28 @@
-const STATUS_LABELS = {
-  pending: '⏳ Очікується',
-  scheduled: '📅 Призначено',
-  awaiting_visit: '🏠 Очікує на візит',
-  done: '✅ Закрито'
-};
+const BUTTONS = [
+  [
+    { key: 'pending', label: '⏳ Очікується' },
+    { key: 'scheduled', label: '📅 Призначено' }
+  ],
+  [
+    { key: 'awaiting_visit', label: '🏠 Очікує на візит' },
+    { key: 'done', label: '✅ Закрито' }
+  ]
+];
+
+const STATUS_LABELS = Object.fromEntries(
+  BUTTONS.flat().map((btn) => [btn.key, btn.label])
+);
+
+function buildKeyboard(activeKey) {
+  return {
+    inline_keyboard: BUTTONS.map((row) =>
+      row.map((btn) => ({
+        text: btn.key === activeKey ? `🟢 ${btn.label}` : btn.label,
+        callback_data: `st:${btn.key}`
+      }))
+    )
+  };
+}
 
 function escapeHtml(value = '') {
   return String(value)
@@ -70,7 +89,7 @@ export default async function handler(req, res) {
           text: updatedText,
           parse_mode: 'HTML',
           disable_web_page_preview: true,
-          reply_markup: msg.reply_markup
+          reply_markup: buildKeyboard(statusKey)
         })
       });
 

@@ -47,7 +47,7 @@ export default async function handler(req, res) {
 
   const update = req.body || {};
   const cb = update.callback_query;
-  if (!cb || !token || !allowedChatId) {
+  if (!cb || !token) {
     return res.status(200).json({ ok: true });
   }
 
@@ -56,16 +56,17 @@ export default async function handler(req, res) {
   const messageId = msg?.message_id;
   const data = String(cb.data || '');
 
-  if (!messageId || chatId !== allowedChatId) {
+  if (!messageId || (allowedChatId && chatId !== allowedChatId)) {
+    console.warn('Webhook chat mismatch:', { chatId, allowedChatId });
     return res.status(200).json({ ok: true });
   }
 
   const statusKey = data.startsWith('st:') ? data.slice(3) : '';
   const statusText = STATUS_LABELS[statusKey];
-  const rawActor = cb.from?.first_name || cb.from?.username || 'менеджер';
-  const actor = escapeHtml(rawActor);
+  const actor = escapeHtml(cb.from?.first_name || cb.from?.username || 'менеджер');
 
   try {
+    // Сначала закрываем "Loading..." у пользователя
     await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -77,8 +78,7 @@ export default async function handler(req, res) {
 
     if (statusText && typeof msg.text === 'string') {
       const baseText = msg.text.replace(/\n\nСтатус:[\s\S]*$/, '').trimEnd();
-      const statusLine = `<b>Статус:</b> ${statusText} (${actor})`;
-      const updatedText = `${escapeHtml(baseText)}\n\n${statusLine}`;
+      const updatedText = `${escapeHtml(baseText)}\n\n<b>Статус:</b> ${statusText} (${actor})`;
 
       const editRes = await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
         method: 'POST',
@@ -95,7 +95,7 @@ export default async function handler(req, res) {
 
       if (!editRes.ok) {
         const errText = await editRes.text();
-        console.error('editMessageText failed:', errText);
+        console.error('editMessageText failed:', editRes.status, errText);
       }
     }
   } catch (err) {

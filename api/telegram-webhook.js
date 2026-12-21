@@ -5,14 +5,22 @@ const STATUS_LABELS = {
   done: '✅ Закрито'
 };
 
+function escapeHtml(value = '') {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(200).json({ ok: true });
   }
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
-  const allowedChatId = String(process.env.TELEGRAM_CHAT_ID || '');
-  const secret = process.env.TELEGRAM_WEBHOOK_SECRET || '';
+  const allowedChatId = String(process.env.TELEGRAM_CHAT_ID || '').trim();
+  const secret = String(process.env.TELEGRAM_WEBHOOK_SECRET || '').trim();
 
   if (secret && req.headers['x-telegram-bot-api-secret-token'] !== secret) {
     return res.status(401).json({ error: 'Unauthorized' });
@@ -20,7 +28,7 @@ export default async function handler(req, res) {
 
   const update = req.body || {};
   const cb = update.callback_query;
-  if (!cb || !token) {
+  if (!cb || !token || !allowedChatId) {
     return res.status(200).json({ ok: true });
   }
 
@@ -29,14 +37,14 @@ export default async function handler(req, res) {
   const messageId = msg?.message_id;
   const data = String(cb.data || '');
 
-  // Защита: реагируем только на кнопки из вашей группы заявок
-  if (!messageId || (allowedChatId && chatId !== allowedChatId)) {
+  if (!messageId || chatId !== allowedChatId) {
     return res.status(200).json({ ok: true });
   }
 
   const statusKey = data.startsWith('st:') ? data.slice(3) : '';
   const statusText = STATUS_LABELS[statusKey];
-  const actor = cb.from?.first_name || cb.from?.username || 'менеджер';
+  const rawActor = cb.from?.first_name || cb.from?.username || 'менеджер';
+  const actor = escapeHtml(rawActor);
 
   try {
     await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
@@ -49,20 +57,11 @@ export default async function handler(req, res) {
     });
 
     if (statusText && typeof msg.text === 'string') {
+      const baseText = msg.text.replace(/\n\nСтатус:[\s\S]*$/, '').trimEnd();
       const statusLine = `<b>Статус:</b> ${statusText} (${actor})`;
-      const baseText = msg.text.includes('\n\nСтатус:')
-        ? msg.text.slice(0, msg.text.indexOf('\n\nСтатус:'))
-        : msg.text;
-
-      // Пересобираем HTML-экранированный текст с актуальным статусом
-      const escapeHtml = (v) => String(v)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-
       const updatedText = `${escapeHtml(baseText)}\n\n${statusLine}`;
 
-      await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
+      const editRes = await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -74,9 +73,14 @@ export default async function handler(req, res) {
           reply_markup: msg.reply_markup
         })
       });
+
+      if (!editRes.ok) {
+        const errText = await editRes.text();
+        console.error('editMessageText failed:', errText);
+      }
     }
-  } catch (_) {
-    // Не роняем webhook, чтобы Telegram не заспамил ретраями
+  } catch (err) {
+    console.error('Webhook error:', err);
   }
 
   return res.status(200).json({ ok: true });

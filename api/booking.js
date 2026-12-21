@@ -84,6 +84,7 @@ export default async function handler(req, res) {
     `<b>Мова:</b> ${escapeHtml(String(lang).toUpperCase())}`,
     `<b>Повідомлення:</b>\n${escapeHtml(String(message).trim() || '—')}`,
     '',
+    '<b>Статус:</b> 🆕 Новий'
   ].join('\n');
 
   try {
@@ -94,7 +95,19 @@ export default async function handler(req, res) {
         chat_id: chatId,
         text,
         parse_mode: 'HTML',
-        disable_web_page_preview: true
+        disable_web_page_preview: true,
+        reply_markup: {
+          inline_keyboard: [
+            [
+              { text: '⏳ Очікується', callback_data: 'st:pending' },
+              { text: '📅 Призначено', callback_data: 'st:scheduled' }
+            ],
+            [
+              { text: '🏠 Очікує на візит', callback_data: 'st:awaiting_visit' },
+              { text: '✅ Закрито', callback_data: 'st:done' }
+            ]
+          ]
+        }
       })
     });
 
@@ -107,18 +120,4 @@ export default async function handler(req, res) {
   } catch (error) {
     return res.status(500).json({ error: 'Failed to deliver Telegram notification' });
   }
-}
-
-
-reply_markup: {
-  inline_keyboard: [
-    [
-      { text: '⏳ Очікується', callback_data: 'st:pending' },
-      { text: '📅 Призначено', callback_data: 'st:scheduled' }
-    ],
-    [
-      { text: '🏠 Очікує на візит', callback_data: 'st:awaiting_visit' },
-      { text: '✅ Закрито', callback_data: 'st:done' }
-    ]
-  ]
 }

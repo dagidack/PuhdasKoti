@@ -1,8 +1,8 @@
 const STATUS_LABELS = {
-  pending: '⏳ Ожидает подтверждения',
-  scheduled: '📅 Написал, время назначено',
-  awaiting_visit: '🏠 Ждёт визита',
-  done: '✅ Обработан'
+  pending: '⏳ Очікується',
+  scheduled: '📅 Призначено',
+  awaiting_visit: '🏠 Очікує на візит',
+  done: '✅ Закрито'
 };
 
 export default async function handler(req, res) {
